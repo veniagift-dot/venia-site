@@ -1163,6 +1163,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
         <span class="bld-eyebrow" id="bldEyebrow"></span>
         <h1 id="bldH">מארזים</h1>
         <p class="lead bld-lead">כל מארז מגיע בשקית ממותגת,<br>עם דף ברכה אישי, <i id="bldLeadMid" style="font-style:normal">שוקולד משובח ותבנית סיליקון לדונאטס</i>.<br><span>מוסיפים מתנות, והמארז גדל איתכם.</span></p>
+        <p class="bld-disc-note" style="margin-top:8px">התמונות להמחשה בלבד. ייתכנו הבדלים קלים בעיצוב ובצבע.</p>
       </div>
       
     </div>
@@ -1682,9 +1683,12 @@ const DRAFT={
   cats:[
     {id:'pchoc',h:['purim'],name:'שוקולדים',img:'img/elkarif-cl12.webp'},
     {id:'pmore',h:['purim'],name:'עוד שוקולדים, לפי מחיר',img:'img/elkarif-fr.webp'},
-    {id:'wine',h:['purim'],name:'יינות'},
-    {id:'liq',h:['purim'],name:'ליקרים'},
-    {id:'bar',h:['purim'],name:'כוסות, קנקנים ופותחנים'},
+    {id:'wineJ',h:['purim'],name:'יינות: יקבי ירושלים'},
+    {id:'wineT',h:['purim'],name:'יינות: יקבי טפרברג'},
+    {id:'liq',h:['purim'],name:'ליקרים וויסקי'},
+    {id:'glass',h:['purim'],name:'כוסות: יין, שמפניה וויסקי'},
+    {id:'bottle',h:['purim'],name:'בקבוקי יין וליקר'},
+    {id:'fish',h:['purim'],name:'מגש דגים מעוצב'},
     {id:'gc',h:['pesach'],name:'גיפט קארד לרשתות החרדיות'},
     {id:'pkit',h:['pesach'],name:'לשולחן החג ולמטבח'},
     {id:'pel',h:['pesach'],name:'מכשירי חשמל לפסח'},
@@ -1728,21 +1732,21 @@ const DRAFT={
       {id:'ek-w12',cat:'pmore',name:'מארז יין ו־12 פרלינים',img:'img/elkarif-w12.webp',price:160,pts:8},
       {id:'ek-tray',cat:'pmore',name:'מגש אירוח פרימיום',img:'img/elkarif-tray.webp',price:160,pts:10},
       {id:'ek-book',cat:'pmore',name:'מארז פרימיום "ספר"',img:'img/elkarif-book.webp',price:200,pts:10},
-      {id:'wn1',cat:'wine',name:'יין אדום יבש',price:60,from:true,pts:8,todo:'ספק (רישיון אלכוהול), מחיר ותמונה'},
-      {id:'wn2',cat:'wine',name:'יין מובחר',price:90,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'wn3',cat:'wine',name:'יין יוקרתי',price:150,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'wn4',cat:'wine',name:'מארז יין ושתי כוסות',price:110,pts:15,todo:'ספק, מחיר ותמונה'},
-      {id:'lq1',cat:'liq',name:'ליקר',price:70,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'lq2',cat:'liq',name:'ליקר פרימיום',price:110,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'br1',cat:'bar',name:'סט 2 כוסות יין',price:45,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'br2',cat:'bar',name:'סט 6 כוסות יין',price:90,pts:14,todo:'ספק, מחיר ותמונה'},
-      {id:'br3',cat:'bar',name:'קנקן זכוכית',price:70,pts:12,todo:'ספק, מחיר ותמונה'},
-      {id:'br4',cat:'bar',name:'קנקן קריסטל',price:120,pts:12,todo:'ספק, מחיר ותמונה'},
-      {id:'br5',cat:'bar',name:'סט כוסיות ליקר',price:50,pts:6,todo:'ספק, מחיר ותמונה'},
-      {id:'br6',cat:'bar',name:'בקבוק ליקר מזכוכית',price:60,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'br7',cat:'bar',name:'בקבוק ליקר מקריסטל',price:110,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'br8',cat:'bar',name:'סט פותחן יין ואביזרים',price:60,pts:5,todo:'ספק, מחיר ותמונה'},
-      {id:'br9',cat:'bar',name:'פותחן יין חשמלי',price:70,pts:5,todo:'ספק, מחיר ותמונה'}],
+      {id:'wj1',cat:'wineJ',name:'יין אדום, יקבי ירושלים',price:null,pts:8,todo:'מהקטלוג: שם, מחיר (פחות 10% + ₪20 לתיקייה גדולה) ותמונה'},
+      {id:'wj2',cat:'wineJ',name:'יין לבן, יקבי ירושלים',price:null,pts:8,todo:'מהקטלוג: שם, מחיר (פחות 10% + ₪20 לתיקייה גדולה) ותמונה'},
+      {id:'wj3',cat:'wineJ',name:'יין מובחר, יקבי ירושלים',price:null,pts:8,todo:'מהקטלוג: שם, מחיר (פחות 10% + ₪20 לתיקייה גדולה) ותמונה'},
+      {id:'wt1',cat:'wineT',name:'יין אדום, טפרברג',price:null,pts:8,todo:'מהקטלוג: שם, מחיר (פחות 10% + ₪20 לתיקייה גדולה) ותמונה'},
+      {id:'wt2',cat:'wineT',name:'יין לבן, טפרברג',price:null,pts:8,todo:'מהקטלוג: שם, מחיר (פחות 10% + ₪20 לתיקייה גדולה) ותמונה'},
+      {id:'wt3',cat:'wineT',name:'יין מובחר, טפרברג',price:null,pts:8,todo:'מהקטלוג: שם, מחיר (פחות 10% + ₪20 לתיקייה גדולה) ותמונה'},
+      {id:'lq1',cat:'liq',name:'ליקר',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'lq2',cat:'liq',name:'ליקר פרימיום',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'lq3',cat:'liq',name:'ויסקי',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'gl1',cat:'glass',name:'סט כוסות יין',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'gl2',cat:'glass',name:'סט כוסות שמפניה',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'gl3',cat:'glass',name:'סט כוסות ויסקי',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'bt1',cat:'bottle',name:'בקבוק יין מעוצב',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'bt2',cat:'bottle',name:'בקבוק ליקר מעוצב',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'fs1',cat:'fish',name:'מגש דגים מעוצב',price:null,pts:1,todo:'ספק, רמות מחיר ותמונות'}],
     'pesach':[
       {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
       {id:'gc2',cat:'gc',name:'גיפט קארד ₪200',price:200,pts:1,todo:'תמחור ותמונת כרטיס'},
@@ -2353,9 +2357,9 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     if(!HP.choc.some(c=>c.id===B.choc))B.choc=HP.choc[0].id;
     const UP=HP.upg;q('#bldUpgStep').hidden=!UP;
     if(UP){q('#bsU').textContent=UP.title;q('#bsUsub').textContent=UP.sub;const curU=UP.opts.find(o=>B.q[o.id]>0);
-      q('#bldUpg').innerHTML=[{id:'',name:HP.base.name,img:HP.base.img,price:0,todo:HP.base.todo},...UP.opts].map(o=>`<button type="button" class="bld-choc" data-bupg="${o.id}" aria-pressed="${(curU?curU.id:'')===o.id}">${o.img?`<img src="${o.img}" alt="">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${esc(o.name)}</b>${o.img?'<small class="bi-ill">התמונה להמחשה בלבד</small>':''}<span>${o.price?'+'+nis(o.price):(UP.noIncl?'':'כלול במארז')}</span>${o.todo?`<em class="todo">חסר: ${esc(o.todo)}</em>`:''}</button>`).join('')}
+      q('#bldUpg').innerHTML=[{id:'',name:HP.base.name,img:HP.base.img,price:0,todo:HP.base.todo},...UP.opts].map(o=>`<button type="button" class="bld-choc" data-bupg="${o.id}" aria-pressed="${(curU?curU.id:'')===o.id}">${o.img?`<img src="${o.img}" alt="">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${esc(o.name)}</b><span>${o.price?'+'+nis(o.price):(UP.noIncl?'':'כלול במארז')}</span>${o.todo?`<em class="todo">חסר: ${esc(o.todo)}</em>`:''}</button>`).join('')}
     {let n=0;q('#buildPage').querySelectorAll('.bld-step').forEach(st=>{if(!st.hidden){const b=st.querySelector('.bld-n');if(b)b.textContent=++n}})}
-    q('#bldChocs').innerHTML=HP.choc.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b>${c.img?'<small class="bi-ill">התמונה להמחשה בלבד</small>':''}<span>מארז ${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
+    q('#bldChocs').innerHTML=HP.choc.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b><span>מארז ${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
     const catsWith=BCAT.cats.filter(c=>!c.h||c.h.includes(h.id)).map(c=>{const its=items.filter(i=>i.cat===c.id);const sel=its.reduce((a,i)=>a+(B.q[i.id]||0),0);return {...c,n:its.length,sel,img:c.img||(its.find(i=>i.img)||{}).img||''}});
     if(!B.cat)B.cat='all';
     // קטגוריות נפתחות במקום (אקורדיון): הקטגוריה הפתוחה מציגה את המוצרים מתחתיה, והשאר נשארות גלויות
@@ -2364,7 +2368,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const pr=(B.price||'all').split('-').map(Number),so=B.sort||'pa',pv=x=>x.price==null?1e9:x.price;
     const itemCard=i=>{const n=B.q[i.id]||0;
         return `<div class="bld-item${n?' on':''}"><div class="bi-img"${i.img?` data-bzoom="${i.id}" role="button" tabindex="0" aria-label="הגדלת התמונה: ${esc(i.name)}"`:''}>${i.img?`<img src="${i.img}" alt="">`:'<span class="bi-ph" aria-hidden="true">✦</span>'}</div>
-        <b>${esc(i.name)}</b>${i.img?'<small class="bi-ill">התמונה להמחשה בלבד</small>':''}${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
+        <b>${esc(i.name)}</b>${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
         <div class="bi-row">${i.price==null?'<span class="bi-price soon">המחיר יעודכן בקרוב</span>':`<span class="bi-price">${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span></span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
     const panel=c=>{let shown=items.filter(i=>i.cat===c.id&&(!B.price||B.price==='all'||(i.price!=null&&i.price>pr[0]&&i.price<=pr[1])));
       shown=shown.slice().sort(so==='pd'?(a,b)=>(b.price==null?-1:b.price)-(a.price==null?-1:a.price):so==='nm'?(a,b)=>a.name.localeCompare(b.name,'he'):(a,b)=>pv(a)-pv(b));
