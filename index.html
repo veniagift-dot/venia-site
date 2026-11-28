@@ -1682,7 +1682,16 @@ const DRAFT={
       lead:'מפיץ ריח איכותי של דבוס',baseLbl:'מפיץ ריח, כרטיס ברכה עם הלוגו שלכם, בתיקייה',base:null,card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
       choc:[{id:'d1',name:'מפיץ ריח קטן',price:60,bag:0,pts:3,todo:'מחיר ותמונה מדבוס'},
             {id:'d2',name:'מפיץ ריח בינוני',price:90,bag:0,pts:4,todo:'מחיר ותמונה מדבוס'},
-            {id:'d3',name:'מפיץ ריח גדול',price:130,bag:0,pts:5,todo:'מחיר ותמונה מדבוס'}]}
+            {id:'d3',name:'מפיץ ריח גדול',price:130,bag:0,pts:5,todo:'מחיר ותמונה מדבוס'}]},
+    'birth':{t1:'בוחרים מארז לידה',sub1:'מארז מתנה מהודר ליולדים, נשלח ישר הביתה. המחיר כולל אריזה מהודרת וכרטיס ברכה עם הלוגו שלכם, בתיקייה.',
+      t3:'מוסיפים למארז',sub3:'אפשר להוסיף פריטים לכל מארז. כל תוספת בתשלום. רוצים משהו אחר? בחרו "התאמה אישית".',
+      lead:'מתנה מהודרת לתינוק, נשלחת ישר הביתה',baseLbl:'אריזה מהודרת, כרטיס ברכה עם הלוגו שלכם, בתיקייה',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
+      base:{name:'צבעים ניטרליים',pts:0},
+      upg:{title:'למי המתנה?',sub:'בוחרים אפשרות אחת, ונתאים את הצבעים.',noIncl:true,
+        opts:[{id:'gBoy',name:'בן',price:0,pts:0},{id:'gGirl',name:'בת',price:0,pts:0}]},
+      choc:[{id:'bb1',name:'מארז קלאסי: סט בגדי תינוק, חיתול טטרה וצעצוע רך',price:150,bag:0,pts:6,todo:'ספק, מחיר ותמונה'},
+            {id:'bb2',name:'מארז מפנק: כמו הקלאסי, ועוד שמיכה רכה ומגבת עם כובע',price:250,bag:0,pts:10,todo:'ספק, מחיר ותמונה'},
+            {id:'bb3',name:'מארז יוקרה: סט בגדים מלא, שמיכה סרוגה ומסגרת לתמונה',price:400,bag:0,pts:15,todo:'ספק, מחיר ותמונה'}]}
   },
   cats:[
     {id:'pchoc',h:['purim'],name:'שוקולדים, לפי מחיר',img:'img/elkarif-cl12.webp'},
@@ -1690,6 +1699,12 @@ const DRAFT={
     {id:'liq',h:['purim'],name:'ליקרים וויסקי'},
     {id:'glass',h:['purim'],name:'כוסות ובקבוקים'},
     {id:'fish',h:['purim'],name:'מגשי דגים מעוצבים'},
+    {id:'bclo',h:['birth'],name:'בגדי תינוק'},
+    {id:'bblk',h:['birth'],name:'שמיכות ומגבות'},
+    {id:'btoy',h:['birth'],name:'צעצועים ורעשנים'},
+    {id:'bjud',h:['birth'],name:'תהילים ויודאיקה לתינוק'},
+    {id:'bpar',h:['birth'],name:'פינוק להורים: שוקולדים',img:'img/pralines-6.jpg'},
+    {id:'bgc',h:['birth'],name:'גיפט קארד לחנויות תינוקות'},
     {id:'gc',h:['pesach'],name:'גיפט קארד לרשתות החרדיות'},
     {id:'pkit',h:['pesach'],name:'לשולחן החג ולמטבח'},
     {id:'pel',h:['pesach'],name:'מכשירי חשמל לפסח'},
@@ -1747,6 +1762,18 @@ const DRAFT={
       {id:'gl5',cat:'glass',name:'בקבוק ליקר',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
       {id:'gl6',cat:'glass',name:'קנקן יין מזכוכית',img:'img/pu-decanter.webp',price:null,pts:8,todo:'ספק ומחיר'},
       {id:'fs1',cat:'fish',name:'מגש דגים מעוצב',price:null,pts:1,todo:'ספק, רמות מחיר ותמונות'}],
+    'birth':[
+      {id:'bc1',cat:'bclo',name:'סט בגדי תינוק',price:null,pts:6,todo:'ספק, מחיר ותמונה'},
+      {id:'bc2',cat:'bclo',name:'בגד גוף מעוצב',price:null,pts:3,todo:'ספק, מחיר ותמונה'},
+      {id:'bk1',cat:'bblk',name:'שמיכה רכה',price:null,pts:6,todo:'ספק, מחיר ותמונה'},
+      {id:'bk2',cat:'bblk',name:'שמיכה סרוגה יוקרתית',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'bk3',cat:'bblk',name:'מגבת עם כובע',price:null,pts:5,todo:'ספק, מחיר ותמונה'},
+      {id:'bt1',cat:'btoy',name:'צעצוע רך',price:null,pts:4,todo:'ספק, מחיר ותמונה'},
+      {id:'bt2',cat:'btoy',name:'רעשן',price:null,pts:2,todo:'ספק, מחיר ותמונה'},
+      {id:'bj1',cat:'bjud',name:'תהילים קטן מהודר',price:null,pts:2,todo:'ספק, מחיר ותמונה'},
+      {id:'bj2',cat:'bjud',name:'מסגרת לתמונה או אלבום',price:null,pts:4,todo:'ספק, מחיר ותמונה'},
+      ...BCAT.choc.map(c=>({...c,id:'bp-'+c.id,cat:'bpar'})),
+      {id:'bg1',cat:'bgc',name:'גיפט קארד לחנויות תינוקות',price:null,pts:1,todo:'ספק וסכומים'}],
     'pesach':[
       {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
       {id:'gc2',cat:'gc',name:'גיפט קארד ₪200',price:200,pts:1,todo:'תמחור ותמונת כרטיס'},
@@ -1764,7 +1791,8 @@ const DRAFT={
       {id:'xp12',cat:'xchoc',name:'12 פרלינים כשרים לפסח',img:'img/pralines-12.jpg',price:80,pts:4,todo:'ספק כשר לפסח'}]}
 };
 if(DRAFT_ON){BCAT.hol=DRAFT.hol;Object.entries(DRAFT.hol).forEach(([hid,P])=>{if(P.upg)DRAFT.items[hid]=[...P.upg.opts.map(o=>({...o,cat:'_upg',upg:true})),...(DRAFT.items[hid]||[])]});BCAT.cats=[...BCAT.cats.filter(c=>c.id!=='elec'),...DRAFT.cats,...BCAT.cats.filter(c=>c.id==='elec')];Object.assign(BCAT.items,DRAFT.items);
-  BCAT.cats.forEach(c=>{if(c.id==='elec')c.h=['hanukkah']})}
+  BCAT.cats.forEach(c=>{if(c.id==='elec')c.h=['hanukkah']});
+  HOLIDAYS.push({id:'birth',name:'לידה',when:'כל השנה',date:'2099-12-31',greet:'מזל טוב!',gtext:'מזל טוב להולדת הבן או הבת! שתזכו לגדלו לתורה, לחופה ולמעשים טובים.'})}
 function bBase(c){return (c.bag!=null?c.bag:BCAT.bag)+c.price}
 // ===== פרופיל לכל חג: מה המוצר המרכזי בבסיס, ומה כתוב בשלב 1 =====
 function bHol(hid){const d={choc:BCAT.choc,base:BCAT.base,t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שקית ממותגת, תבנית סיליקון לדונאטס ודף ברכה עם הלוגו שלכם.',lead:'שוקולד משובח ותבנית סיליקון לדונאטס',baseLbl:'שקית, דף ברכה, תבנית סיליקון'};
@@ -1819,6 +1847,7 @@ function closeGift(){ $("#giftModal").hidden=true; document.body.style.overflow=
 
 // simple line icons for holidays that don't have a photo yet
 const HOL_ICONS={
+  "birth":'<circle cx="22" cy="50" r="5"/><circle cx="44" cy="50" r="5"/><path d="M12 24h40c0 11-9 19-20 19S12 35 12 24zM32 24V10c11 0 20 6 20 14"/>',
   "hanukkah":'<path d="M8 30h48M32 30v20M24 54h16M12 30c0 8 9 12 20 12s20-4 20-12"/><path d="M12 30V18M20 30V18M26 30V18M38 30V18M44 30V18M52 30V18M32 30V12"/><path d="M32 6c2 2 2 4 0 5-2-1-2-3 0-5zM12 13c1.5 1.5 1.5 3 0 4-1.5-1-1.5-2.5 0-4zM52 13c1.5 1.5 1.5 3 0 4-1.5-1-1.5-2.5 0-4z"/>',
   "tu-bishvat":'<circle cx="32" cy="24" r="14"/><path d="M32 38v18M24 56h16M32 44l-6-5M32 47l6-5"/>',
   "valentines":'<path d="M32 52S12 39 12 25a10 10 0 0 1 20-3 10 10 0 0 1 20 3c0 14-20 27-20 27z"/>',
@@ -2273,7 +2302,7 @@ if(ALL.length)calc();else document.querySelector(".calc-sec").hidden=true;
 // ---------- greeting card preview
 $("#gLogo").onchange=e=>{const f=e.target.files&&e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{$("#gLogoImg").src=r.result;$("#gLogoImg").hidden=false;$("#gLogoDef").hidden=true};r.readAsDataURL(f)};
 $("#gBiz").oninput=()=>{const v=$("#gBiz").value.trim();$("#gName").textContent=v?`צוות ${v}`:"צוות העסק"};
-const _render=render;render=function(id){_render(id);$("#gHol").textContent=`${(CUR||NEXT).name} שמח!`};
+const _render=render;render=function(id){_render(id);$("#gHol").textContent=(CUR||NEXT).greet||`${(CUR||NEXT).name} שמח!`};
 route();
 
 // ===== נגישות =====
@@ -2420,8 +2449,8 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       <div class="bz-row">${it.price==null?'<span class="bz-price soon">המחיר יעודכן בקרוב</span>':`<span class="bz-price">${it.from?'<small>החל מ־</small>':''}${nis(it.price)}</span><span class="stp bz-stp"><button type="button" class="bz-inc" aria-label="עוד ${esc(it.name)}">+</button><output aria-live="polite">${n}</output><button type="button" class="bz-dec" aria-label="פחות ${esc(it.name)}">−</button></span>`}</div>
       ${it.price==null?'':(n?`<button type="button" class="add bz-add bz-x2">✓ נוסף למארז · חזרה למוצרים</button>`:`<button type="button" class="add bz-add bz-inc">הוספה למארז</button>`)}</div>`}
   function gcPrev(){const g=B.gc;if(!q('#gcHol'))return;
-    q('#gcHol').textContent=`${B.h?B.h.name:'חג'} שמח!`;
-    {const hn=B.h?B.h.name:'חג';q('#gcText').placeholder=`לדוגמה: תודה על העבודה המסורה לאורך כל השנה. ${B.h&&B.h.id==='pesach'?'חג פסח כשר ושמח':hn+' שמח'} לכם ולמשפחה!`;}
+    q('#gcHol').textContent=B.h&&B.h.greet?B.h.greet:`${B.h?B.h.name:'חג'} שמח!`;
+    {const hn=B.h?B.h.name:'חג';q('#gcText').placeholder=B.h&&B.h.gtext?'לדוגמה: '+B.h.gtext:`לדוגמה: תודה על העבודה המסורה לאורך כל השנה. ${B.h&&B.h.id==='pesach'?'חג פסח כשר ושמח':hn+' שמח'} לכם ולמשפחה!`;}
     q('#gcTextBox').hidden=g.mode!=='text';q('#gcOursNote').hidden=g.mode!=='ours';q('#gcFileBox').hidden=g.mode!=='file';
     q('#gcMsg').textContent=g.mode==='file'?'':g.mode==='ours'?'כאן תופיע הברכה שננסח עבורכם.':(g.text.trim()||'תודה על העבודה המסורה לאורך כל השנה.');
     const sig=g.sig.trim();q('#gcSigOut').innerHTML=sig?esc(sig).replace(/,\s*/,',<br><b>')+(sig.includes(',')?'</b>':''):'בברכה,<br><b>צוות העסק</b>';
