@@ -752,8 +752,8 @@ input::placeholder,textarea::placeholder{color:#8a90a0;-webkit-text-fill-color:#
 .bld-item{border:1.5px solid var(--line);border-radius:16px;padding:8px 8px 10px;display:flex;flex-direction:column;gap:6px;background:var(--navy-2);min-width:0;transition:border-color .15s}
 .bld-item.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,74,.14)}
 .bld-item .bi-img{width:100%;aspect-ratio:1;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
-.bld-item .bi-img img{width:100%;height:100%;object-fit:contain}
-.todo{display:block;font-style:normal;font-size:11px;font-weight:600;line-height:1.3;background:#fff3c4;color:#7a5200;border:1px dashed #c9a227;border-radius:6px;padding:2px 6px;margin-top:2px}.bld-choc .bc-ph{display:grid;place-items:center;aspect-ratio:4/3;width:100%;border-radius:10px;background:#fff;font-family:var(--latin);font-size:34px;color:var(--gold)}
+.bld-item .bi-img{position:relative}.bld-item .bi-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.bi-ill{display:block;font-size:11px;font-weight:400;color:#8a8a8a;line-height:1.3;margin-top:2px}.todo{display:block;font-style:normal;font-size:11px;font-weight:600;line-height:1.3;background:#fff3c4;color:#7a5200;border:1px dashed #c9a227;border-radius:6px;padding:2px 6px;margin-top:2px}.bld-choc .bc-ph{display:grid;place-items:center;aspect-ratio:4/3;width:100%;border-radius:10px;background:#fff;font-family:var(--latin);font-size:34px;color:var(--gold)}
 .bld-item .bi-ph{font-family:var(--latin);font-size:34px;color:var(--gold)}
 .bld-item b{font-size:14px;line-height:1.3}
 .bi-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -1182,7 +1182,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
         </section>
 
         <section class="bld-step" aria-labelledby="bs3">
-          <div class="st-hd"><span class="bld-n">2</span><div><h2 id="bs3">מוסיפים מתנות</h2><p>פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.</p></div></div>
+          <div class="st-hd"><span class="bld-n">2</span><div><h2 id="bs3">מוסיפים מתנות</h2><p id="bs3sub">פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.</p></div></div>
           <div class="bld-cats" id="bldCats" role="tablist" aria-label="קטגוריות מתנות"></div>
           <div class="bld-tools" id="bldTools">
             <label class="tool-ic" title="מיון"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/></svg><select id="bldSort" aria-label="מיון"><option value="pa">מחיר: מהנמוך לגבוה</option><option value="pd">מחיר: מהגבוה לנמוך</option><option value="nm">לפי שם</option></select></label>
@@ -1654,78 +1654,100 @@ var BCAT={
 const DRAFT_ON=false;
 const DRAFT={
   hol:{
-    'tu-bishvat':{t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שקית ממותגת, מארז פיצוחים קטן ודף ברכה עם הלוגו שלכם. הכול בבד״ץ העדה החרדית.',
-      lead:'שוקולד משובח ומארז פיצוחים ופירות יבשים',baseLbl:'שקית, דף ברכה, מארז פיצוחים קטן',
-      base:{name:'מארז פיצוחים קטן',pts:3,todo:'ספק, תמונה ומה יש בו'},
-      upg:{title:'משדרגים את מארז הפיצוחים',sub:'מארז פיצוחים קטן כבר כלול. אפשר להחליף אותו במארז גדול יותר.',
-        opts:[{id:'nutM',name:'מארז פיצוחים בינוני',price:20,pts:2,todo:'ספק, מחיר ותמונה'},
-              {id:'nutL',name:'מארז פיצוחים גדול',price:45,pts:4,todo:'ספק, מחיר ותמונה'}]},
-      choc:[{id:'p2',name:'2 פרלינים',img:'img/pralines-2.jpg',price:17,bag:35,pts:2,todo:'מחיר בסיס עם פיצוחים'},
-            {id:'p4',name:'4 פרלינים',img:'img/pralines-4.jpg',price:28,bag:35,pts:2,todo:'מחיר בסיס עם פיצוחים'},
-            {id:'p6',name:'6 פרלינים',img:'img/pralines-6.jpg',price:40,bag:35,pts:2,todo:'מחיר בסיס עם פיצוחים'},
-            {id:'p9',name:'9 פרלינים',img:'img/pralines-9.jpg',price:55,bag:35,pts:4,todo:'מחיר בסיס עם פיצוחים'},
-            {id:'p12',name:'12 פרלינים',img:'img/pralines-12.jpg',price:70,bag:35,pts:4,todo:'מחיר בסיס עם פיצוחים'}]},
-    'purim':{t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שקית ממותגת ודף ברכה עם הלוגו שלכם.',
-      lead:'שוקולד משובח',baseLbl:'שקית ודף ברכה',base:null,
-      choc:[{id:'p2',name:'2 פרלינים',img:'img/pralines-2.jpg',price:17,bag:20,pts:2,todo:'מחיר בלי תבנית'},
-            {id:'p4',name:'4 פרלינים',img:'img/pralines-4.jpg',price:28,bag:20,pts:2,todo:'מחיר בלי תבנית'},
-            {id:'p6',name:'6 פרלינים',img:'img/pralines-6.jpg',price:40,bag:20,pts:2,todo:'מחיר בלי תבנית'},
-            {id:'p9',name:'9 פרלינים',img:'img/pralines-9.jpg',price:55,bag:20,pts:4,todo:'מחיר בלי תבנית'},
-            {id:'p12',name:'12 פרלינים',img:'img/pralines-12.jpg',price:70,bag:20,pts:4,todo:'מחיר בלי תבנית'}]},
-    'pesach':{t1:'בוחרים פרלינים כשרים לפסח',sub1:'המחיר כולל שקית ממותגת ודף ברכה עם הלוגו שלכם. אפשר להוסיף גיפט קארד לרשתות החרדיות.',
-      lead:'פרלינים כשרים לפסח',baseLbl:'שקית ודף ברכה',base:null,
+    'tu-bishvat':{t1:'בוחרים את גודל המארז',sub1:'קופסה שקופה מחולקת לתאים. המחיר כולל תיקייה וכרטיס ברכה עם הלוגו שלכם. הכול בבד״ץ העדה החרדית.',
+      t3:'משדרגים ומוסיפים',sub3:'אפשר לשדרג את המארז עם כלי הגשה ולהוסיף מתנות. כל תוספת בתשלום. רוצים משהו אחר? בחרו "התאמה אישית".',
+      lead:'קופסה מחולקת לתאים, עם פיצוחים, פירות יבשים, שוקולדים או ג׳לים',baseLbl:'קופסה מחולקת לתאים, כרטיס ברכה בתיקייה',card:'כרטיס ברכה בתיקייה עם הלוגו שלכם',
+      base:{name:'פיצוחים',pts:0},
+      upg:{title:'בוחרים במה למלא',sub:'בוחרים אפשרות אחת, ונמלא בה את כל התאים במארז.',noIncl:true,
+        opts:[{id:'fDry',name:'פירות יבשים',price:0,pts:0},
+              {id:'fChoc',name:'שוקולדים',price:0,pts:0},
+              {id:'fJel',name:'ג׳לים',price:0,pts:0},
+              {id:'fMix',name:'מיקס: קצת מהכול',price:0,pts:0}]},
+      choc:[{id:'b4',name:'קופסה שקופה מחולקת ל־4',price:45,bag:0,pts:3,todo:'לוודא מספר תאים ומחיר בחנות, ותמונה'},
+            {id:'b6',name:'קופסה שקופה מחולקת ל־6',price:75,bag:0,pts:4,todo:'לוודא מספר תאים ומחיר בחנות, ותמונה'},
+            {id:'b8',name:'קופסה שקופה מחולקת ל־8',price:120,bag:0,pts:5,todo:'לוודא מספר תאים ומחיר בחנות, ותמונה'}]},
+    'purim':{t1:'בוחרים מארז חטיפים וממתקים',sub1:'המחיר כולל שקית ממותגת, פותחן יין וכרטיס ברכה בתיקייה עם הלוגו שלכם.',
+      lead:'מארז חטיפים וממתקים ופותחן יין',baseLbl:'שקית, כרטיס ברכה בתיקייה, פותחן יין',card:'כרטיס ברכה בתיקייה עם הלוגו שלכם',
+      base:{name:'פותחן יין',pts:2,todo:'ספק, מחיר ותמונה'},
+      choc:[{id:'s1',name:'מארז חטיפים וממתקים',price:25,bag:20,pts:4,todo:'ספק, מחיר ותמונה'},
+            {id:'s2',name:'מארז חטיפים גדול',price:45,bag:20,pts:6,todo:'ספק, מחיר ותמונה'},
+            {id:'s3',name:'מארז חטיפים יוקרתי',price:60,bag:20,pts:8,todo:'ספק, מחיר ותמונה'}]},
+    'pesach':{t1:'בוחרים שוקולד כשר לפסח',sub1:'המחיר כולל שקית ממותגת וכרטיס ברכה בתיקייה עם הלוגו שלכם. אפשר להוסיף גיפט קארד לרשתות החרדיות, בכל סכום.',
+      lead:'פרלינים כשרים לפסח',baseLbl:'שקית וכרטיס ברכה בתיקייה',base:null,card:'כרטיס ברכה בתיקייה עם הלוגו שלכם',
       choc:[{id:'p2',name:'2 פרלינים כשרים לפסח',img:'img/pralines-2.jpg',price:20,bag:20,pts:2,todo:'ספק כשר לפסח ותמונה'},
             {id:'p4',name:'4 פרלינים כשרים לפסח',img:'img/pralines-4.jpg',price:32,bag:20,pts:2,todo:'ספק כשר לפסח ותמונה'},
             {id:'p6',name:'6 פרלינים כשרים לפסח',img:'img/pralines-6.jpg',price:45,bag:20,pts:2,todo:'ספק כשר לפסח ותמונה'},
             {id:'p9',name:'9 פרלינים כשרים לפסח',img:'img/pralines-9.jpg',price:60,bag:20,pts:4,todo:'ספק כשר לפסח ותמונה'}]}
   },
   cats:[
-    {id:'pchoc',h:['purim'],name:'שוקולדים'},
-    {id:'psnack',h:['purim'],name:'חטיפים וממתקים'},
-    {id:'wine',h:['purim'],name:'יינות ומשקאות'},
-    {id:'bar',h:['purim'],name:'קנקנים, כוסות ואביזרי יין'},
+    {id:'pchoc',h:['purim'],name:'שוקולדים',img:'img/elkarif-cl12.webp'},
+    {id:'pmore',h:['purim'],name:'עוד שוקולדים, לפי מחיר',img:'img/elkarif-fr.webp'},
+    {id:'wine',h:['purim'],name:'יינות'},
+    {id:'liq',h:['purim'],name:'ליקרים'},
+    {id:'bar',h:['purim'],name:'כוסות, קנקנים ופותחנים'},
     {id:'gc',h:['pesach'],name:'גיפט קארד לרשתות החרדיות'},
     {id:'pkit',h:['pesach'],name:'לשולחן החג ולמטבח'},
     {id:'pel',h:['pesach'],name:'מכשירי חשמל לפסח'},
     {id:'serve',h:['pesach'],name:'כלי הגשה'},
-    {id:'tbchoc',h:['tu-bishvat'],name:'שוקולדים'},
-    {id:'tbnuts',h:['tu-bishvat'],name:'פיצוחים ופירות יבשים'},
-    {id:'tbgift',h:['tu-bishvat'],name:'מתנות נוספות: מגשי הגשה'}],
+    {id:'tbtray',h:['tu-bishvat'],name:'כלי הגשה לשדרוג המארז',img:'img/tu-mel-black.webp'},
+    {id:'fruit',h:['tu-bishvat'],name:'פירות טריים חתוכים ומעוצבים'},
+    {id:'tbchoc',h:['tu-bishvat'],name:'שוקולדים',img:'img/pralines-6.jpg'},
+    {id:'xchoc',h:['pesach'],name:'שוקולדים',img:'img/pralines-4.jpg'}],
   items:{
     'tu-bishvat':[
-      {id:'tb1',cat:'tbchoc',name:'שוקולד בצורת פירות',price:15,pts:2,todo:'מהקטלוג החדש: שם, מחיר ותמונה'},
-      {id:'tb2',cat:'tbchoc',name:'פירות יבשים מצופים שוקולד',price:20,pts:2,todo:'מהקטלוג החדש: שם, מחיר ותמונה'},
-      {id:'tb3',cat:'tbchoc',name:'טבלת שוקולד מעוצבת',price:18,pts:2,todo:'מהקטלוג החדש: שם, מחיר ותמונה'},
-      {id:'tn1',cat:'tbnuts',name:'תמרי מג׳הול',price:25,pts:3,todo:'ספק, מחיר ותמונה'},
-      {id:'tn2',cat:'tbnuts',name:'מארז פירות יבשים',price:30,pts:3,todo:'ספק, מחיר ותמונה'},
-      {id:'tn3',cat:'tbnuts',name:'פיצוחים מצופים',price:20,pts:2,todo:'ספק, מחיר ותמונה'},
-      {id:'sv1',cat:'tbgift',name:'מגש הגשה מחולק ל־4 תאים, אקריליק',price:35,pts:6,todo:'ספק, מחיר ותמונה'},
-      {id:'sv2',cat:'tbgift',name:'מגש עץ עם תאים',price:45,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'sv3',cat:'tbgift',name:'מגש זכוכית עם 3 קעריות',price:60,pts:10,todo:'ספק, מחיר ותמונה'},
-      {id:'sv6',cat:'tbgift',name:'מגש נירוסטה מחולק',price:30,pts:6,todo:'ספק (מטרפה), מחיר ותמונה'},
-      {id:'sv7',cat:'tbgift',name:'מגש מסתובב עם תאים',price:70,pts:10,todo:'ספק, מחיר ותמונה'},
-      {id:'sv8',cat:'tbgift',name:'מגש קרמיקה מחולק',price:55,pts:8,todo:'ספק, מחיר ותמונה'}],
+      {id:'tt1',cat:'tbtray',name:'מגש מלמין מחולק ל־3, לבן',img:'img/tu-mel-white.webp',price:15,pts:3},
+      {id:'tt2',cat:'tbtray',name:'מגש מלמין מחולק ל־3, שחור',img:'img/tu-mel-black.webp',price:15,pts:3},
+      {id:'tt3',cat:'tbtray',name:'מגש עלה ממתכת בגוון זהב',img:'img/tu-tray-leaf.webp',price:29,pts:4},
+      {id:'tt4',cat:'tbtray',name:'מגש מתכת שחור מחולק ל־3, עם ידית',img:'img/tu-tray-metal3.webp',price:59,pts:5},
+      {id:'tt5',cat:'tbtray',name:'מגש עץ יוקרתי מחולק ל־2',img:'img/tu-tray-wood.webp',price:64,pts:6},
+      {id:'fr1',cat:'fruit',name:'מגש פירות טריים חתוכים ומעוצבים, נשלח ישר לבית הלקוח',price:150,from:true,pts:1,todo:'מעצבת פירות, רמות מחיר ותמונות'},
+      ...BCAT.choc.map(c=>({...c,id:'tc-'+c.id,cat:'tbchoc'}))],
     'purim':[
-      {id:'pu1',cat:'pchoc',name:'שוקולד בצורת מסכה',price:15,pts:2,todo:'ספק, מחיר ותמונה'},
-      {id:'pu2',cat:'pchoc',name:'טבלת שוקולד עם הדפס "פורים שמח"',price:18,pts:2,todo:'ספק, מחיר ותמונה'},
-      {id:'pu3',cat:'pchoc',name:'מארז פרלינים לפורים',price:30,pts:3,todo:'ספק, מחיר ותמונה'},
-      {id:'ps1',cat:'psnack',name:'מארז חטיפים',price:20,pts:4,todo:'ספק, מחיר ותמונה'},
-      {id:'ps2',cat:'psnack',name:'סוכריות וממתקים',price:15,pts:3,todo:'ספק, מחיר ותמונה'},
-      {id:'ps3',cat:'psnack',name:'עוגיות ווופלים',price:18,pts:3,todo:'ספק, מחיר ותמונה'},
-      {id:'ps4',cat:'psnack',name:'מארז ממתקים גדול',price:35,pts:6,todo:'ספק, מחיר ותמונה'},
+      {id:'ek-tab',cat:'pchoc',name:'טבלת שוקולד (פיסטוק / שקדים / קראנץ׳ לוז / נוגט)',img:'img/elkarif-tab.webp',price:29,pts:2},
+      {id:'ek-cl6',cat:'pchoc',name:'מארז 6 פרלינים, סדרת Classic',img:'img/elkarif-cl6.webp',price:40,pts:3},
+      {id:'ek-cl12',cat:'pchoc',name:'מארז 12 פרלינים, סדרת Classic',img:'img/elkarif-cl12.webp',price:79,pts:4},
+      {id:'ek-frp',cat:'pchoc',name:'פררו פיסטוק',img:'img/elkarif-frp.webp',price:88,pts:4},
+      {id:'ek-w6',cat:'pchoc',name:'מארז יין ו־6 פרלינים',img:'img/elkarif-w6.webp',price:94,pts:6},
+      {id:'ek-lq1',cat:'pchoc',name:'זוג ליקרים (פיסטוק / נוגט) וכוסיות שוקולד',img:'img/elkarif-lq1.webp',price:104,pts:6},
+      {id:'ek-lq2',cat:'pchoc',name:'זוג ליקרים ו־8 פרלינים',img:'img/elkarif-lq2.webp',price:136,pts:6},
+      {id:'ek-lol',cat:'pmore',name:'סוכריית שוקולד על מקל',img:'img/elkarif-lol.webp',price:11,pts:1},
+      {id:'ek-fing',cat:'pmore',name:'אצבע שוקולד (קרם שקדים / פיסטוק / קראנץ׳ לוז / נוגט)',img:'img/elkarif-fing.webp',price:14,pts:1},
+      {id:'ek-cl4',cat:'pmore',name:'מארז 4 פרלינים, סדרת Classic',img:'img/elkarif-cl4.webp',price:30,pts:2},
+      {id:'ek-co6',cat:'pmore',name:'מארז 6 פרלינים, סדרת Cocoa',img:'img/elkarif-co6.webp',price:40,pts:3},
+      {id:'ek-fl6',cat:'pmore',name:'מארז 6 פרלינים, סדרת Flowers',img:'img/elkarif-fl6.webp',price:40,pts:3},
+      {id:'ek-gc4',cat:'pmore',name:'מארז 4 פרלינים ומעטפה לגיפט קארד',img:'img/elkarif-gc4.webp',price:40,pts:3},
+      {id:'ek-tb4',cat:'pmore',name:'מארז 4 פרלינים וטבלת שוקולד ממותגת',img:'img/elkarif-tb4.webp',price:51,pts:3},
+      {id:'ek-honey',cat:'pmore',name:'מארז 6 פרלינים ודבש',img:'img/elkarif-honey.webp',price:51,pts:4},
+      {id:'ek-flav',cat:'pmore',name:'שוקולד בטעמים ותוספות',img:'img/elkarif-flav.webp',price:56,pts:4,todo:'לברר עם אלקריף מה המוצר'},
+      {id:'ek-cl9',cat:'pmore',name:'מארז 9 פרלינים, סדרת Classic',img:'img/elkarif-cl9.webp',price:63,pts:4},
+      {id:'ek-fr',cat:'pmore',name:'פררו רושה',img:'img/elkarif-fr.webp',price:72,pts:4},
+      {id:'ek-co12',cat:'pmore',name:'מארז 12 פרלינים, סדרת Cocoa',img:'img/elkarif-co12.webp',price:79,pts:4},
+      {id:'ek-fl12',cat:'pmore',name:'מארז 12 פרלינים, סדרת Flowers',img:'img/elkarif-fl12.webp',price:79,pts:4},
+      {id:'ek-lq3',cat:'pmore',name:'זוג ליקרים ופררו רושה',img:'img/elkarif-lq3.webp',price:136,pts:6},
+      {id:'ek-cl18',cat:'pmore',name:'מארז 18 פרלינים, סדרת Classic',img:'img/elkarif-cl18.webp',price:142,pts:5},
+      {id:'ek-w12',cat:'pmore',name:'מארז יין ו־12 פרלינים',img:'img/elkarif-w12.webp',price:160,pts:8},
+      {id:'ek-tray',cat:'pmore',name:'מגש אירוח פרימיום',img:'img/elkarif-tray.webp',price:160,pts:10},
+      {id:'ek-book',cat:'pmore',name:'מארז פרימיום "ספר"',img:'img/elkarif-book.webp',price:200,pts:10},
       {id:'wn1',cat:'wine',name:'יין אדום יבש',price:60,from:true,pts:8,todo:'ספק (רישיון אלכוהול), מחיר ותמונה'},
-      {id:'wn2',cat:'wine',name:'מארז יין ושתי כוסות',price:110,pts:15,todo:'ספק, מחיר ותמונה'},
-      {id:'wn3',cat:'wine',name:'ליקר',price:70,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'wn4',cat:'wine',name:'וויסקי',price:120,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'br1',cat:'bar',name:'קנקן קריסטל',price:90,pts:12,todo:'ספק, מחיר ותמונה'},
-      {id:'br2',cat:'bar',name:'סט 2 כוסות יין',price:45,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'br3',cat:'bar',name:'פותחן יין חשמלי',price:60,pts:5,todo:'ספק, מחיר ותמונה'},
-      ],
+      {id:'wn2',cat:'wine',name:'יין מובחר',price:90,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'wn3',cat:'wine',name:'יין יוקרתי',price:150,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'wn4',cat:'wine',name:'מארז יין ושתי כוסות',price:110,pts:15,todo:'ספק, מחיר ותמונה'},
+      {id:'lq1',cat:'liq',name:'ליקר',price:70,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'lq2',cat:'liq',name:'ליקר פרימיום',price:110,from:true,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'br1',cat:'bar',name:'סט 2 כוסות יין',price:45,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'br2',cat:'bar',name:'סט 6 כוסות יין',price:90,pts:14,todo:'ספק, מחיר ותמונה'},
+      {id:'br3',cat:'bar',name:'קנקן זכוכית',price:70,pts:12,todo:'ספק, מחיר ותמונה'},
+      {id:'br4',cat:'bar',name:'קנקן קריסטל',price:120,pts:12,todo:'ספק, מחיר ותמונה'},
+      {id:'br5',cat:'bar',name:'סט כוסיות ליקר',price:50,pts:6,todo:'ספק, מחיר ותמונה'},
+      {id:'br6',cat:'bar',name:'בקבוק ליקר מזכוכית',price:60,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'br7',cat:'bar',name:'בקבוק ליקר מקריסטל',price:110,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'br8',cat:'bar',name:'סט פותחן יין ואביזרים',price:60,pts:5,todo:'ספק, מחיר ותמונה'},
+      {id:'br9',cat:'bar',name:'פותחן יין חשמלי',price:70,pts:5,todo:'ספק, מחיר ותמונה'}],
     'pesach':[
-      {id:'gc1',cat:'gc',name:'שי כארד ₪100, מימוש בכ־500 רשתות וחנויות',price:100,pts:1,todo:'עמלה/הנחה ותמונה'},
-      {id:'gc2',cat:'gc',name:'שי כארד ₪200',price:200,pts:1,todo:'עמלה/הנחה ותמונה'},
-      {id:'gc3',cat:'gc',name:'שי כארד ₪500',price:500,pts:1,todo:'עמלה/הנחה ותמונה'},
-      {id:'gc4',cat:'gc',name:'שי כארד ₪1,000',price:1000,pts:1,todo:'עמלה/הנחה ותמונה'},
+      {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
+      {id:'gc2',cat:'gc',name:'גיפט קארד ₪200',price:200,pts:1,todo:'תמחור ותמונת כרטיס'},
+      {id:'gc3',cat:'gc',name:'גיפט קארד ₪500',price:500,pts:1,todo:'תמחור ותמונת כרטיס'},
+      {id:'gc4',cat:'gc',name:'גיפט קארד ₪1,000',price:1000,pts:1,todo:'תמחור ותמונת כרטיס'},
       {id:'gc5',cat:'gc',name:'גיפט קארד בסכום אחר',price:null,pts:1,todo:'איך מזמינים סכום חופשי'},
       {id:'pk1',cat:'pkit',name:'קערת ליל הסדר',price:80,from:true,pts:12,todo:'ספק, מחיר ותמונה'},
       {id:'pk2',cat:'pkit',name:'סט כלי הגשה לחג',price:90,pts:15,todo:'ספק, מחיר ותמונה'},
@@ -1733,10 +1755,12 @@ const DRAFT={
       {id:'pe1',cat:'pel',name:'מעבד מזון',price:250,from:true,pts:40,big:true,todo:'ספק (מחסני חשמל / באג), מחיר ותמונה'},
       {id:'pe2',cat:'pel',name:'בלנדר מוט',price:150,from:true,pts:25,big:true,todo:'ספק, מחיר ותמונה'},
       {id:'pe3',cat:'pel',name:'מיחם חשמלי לשבת',price:200,from:true,pts:30,big:true,todo:'ספק, מחיר ותמונה'},
-      {id:'sv5',cat:'serve',name:'מגש הגשה מעוצב',price:50,pts:10,todo:'ספק, מחיר ותמונה'}]}
+      {id:'sv5',cat:'serve',name:'מגש הגשה מעוצב',price:50,pts:10,todo:'ספק, מחיר ותמונה'},
+      {id:'xp6',cat:'xchoc',name:'6 פרלינים כשרים לפסח',img:'img/pralines-6.jpg',price:45,pts:2,todo:'ספק כשר לפסח'},
+      {id:'xp12',cat:'xchoc',name:'12 פרלינים כשרים לפסח',img:'img/pralines-12.jpg',price:80,pts:4,todo:'ספק כשר לפסח'}]}
 };
 if(DRAFT_ON){BCAT.hol=DRAFT.hol;Object.entries(DRAFT.hol).forEach(([hid,P])=>{if(P.upg)DRAFT.items[hid]=[...P.upg.opts.map(o=>({...o,cat:'_upg',upg:true})),...(DRAFT.items[hid]||[])]});BCAT.cats=[...BCAT.cats.filter(c=>c.id!=='elec'),...DRAFT.cats,...BCAT.cats.filter(c=>c.id==='elec')];Object.assign(BCAT.items,DRAFT.items);
-  BCAT.cats.forEach(c=>{if(c.id==='elec')c.h=['hanukkah','purim']})}
+  BCAT.cats.forEach(c=>{if(c.id==='elec')c.h=['hanukkah']})}
 function bBase(c){return (c.bag!=null?c.bag:BCAT.bag)+c.price}
 // ===== פרופיל לכל חג: מה המוצר המרכזי בבסיס, ומה כתוב בשלב 1 =====
 function bHol(hid){const d={choc:BCAT.choc,base:BCAT.base,t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שקית ממותגת, תבנית סיליקון לדונאטס ודף ברכה עם הלוגו שלכם.',lead:'שוקולד משובח ותבנית סיליקון לדונאטס',baseLbl:'שקית, דף ברכה, תבנית סיליקון'};
@@ -2313,7 +2337,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
   }
   function why(P){
     if(P.separate.length)return `הכול לא נכנס בשקית הגדולה, אז ${P.separate.map(s=>s.name).join(' ו')} ${P.separate.length>1?'יגיעו עטופים':'יגיע עטוף'} בנייר VENIA עם סרט זהב, צמוד ל${BCAT.packs[P.pack].name}.`;
-    if(P.pack==='bag'){const base=['שקית ממותגת','דף ברכה עם הלוגו שלכם',P.choc.name,...(P.baseItem?[P.baseItem.name]:[])],add=P.counts.filter(i=>!i.upg).map(i=>i.name+(i.q>1?` ×${i.q}`:'')),all=[...base,...add];
+    if(P.pack==='bag'){const base=['שקית ממותגת',(bHol(B.h?B.h.id:'').card||'דף ברכה עם הלוגו שלכם'),P.choc.name,...(P.baseItem?[P.baseItem.name]:[])],add=P.counts.filter(i=>!i.upg).map(i=>i.name+(i.q>1?` ×${i.q}`:'')),all=[...base,...add];
       const L=all[all.length-1];return 'במארז: '+all.slice(0,-1).join(', ')+(/^\d/.test(L)?' ו־':' ו')+L+'.'}
     if(P.pack==='med')return 'המתנות כבר לא נכנסות בשקית הקטנה, אז המארז עבר לשקית בינונית.';
     return 'השקית הבינונית קטנה מדי, אז המארז עבר לשקית הגדולה.';
@@ -2325,13 +2349,13 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     q('#bldCrumb').textContent=`מארזי ${h.name}`;
     q('#bldEyebrow').textContent=h.when;
     q('#bldH').textContent=`מארזי ${h.name}`;
-    const HP=bHol(h.id);q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bldLeadMid').textContent=HP.lead;
+    const HP=bHol(h.id);q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bs3').textContent=HP.t3||'מוסיפים מתנות';q('#bs3sub').textContent=HP.sub3||'פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.';q('#bldLeadMid').textContent=HP.lead;
     if(!HP.choc.some(c=>c.id===B.choc))B.choc=HP.choc[0].id;
     const UP=HP.upg;q('#bldUpgStep').hidden=!UP;
     if(UP){q('#bsU').textContent=UP.title;q('#bsUsub').textContent=UP.sub;const curU=UP.opts.find(o=>B.q[o.id]>0);
-      q('#bldUpg').innerHTML=[{id:'',name:HP.base.name,price:0,todo:HP.base.todo},...UP.opts].map(o=>`<button type="button" class="bld-choc" data-bupg="${o.id}" aria-pressed="${(curU?curU.id:'')===o.id}"><span class="bc-ph" aria-hidden="true">✦</span><b>${esc(o.name)}</b><span>${o.price?'+'+nis(o.price):'כלול במארז'}</span>${o.todo?`<em class="todo">חסר: ${esc(o.todo)}</em>`:''}</button>`).join('')}
+      q('#bldUpg').innerHTML=[{id:'',name:HP.base.name,img:HP.base.img,price:0,todo:HP.base.todo},...UP.opts].map(o=>`<button type="button" class="bld-choc" data-bupg="${o.id}" aria-pressed="${(curU?curU.id:'')===o.id}">${o.img?`<img src="${o.img}" alt="">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${esc(o.name)}</b>${o.img?'<small class="bi-ill">התמונה להמחשה בלבד</small>':''}<span>${o.price?'+'+nis(o.price):(UP.noIncl?'':'כלול במארז')}</span>${o.todo?`<em class="todo">חסר: ${esc(o.todo)}</em>`:''}</button>`).join('')}
     {let n=0;q('#buildPage').querySelectorAll('.bld-step').forEach(st=>{if(!st.hidden){const b=st.querySelector('.bld-n');if(b)b.textContent=++n}})}
-    q('#bldChocs').innerHTML=HP.choc.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b><span>מארז ${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
+    q('#bldChocs').innerHTML=HP.choc.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b>${c.img?'<small class="bi-ill">התמונה להמחשה בלבד</small>':''}<span>מארז ${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
     const catsWith=BCAT.cats.filter(c=>!c.h||c.h.includes(h.id)).map(c=>{const its=items.filter(i=>i.cat===c.id);const sel=its.reduce((a,i)=>a+(B.q[i.id]||0),0);return {...c,n:its.length,sel,img:c.img||(its.find(i=>i.img)||{}).img||''}});
     if(!B.cat)B.cat='all';
     // קטגוריות נפתחות במקום (אקורדיון): הקטגוריה הפתוחה מציגה את המוצרים מתחתיה, והשאר נשארות גלויות
@@ -2340,7 +2364,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const pr=(B.price||'all').split('-').map(Number),so=B.sort||'pa',pv=x=>x.price==null?1e9:x.price;
     const itemCard=i=>{const n=B.q[i.id]||0;
         return `<div class="bld-item${n?' on':''}"><div class="bi-img"${i.img?` data-bzoom="${i.id}" role="button" tabindex="0" aria-label="הגדלת התמונה: ${esc(i.name)}"`:''}>${i.img?`<img src="${i.img}" alt="">`:'<span class="bi-ph" aria-hidden="true">✦</span>'}</div>
-        <b>${esc(i.name)}</b>${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
+        <b>${esc(i.name)}</b>${i.img?'<small class="bi-ill">התמונה להמחשה בלבד</small>':''}${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
         <div class="bi-row">${i.price==null?'<span class="bi-price soon">המחיר יעודכן בקרוב</span>':`<span class="bi-price">${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span></span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
     const panel=c=>{let shown=items.filter(i=>i.cat===c.id&&(!B.price||B.price==='all'||(i.price!=null&&i.price>pr[0]&&i.price<=pr[1])));
       shown=shown.slice().sort(so==='pd'?(a,b)=>(b.price==null?-1:b.price)-(a.price==null?-1:a.price):so==='nm'?(a,b)=>a.name.localeCompare(b.name,'he'):(a,b)=>pv(a)-pv(b));
@@ -2392,6 +2416,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       ${it.price==null?'':(n?`<button type="button" class="add bz-add bz-x2">✓ נוסף למארז · חזרה למוצרים</button>`:`<button type="button" class="add bz-add bz-inc">הוספה למארז</button>`)}</div>`}
   function gcPrev(){const g=B.gc;if(!q('#gcHol'))return;
     q('#gcHol').textContent=`${B.h?B.h.name:'חג'} שמח!`;
+    {const hn=B.h?B.h.name:'חג';q('#gcText').placeholder=`לדוגמה: תודה על העבודה המסורה לאורך כל השנה. ${B.h&&B.h.id==='pesach'?'חג פסח כשר ושמח':hn+' שמח'} לכם ולמשפחה!`;}
     q('#gcTextBox').hidden=g.mode!=='text';q('#gcFileBox').hidden=g.mode!=='file';
     q('#gcMsg').textContent=g.mode==='file'?'':(g.text.trim()||'תודה על העבודה המסורה לאורך כל השנה.');
     const sig=g.sig.trim();q('#gcSigOut').innerHTML=sig?esc(sig).replace(/,\s*/,',<br><b>')+(sig.includes(',')?'</b>':''):'בברכה,<br><b>צוות העסק</b>';
