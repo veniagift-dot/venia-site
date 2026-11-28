@@ -1194,17 +1194,19 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
         </section>
 
         <section class="bld-step" aria-labelledby="bs4">
-          <div class="st-hd"><span class="bld-n">3</span><div><h2 id="bs4">כרטיס ברכה</h2><p>בכל מארז, בלי תוספת תשלום. כתבו לנו את הברכה ואנחנו נעצב ונדפיס, או העלו כרטיס מעוצב.</p></div></div>
+          <div class="st-hd"><span class="bld-n">3</span><div><h2 id="bs4">כרטיס ברכה</h2><p>כלול בכל מארז, בלי תוספת תשלום. כתבו את הברכה ואנחנו נעצב ונדפיס, העלו כרטיס מעוצב משלכם, או השאירו לנו לנסח ברכה. מה שצריך מכם: רק הלוגו.</p></div></div>
           <div class="gc-grid">
             <div class="gc-form">
               <div class="gc-mode" role="radiogroup" aria-label="סוג הכרטיס">
-                <label><input type="radio" name="gcMode" value="text" checked> כתבו לנו ברכה</label>
-                <label><input type="radio" name="gcMode" value="file"> יש לי כרטיס מעוצב</label>
+                <label><input type="radio" name="gcMode" value="text" checked> נכתוב את הברכה בעצמנו</label>
+                <label><input type="radio" name="gcMode" value="file"> יש לנו כרטיס מעוצב</label>
+                <label><input type="radio" name="gcMode" value="ours"> תנסחו לנו ברכה</label>
               </div>
               <div id="gcTextBox">
                 <label for="gcText">נוסח הברכה</label>
                 <textarea id="gcText" rows="3" placeholder="לדוגמה: תודה על העבודה המסורה לאורך כל השנה. חנוכה שמח לכם ולמשפחה!"></textarea>
               </div>
+              <p id="gcOursNote" class="bld-disc-note" hidden>אנחנו ננסח ברכה מכובדת שמתאימה לחג ולעסק שלכם, ונשלח לכם לאישור לפני ההדפסה. רק תוסיפו חתימה ולוגו.</p>
               <div id="gcFileBox" hidden>
                 <label for="gcCard">קובץ הכרטיס (תמונה או PDF)</label>
                 <input id="gcCard" type="file" accept="image/*,application/pdf">
@@ -1655,9 +1657,9 @@ var BCAT={
 const DRAFT_ON=false;
 const DRAFT={
   hol:{
-    'tu-bishvat':{t1:'בוחרים את גודל המארז',sub1:'קופסה שקופה מחולקת לתאים. המחיר כולל תיקייה וכרטיס ברכה עם הלוגו שלכם. הכול בבד״ץ העדה החרדית.',
+    'tu-bishvat':{t1:'בוחרים את גודל המארז',sub1:'קופסה שקופה מחולקת לתאים. המחיר כולל כרטיס ברכה עם הלוגו שלכם, בתיקייה. הכול בבד״ץ העדה החרדית.',
       t3:'משדרגים ומוסיפים',sub3:'אפשר לשדרג את המארז עם כלי הגשה ולהוסיף מתנות. כל תוספת בתשלום. רוצים משהו אחר? בחרו "התאמה אישית".',
-      lead:'קופסה מחולקת לתאים, עם פיצוחים, פירות יבשים, שוקולדים או ג׳לים',baseLbl:'קופסה מחולקת לתאים, כרטיס ברכה בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',card:'כרטיס ברכה בתיקייה עם הלוגו שלכם',
+      lead:'קופסה מחולקת לתאים, עם פיצוחים, פירות יבשים, שוקולדים או ג׳לים',baseLbl:'קופסה מחולקת לתאים, כרטיס ברכה בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',
       base:{name:'פיצוחים',img:'img/tu-fill-nuts.webp',pts:0},
       upg:{title:'בוחרים במה למלא',sub:'בוחרים אפשרות אחת, ונמלא בה את כל התאים במארז.',noIncl:true,
         opts:[{id:'fDry',name:'פירות יבשים',img:'img/tu-fill-dry.webp',price:0,pts:0},
@@ -1667,8 +1669,8 @@ const DRAFT={
       choc:[{id:'b4',name:'קופסה שקופה מחולקת ל־4 תאים',img:'img/tu-box4.webp',price:50,bag:0,pts:3},
             {id:'b7',name:'קופסה שקופה מחולקת ל־7 תאים',img:'img/tu-box7.webp',price:75,bag:0,pts:4}]},
 
-    'purim':{t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שוקולד, בקבוק יין עם פותחן, וכרטיס ברכה בתיקייה גדולה עם הלוגו שלכם.',
-      lead:'שוקולד משובח ובקבוק יין עם פותחן',baseLbl:'כרטיס ברכה בתיקייה, בקבוק יין ופותחן',card:'כרטיס ברכה בתיקייה עם הלוגו שלכם',leadCard:'כרטיס ברכה ממותג בתיקייה',
+    'purim':{t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שוקולד, בקבוק יין עם פותחן, וכרטיס ברכה עם הלוגו שלכם, בתיקייה גדולה.',
+      lead:'שוקולד משובח ובקבוק יין עם פותחן',baseLbl:'שוקולד, בקבוק יין ופותחן, כרטיס ברכה עם הלוגו שלכם, בתיקייה גדולה',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
       base:{name:'בקבוק יין ופותחן',pts:8,todo:'איזה יין בבסיס ומחיר'},
       upg:{title:'יין או ליקר?',sub:'בקבוק יין עם פותחן כבר כלול. אפשר להחליף אותו בבקבוק ליקר.',
         opts:[{id:'bLiq',name:'בקבוק ליקר במקום יין',price:0,pts:8,todo:'איזה ליקר ומחיר'}]},
@@ -1676,12 +1678,11 @@ const DRAFT={
             {id:'ek-cl4',name:'מארז 4 פרלינים',img:'img/elkarif-cl4.webp',price:30,bag:60,pts:2,todo:'מחיר בסיס סופי (יין + תיקייה)'},
             {id:'ek-cl6',name:'מארז 6 פרלינים',img:'img/elkarif-cl6.webp',price:40,bag:60,pts:3,todo:'מחיר בסיס סופי (יין + תיקייה)'},
             {id:'ek-cl9',name:'מארז 9 פרלינים',img:'img/elkarif-cl9.webp',price:63,bag:60,pts:4,todo:'מחיר בסיס סופי (יין + תיקייה)'}]},
-    'pesach':{t1:'בוחרים שוקולד כשר לפסח',sub1:'המחיר כולל שקית ממותגת וכרטיס ברכה בתיקייה עם הלוגו שלכם. אפשר להוסיף גיפט קארד לרשתות החרדיות, בכל סכום.',
-      lead:'פרלינים כשרים לפסח',baseLbl:'שקית וכרטיס ברכה בתיקייה',base:null,leadCard:'כרטיס ברכה ממותג בתיקייה',card:'כרטיס ברכה בתיקייה עם הלוגו שלכם',
-      choc:[{id:'p2',name:'2 פרלינים כשרים לפסח',img:'img/pralines-2.jpg',price:20,bag:20,pts:2,todo:'ספק כשר לפסח ותמונה'},
-            {id:'p4',name:'4 פרלינים כשרים לפסח',img:'img/pralines-4.jpg',price:32,bag:20,pts:2,todo:'ספק כשר לפסח ותמונה'},
-            {id:'p6',name:'6 פרלינים כשרים לפסח',img:'img/pralines-6.jpg',price:45,bag:20,pts:2,todo:'ספק כשר לפסח ותמונה'},
-            {id:'p9',name:'9 פרלינים כשרים לפסח',img:'img/pralines-9.jpg',price:60,bag:20,pts:4,todo:'ספק כשר לפסח ותמונה'}]}
+    'pesach':{t1:'בוחרים מפיץ ריח',sub1:'מפיץ ריח איכותי של דבוס, וכרטיס ברכה עם הלוגו שלכם, בתיקייה. אפשר לשדרג לגודל גדול יותר.',
+      lead:'מפיץ ריח איכותי של דבוס',baseLbl:'מפיץ ריח, כרטיס ברכה עם הלוגו שלכם, בתיקייה',base:null,card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
+      choc:[{id:'d1',name:'מפיץ ריח קטן',price:60,bag:0,pts:3,todo:'מחיר ותמונה מדבוס'},
+            {id:'d2',name:'מפיץ ריח בינוני',price:90,bag:0,pts:4,todo:'מחיר ותמונה מדבוס'},
+            {id:'d3',name:'מפיץ ריח גדול',price:130,bag:0,pts:5,todo:'מחיר ותמונה מדבוס'}]}
   },
   cats:[
     {id:'pchoc',h:['purim'],name:'שוקולדים, לפי מחיר',img:'img/elkarif-cl12.webp'},
@@ -1739,11 +1740,12 @@ const DRAFT={
       {id:'lq1',cat:'liq',name:'ליקר',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
       {id:'lq2',cat:'liq',name:'ליקר פרימיום',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
       {id:'lq3',cat:'liq',name:'ויסקי',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'gl1',cat:'glass',name:'כוסות יין',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'gl2',cat:'glass',name:'כוסות שמפניה',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'gl1',cat:'glass',name:'כוסות יין',img:'img/pu-wineglass.webp',price:null,pts:8,todo:'ספק ומחיר'},
+      {id:'gl2',cat:'glass',name:'כוסות שמפניה',img:'img/pu-champ.webp',price:null,pts:8,todo:'ספק ומחיר'},
       {id:'gl3',cat:'glass',name:'כוסות ויסקי',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
       {id:'gl4',cat:'glass',name:'בקבוק יין',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
       {id:'gl5',cat:'glass',name:'בקבוק ליקר',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'gl6',cat:'glass',name:'קנקן יין מזכוכית',img:'img/pu-decanter.webp',price:null,pts:8,todo:'ספק ומחיר'},
       {id:'fs1',cat:'fish',name:'מגש דגים מעוצב',price:null,pts:1,todo:'ספק, רמות מחיר ותמונות'}],
     'pesach':[
       {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
@@ -1995,7 +1997,7 @@ function saveCart(){try{localStorage.setItem("venia-cart",JSON.stringify(CART))}
 function findGift(l){const p=((PRODUCTS[l.h]||{})[l.t]||[])[l.i];return p?{p,h:HOLIDAYS.find(x=>x.id===l.h),t:TIERS.find(x=>x.id===l.t)}:null}
 CART=CART.filter(l=>l&&l.b&&BCAT.items[l.h]);
 function gcDet(g){if(!g)return["כרטיס ברכה: ננסח יחד"];const o=[];
-  o.push(g.mode==='file'?`כרטיס ברכה: קובץ מעוצב${g.card?" ("+g.card+")":""}`:`כרטיס ברכה: ${g.text?"״"+g.text+"״":"ננסח יחד"}`);
+  o.push(g.mode==='file'?`כרטיס ברכה: קובץ מעוצב${g.card?" ("+g.card+")":""}`:g.mode==='ours'?'כרטיס ברכה: VENIA תנסח ותשלח לאישור':`כרטיס ברכה: ${g.text?"״"+g.text+"״":"ננסח יחד"}`);
   if(g.sig)o.push(`חתימה: ${g.sig}`);if(g.logo)o.push(`לוגו: ${g.logo}`);return o}
 function lineKey(l){return JSON.stringify([l.h,l.c,l.it,l.g||null])}
 function lineInfo(l){const h=HOLIDAYS.find(x=>x.id===l.h)||{name:""};const P=bPlan(l.h,l.c,l.it);
@@ -2420,8 +2422,8 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
   function gcPrev(){const g=B.gc;if(!q('#gcHol'))return;
     q('#gcHol').textContent=`${B.h?B.h.name:'חג'} שמח!`;
     {const hn=B.h?B.h.name:'חג';q('#gcText').placeholder=`לדוגמה: תודה על העבודה המסורה לאורך כל השנה. ${B.h&&B.h.id==='pesach'?'חג פסח כשר ושמח':hn+' שמח'} לכם ולמשפחה!`;}
-    q('#gcTextBox').hidden=g.mode!=='text';q('#gcFileBox').hidden=g.mode!=='file';
-    q('#gcMsg').textContent=g.mode==='file'?'':(g.text.trim()||'תודה על העבודה המסורה לאורך כל השנה.');
+    q('#gcTextBox').hidden=g.mode!=='text';q('#gcOursNote').hidden=g.mode!=='ours';q('#gcFileBox').hidden=g.mode!=='file';
+    q('#gcMsg').textContent=g.mode==='file'?'':g.mode==='ours'?'כאן תופיע הברכה שננסח עבורכם.':(g.text.trim()||'תודה על העבודה המסורה לאורך כל השנה.');
     const sig=g.sig.trim();q('#gcSigOut').innerHTML=sig?esc(sig).replace(/,\s*/,',<br><b>')+(sig.includes(',')?'</b>':''):'בברכה,<br><b>צוות העסק</b>';
     const fn=q('#gcFileNote');fn.hidden=!(g.mode==='file');fn.textContent=g.card?`הכרטיס שלכם: ${g.card.name}`:'כאן יודפס הכרטיס שתעלו';
     q('#gcHol').hidden=g.mode==='file';}
@@ -2448,7 +2450,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const d=e.target.closest('[data-bdec]');if(d){B.q[d.dataset.bdec]=Math.max(0,(B.q[d.dataset.bdec]||0)-1);render();return}
     if(e.target.closest('#bldMinus')){B.n=Math.max(1,B.n-1);render();return}
     if(e.target.closest('#bldPlus')){B.n=B.n+1;render();return}
-    if(e.target.closest('#bldAdd')){const g=B.gc;if(g.mode==='file'&&!g.card){q('#gcCard').focus();q('#gcFileNote').textContent='צריך לבחור את קובץ הכרטיס, או לעבור ל״כתבו לנו ברכה״';return}
+    if(e.target.closest('#bldAdd')){const g=B.gc;if(g.mode==='file'&&!g.card){q('#gcCard').focus();q('#gcFileNote').textContent='צריך לבחור את קובץ הכרטיס, או לבחור באפשרות אחרת';return}
       bAdd(B.h.id,B.choc,B.q,Math.max(1,parseInt(B.n)||1),{mode:g.mode,text:g.text.trim(),sig:g.sig.trim(),logo:g.logo,card:g.mode==='file'?g.card:null});q('#bldAdded').hidden=false;return}
     if(e.target.closest('#bldGoCart')){openCart(true);return}
     if(e.target.closest('#bldBarGo')){e.preventDefault();q('#bldSum').scrollIntoView({behavior:'smooth',block:'start'});return}
