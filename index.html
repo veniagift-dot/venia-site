@@ -753,7 +753,7 @@ input::placeholder,textarea::placeholder{color:#8a90a0;-webkit-text-fill-color:#
 .bld-item.on{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,74,.14)}
 .bld-item .bi-img{width:100%;aspect-ratio:1;border-radius:12px;background:#fff;display:grid;place-items:center;overflow:hidden}
 .bld-item .bi-img{position:relative}.bld-item .bi-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.bi-ill{display:block;font-size:11px;font-weight:400;color:#8a8a8a;line-height:1.3;margin-top:2px}.bi-hd{margin:14px 4px 8px;font-size:15px;color:var(--gold)}.todo{display:block;font-style:normal;font-size:11px;font-weight:600;line-height:1.3;background:#fff3c4;color:#7a5200;border:1px dashed #c9a227;border-radius:6px;padding:2px 6px;margin-top:2px}.bld-choc .bc-ph{display:grid;place-items:center;aspect-ratio:4/3;width:100%;border-radius:10px;background:#fff;font-family:var(--latin);font-size:34px;color:var(--gold)}
+.bi-ill{display:block;font-size:11px;font-weight:400;color:#8a8a8a;line-height:1.3;margin-top:2px}.bi-hd{margin:14px 4px 8px;font-size:15px;color:var(--gold)}.bi-bud{display:block;margin-top:8px;font-size:13px;font-weight:600;color:var(--ink)}.bi-bud span{display:flex;align-items:center;gap:4px;margin-top:4px}.bi-bud input{width:100%;padding:6px 8px;border:1px solid var(--line);border-radius:8px;font:inherit}.bi-bud small{display:block;color:#a05a00;font-weight:500;margin-top:3px}.todo{display:block;font-style:normal;font-size:11px;font-weight:600;line-height:1.3;background:#fff3c4;color:#7a5200;border:1px dashed #c9a227;border-radius:6px;padding:2px 6px;margin-top:2px}.bld-choc .bc-ph{display:grid;place-items:center;aspect-ratio:4/3;width:100%;border-radius:10px;background:#fff;font-family:var(--latin);font-size:34px;color:var(--gold)}
 .bld-item .bi-ph{font-family:var(--latin);font-size:34px;color:var(--gold)}
 .bld-item b{font-size:14px;line-height:1.3}
 .bi-row{display:flex;justify-content:space-between;align-items:center;gap:6px}
@@ -1721,7 +1721,7 @@ const DRAFT={
       {id:'tt3',cat:'tbtray',name:'מגש עלה ממתכת בגוון זהב',img:'img/tu-tray-leaf.webp',price:29,pts:4},
       {id:'tt4',cat:'tbtray',name:'מגש מתכת שחור מחולק ל־3, עם ידית',img:'img/tu-tray-metal3.webp',price:59,pts:5},
       {id:'tt5',cat:'tbtray',name:'מגש עץ יוקרתי מחולק ל־2',img:'img/tu-tray-wood.webp',price:64,pts:6},
-      {id:'fr1',cat:'fruit',name:'מגשי פירות מעוצבים',img:'img/tu-fruit.webp',price:0,ptxt:'לפי תקציב',pts:1},
+      {id:'fr1',cat:'fruit',name:'מגשי פירות מעוצבים',img:'img/tu-fruit.webp',price:0,ptxt:'לפי תקציב',budget:true,bmin:150,pts:1},
       ...BCAT.choc.map(c=>({...c,id:'tc-'+c.id,cat:'tbchoc'}))],
     'purim':[
       {id:'ek-tab',cat:'pchoc',name:'טבלת שוקולד (פיסטוק / שקדים / קראנץ׳ לוז / נוגט)',img:'img/elkarif-tab.webp',price:29,pts:2},
@@ -2031,7 +2031,7 @@ function gcDet(g){if(!g)return["כרטיס ברכה: ננסח יחד"];const o=[
   if(g.sig)o.push(`חתימה: ${g.sig}`);if(g.logo)o.push(`לוגו: ${g.logo}`);return o}
 function lineKey(l){return JSON.stringify([l.h,l.c,l.it,l.g||null])}
 function lineInfo(l){const h=HOLIDAYS.find(x=>x.id===l.h)||{name:""};const P=bPlan(l.h,l.c,l.it);
-  const det=[`שוקולד: ${P.choc.name}`,...P.counts.map(i=>`${i.name}${i.q>1?" ×"+i.q:""}${i.ptxt?" ("+i.ptxt+", לתאם תקציב)":""}`),...(P.separate.length?[`עטוף בנפרד: ${P.separate.map(x=>x.name).join(", ")}`]:[]),...gcDet(l.g)];
+  const det=[`שוקולד: ${P.choc.name}`,...P.counts.map(i=>`${i.name}${i.q>1?" ×"+i.q:""}${i.budget?(i.price?" (תקציב "+nis(i.price)+" למגש)":" (לתאם תקציב)"):""}`),...(P.separate.length?[`עטוף בנפרד: ${P.separate.map(x=>x.name).join(", ")}`]:[]),...gcDet(l.g)];
   return {title:`מארז ${h.name}`,hol:h.name,pack:BCAT.packs[P.pack].name+(P.separate.length?" + עטיפה נפרדת":""),unit:P.unit,img:P.choc.img||"img/bag-venia.webp",det}}
 const GFILES={}; // קבצי לוגו/כרטיס נשמרים בזיכרון עד שליחת ההזמנה
 function bAdd(h,c,it,q,gc){const clean={};Object.keys(it||{}).sort().forEach(k=>{if(it[k]>0)clean[k]=it[k]});
@@ -2399,7 +2399,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const itemCard=i=>{const n=B.q[i.id]||0;
         return `<div class="bld-item${n?' on':''}"><div class="bi-img"${i.img?` data-bzoom="${i.id}" role="button" tabindex="0" aria-label="הגדלת התמונה: ${esc(i.name)}"`:''}>${i.img?`<img src="${i.img}" alt="">`:'<span class="bi-ph" aria-hidden="true">✦</span>'}</div>
         <b>${esc(i.name)}</b>${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
-        <div class="bi-row">${i.price==null?`<span class="bi-price soon">${i.ptxt||'המחיר יעודכן בקרוב'}</span>`:`<span class="bi-price">${i.ptxt?`<span style="font-size:15px">${i.ptxt}</span>`:`${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span>`}</span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
+        <div class="bi-row">${i.price==null?`<span class="bi-price soon">${i.ptxt||'המחיר יעודכן בקרוב'}</span>`:`<span class="bi-price">${i.ptxt?`<span style="font-size:15px">${i.ptxt}</span>`:`${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span>`}</span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div>${i.budget&&n?`<label class="bi-bud">מה התקציב למגש?<span>₪<input type="number" inputmode="numeric" min="${i.bmin||0}" data-bbud="${i.id}" value="${i.price||''}" placeholder="למשל 200"></span>${i.bnote?`<small>${i.bnote}</small>`:''}</label>`:''}</div>`};
     const panel=c=>{let shown=items.filter(i=>i.cat===c.id&&(!B.price||B.price==='all'||(i.price!=null&&i.price>pr[0]&&i.price<=pr[1])));
       shown=shown.slice().sort(so==='pd'?(a,b)=>(b.price==null?-1:b.price)-(a.price==null?-1:a.price):so==='nm'?(a,b)=>a.name.localeCompare(b.name,'he'):(a,b)=>pv(a)-pv(b));
       const rgOf=i=>i.rg!=null?i.rg:c.ranges.findIndex(r=>i.price!=null&&i.price>=r[0]&&i.price<r[1]);
@@ -2418,7 +2418,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const dTiers=`<span class="dt-h">הנחות כמות:</span>`+VOLUME_DISCOUNTS.map(d=>`<span class="dt${dp===d.pct?' on':''}"><span>מ־${d.min} מארזים</span><b>${d.pct}% הנחה</b></span>`).join('');
     const pk=BCAT.packs[P.pack];
     const lines=[[`בסיס: ${bHol(h.id).baseLbl}, ${P.choc.name}`,bBase(P.choc)],...(P.boxAdd?[[`מעבר ל${pk.name}`,P.boxAdd]]:[]),
-      ...P.counts.map(i=>[`${i.name}${i.q>1?' ×'+i.q:''}`,i.ptxt?i.ptxt+', ניצור קשר':i.price*i.q]),...(P.separate.length?[[`עטיפה נפרדת ×${P.separate.length}`,P.separate.length*BCAT.wrap]]:[])];
+      ...P.counts.map(i=>[`${i.name}${i.budget&&i.price?' (תקציב '+nis(i.price)+')':''}${i.q>1?' ×'+i.q:''}`,i.budget&&!i.price?'נתאם תקציב':i.price*i.q]),...(P.separate.length?[[`עטיפה נפרדת ×${P.separate.length}`,P.separate.length*BCAT.wrap]]:[])];
     q('#bldSum').innerHTML=`<h2>סיכום המארז</h2>
       <div class="bs-lines">${lines.map(([t,v])=>`<div class="bs-line"><span>${esc(t)}</span><span>${typeof v==='string'?esc(v):nis(v)}</span></div>`).join('')}</div>
       <div class="bs-total"><span>מחיר למארז</span><b>${nis(P.unit)}</b></div>
@@ -2465,6 +2465,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       if(g.logo&&/^image\//.test(g.logo.type)){const r=new FileReader();r.onload=()=>{im.src=r.result;im.hidden=false;def.style.display='none'};r.readAsDataURL(g.logo)}else{im.hidden=true;def.style.display=''}}
     else return;gcPrev()}
   document.addEventListener('input',e=>{if(e.target.closest('#buildPage'))gcRead(e)});
+  document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-bbud]');if(!t)return;const src=(BCAT.items[B.h.id]||[]).find(x=>x.id===t.dataset.bbud);if(!src)return;let v=Math.round(+t.value||0);src.bnote='';if(v&&src.bmin&&v<src.bmin){v=src.bmin;src.bnote='התקציב המינימלי למגש הוא '+nis(src.bmin)}src.price=v;render()});
   document.addEventListener('change',e=>{if(e.target.closest('#buildPage')&&e.target.type!=='text'&&e.target.tagName!=='TEXTAREA')gcRead(e)});
   window.bldOpen=function(h){if(!B.h||B.h.id!==h.id){B.h=h;B.q={};B.choc=bHol(h.id).choc[0].id;B.group=null;B.cat='all'}render()};
   document.addEventListener('click',e=>{
