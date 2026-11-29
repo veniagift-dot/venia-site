@@ -1202,6 +1202,13 @@ body.vc-cat #vcat{display:block}
 #vc0 .vci .c{width:100px;height:100px;border-radius:50%;background:var(--cream2,#f9f4ed);border:1px dashed #c9b896;display:grid;place-items:center}
 #vc0 .vci .c img{width:64px;height:64px;object-fit:contain}
 #vc0 .vci span{display:inline-block;margin-top:-12px;position:relative;background:var(--cream,#f3ebe1);border:1px solid #b08d4a;border-radius:20px;padding:1px 12px;font-size:13px}
+#vc0 .vmq{overflow:hidden;direction:ltr;padding:8px 0 4px;-webkit-mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+#vc0 .vmq-t{display:flex;gap:14px;width:max-content;animation:vmq 42s linear infinite}
+#vc0 .vmq:hover .vmq-t,#vc0 .vmq:active .vmq-t{animation-play-state:paused}
+#vc0 .vmq .vci span{direction:rtl;white-space:nowrap}
+@keyframes vmq{from{transform:translateX(0)}to{transform:translateX(calc(-50% - 7px))}}
+@media (prefers-reduced-motion:reduce){#vc0 .vmq-t{animation-duration:120s}}
+.bld-choc .bc-desc{display:block;font-size:12.5px;line-height:1.45;color:#5b6170;font-weight:400;margin:2px 0 4px}
 body:not([data-view=home]) #vc0{display:none}
 .hero{padding-bottom:16px!important}
 body:not([data-view=home]) .varc,body:not([data-view=home]) .vline{display:none!important}
@@ -1291,13 +1298,7 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
     <p>מארזי הוקרה לעובדים, לתורמים ולשותפים. בכשרות מהודרת, ממותגים בשמכם. בונים מארז, רואים מחיר מיד, ומוסיפים מתנות לפי הטעם והתקציב.</p>
     <a class="vb-pill" href="#" onclick="document.getElementById('coll').scrollIntoView({behavior:'smooth'});return false">למארזים שלנו <i>←</i></a>
   </section>
-<div id="vc0"><div class="vstrip vstrip0">
-  <a class="vci" href="#hanukkah"><div class="c"><img class="ic" src="ic-hanukkah.svg"></div><span>חנוכה</span></a>
-  <a class="vci" href="#tu-bishvat"><div class="c"><img class="ic" src="ic-tu.svg"></div><span>ט״ו בשבט</span></a>
-  <a class="vci" href="#purim"><div class="c"><img class="ic" src="ic-purim.svg"></div><span>פורים</span></a>
-  <a class="vci" href="#pesach"><div class="c"><img class="ic" src="hol-pesach.svg"></div><span>פסח</span></a>
-  <a class="vci" href="#birth"><div class="c"><img class="ic" src="hol-birth.svg"></div><span>לידה</span></a>
-</div></div>
+<div id="vc0"><div class="vmq"><div class="vmq-t"><a class="vci" href="#hanukkah"><div class="c"><img class="ic" src="ic-hanukkah.svg" alt=""></div><span>חנוכה</span></a><a class="vci" href="#tu-bishvat"><div class="c"><img class="ic" src="ic-tu.svg" alt=""></div><span>ט״ו בשבט</span></a><a class="vci" href="#purim"><div class="c"><img class="ic" src="ic-purim.svg" alt=""></div><span>פורים</span></a><a class="vci" href="#pesach"><div class="c"><img class="ic" src="hol-pesach.svg" alt=""></div><span>פסח</span></a><a class="vci" href="#birth"><div class="c"><img class="ic" src="hol-birth.svg" alt=""></div><span>לידה</span></a><a class="vci" href="#cat-joy"><div class="c"><img class="ic" src="ic-barmitzva.svg" alt=""></div><span>בר מצווה</span></a><a class="vci" href="#cat-joy"><div class="c"><img class="ic" src="ic-engage.svg" alt=""></div><span>אירוסין</span></a><a class="vci" href="#cat-joy"><div class="c"><img class="ic" src="ic-wedding.svg" alt=""></div><span>חתונה</span></a><a class="vci" href="#cat-ev"><div class="c"><img class="ic" src="ic-dinner.svg" alt=""></div><span>דינרים</span></a><a class="vci" href="#cat-ev"><div class="c"><img class="ic" src="ic-fund.svg" alt=""></div><span>אירועי התרמה</span></a><a class="vci" href="#cat-ev"><div class="c"><img class="ic" src="ic-conf.svg" alt=""></div><span>כנסים</span></a><a class="vci" href="#cat-ev"><div class="c"><img class="ic" src="ic-donors.svg" alt=""></div><span>תודה לתורמים</span></a><a class="vci" href="#cat-ev"><div class="c"><img class="ic" src="ic-client.svg" alt=""></div><span>מתנות ללקוחות</span></a><a class="vci" href="#cat-emp"><div class="c"><img class="ic" src="ic-emp.svg" alt=""></div><span>הוקרה לעובדים</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#hanukkah"><div class="c"><img class="ic" src="ic-hanukkah.svg" alt=""></div><span>חנוכה</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#tu-bishvat"><div class="c"><img class="ic" src="ic-tu.svg" alt=""></div><span>ט״ו בשבט</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#purim"><div class="c"><img class="ic" src="ic-purim.svg" alt=""></div><span>פורים</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#pesach"><div class="c"><img class="ic" src="hol-pesach.svg" alt=""></div><span>פסח</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#birth"><div class="c"><img class="ic" src="hol-birth.svg" alt=""></div><span>לידה</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-joy"><div class="c"><img class="ic" src="ic-barmitzva.svg" alt=""></div><span>בר מצווה</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-joy"><div class="c"><img class="ic" src="ic-engage.svg" alt=""></div><span>אירוסין</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-joy"><div class="c"><img class="ic" src="ic-wedding.svg" alt=""></div><span>חתונה</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-ev"><div class="c"><img class="ic" src="ic-dinner.svg" alt=""></div><span>דינרים</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-ev"><div class="c"><img class="ic" src="ic-fund.svg" alt=""></div><span>אירועי התרמה</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-ev"><div class="c"><img class="ic" src="ic-conf.svg" alt=""></div><span>כנסים</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-ev"><div class="c"><img class="ic" src="ic-donors.svg" alt=""></div><span>תודה לתורמים</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-ev"><div class="c"><img class="ic" src="ic-client.svg" alt=""></div><span>מתנות ללקוחות</span></a><a class="vci" aria-hidden="true" tabindex="-1" href="#cat-emp"><div class="c"><img class="ic" src="ic-emp.svg" alt=""></div><span>הוקרה לעובדים</span></a></div></div></div>
   <div class="varc up"><p>דברים היוצאים מן הלב,<br><b>נכנסים אל הלב</b></p><a class="varr" href="#vc" onclick="document.getElementById('vc').scrollIntoView({behavior:'smooth'});return false" aria-label="המשך">↓</a></div>
 <div id="vc"><span class="vline"></span>
 <section class="about">
@@ -1896,10 +1897,10 @@ const DRAFT={
       base:{name:'צבעים ניטרליים',pts:0},
       upg:{title:'למי המתנה?',sub:'בוחרים אפשרות אחת, ונתאים את הצבעים.',noIncl:true,
         opts:[{id:'gBoy',name:'בן',price:0,pts:0},{id:'gGirl',name:'בת',price:0,pts:0}]},
-      choc:[{id:'bb1',name:'מתוק: בייביגרו יוקרתי עם כובע, ומארז שוקולד קטן',img:'img/baby/bb1.webp',price:159,bag:0,pts:6},
-            {id:'bb2',name:'מפנק: בייביגרו עם כובע, שמיכה תואמת ושוקולד',img:'img/baby/bb2.webp',price:234,bag:0,pts:10},
-            {id:'bb3',name:'יוקרתי: חליפת סריג, שמיכת סריג ושוקולד',img:'img/baby/bb3.webp',price:334,bag:0,pts:14},
-            {id:'bb4',name:'VIP: סט מצעים לעריסה, חליפת סריג, שמיכת סריג, מובייל ושוקולד',img:'img/baby/bb4.webp',price:534,from:true,bag:0,pts:20}]}
+      choc:[{id:'bb1',name:'מארז מתוק',desc:'בייביגרו יוקרתי עם כובע, ומארז שוקולד קטן',img:'img/baby/bb1.webp',price:159,bag:0,pts:6},
+            {id:'bb2',name:'מארז מפנק',desc:'בייביגרו עם כובע, שמיכה תואמת ושוקולד',img:'img/baby/bb2.webp',price:234,bag:0,pts:10},
+            {id:'bb3',name:'מארז יוקרתי',desc:'חליפת סריג, שמיכת סריג ושוקולד',img:'img/baby/bb3.webp',price:334,bag:0,pts:14},
+            {id:'bb4',name:'מארז VIP',desc:'סט מצעים לעריסה, חליפת סריג, שמיכת סריג, מובייל ושוקולד',img:'img/baby/bb4.webp',price:534,from:true,bag:0,pts:20}]}
   },
   cats:[
     {id:'pupg',h:['purim'],name:'שדרוגים למארז'},
@@ -2621,7 +2622,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     if(UP){q('#bsU').textContent=UP.title;q('#bsUsub').textContent=UP.sub;const curU=UP.opts.find(o=>B.q[o.id]>0);
       q('#bldUpg').innerHTML=(UP.multi?UP.opts:[{id:'',name:HP.base.name,img:HP.base.img,price:0,todo:HP.base.todo},...UP.opts]).map(o=>`<button type="button" class="bld-choc" data-bupg="${o.id}" aria-pressed="${UP.multi?B.q[o.id]>0:(curU?curU.id:'')===o.id}">${UP.multi?`<span class="bc-chk" aria-hidden="true">${B.q[o.id]>0?'✓':''}</span>`:''}${o.img?`<img src="${o.img}" alt="">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${esc(o.name)}</b><span>${o.price?'+'+nis(o.price):(UP.noIncl?'':'כלול במארז')}</span>${o.todo?`<em class="todo">חסר: ${esc(o.todo)}</em>`:''}</button>`).join('')}
     {let n=0;q('#buildPage').querySelectorAll('.bld-step').forEach(st=>{if(!st.hidden){const b=st.querySelector('.bld-n');if(b)b.textContent=++n}})}
-    q('#bldChocs').innerHTML=HP.choc.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b><span>מארז ${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
+    q('#bldChocs').innerHTML=HP.choc.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b>${c.desc?`<small class="bc-desc">${c.desc}</small>`:''}<span>מארז ${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
     const catsWith=BCAT.cats.filter(c=>!c.h||c.h.includes(h.id)).map(c=>{const its=items.filter(i=>i.cat===c.id);const sel=its.reduce((a,i)=>a+(B.q[i.id]||0),0);return {...c,n:its.length,sel,img:c.img||(its.find(i=>i.img)||{}).img||''}});
     if(!B.cat)B.cat='all';
     // קטגוריות נפתחות במקום (אקורדיון): הקטגוריה הפתוחה מציגה את המוצרים מתחתיה, והשאר נשארות גלויות
@@ -2740,7 +2741,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 function scan(){document.querySelectorAll(SEL).forEach(el=>{if(el.dataset.vr)return;el.dataset.vr=1;el.classList.add('vb-rv');io.observe(el)})}
 new MutationObserver(()=>requestAnimationFrame(scan)).observe(document.body,{childList:true,subtree:true});scan()})()</script>
 <script>
-const S={hol:['ראש השנה','סוכות','חנוכה','ט״ו בשבט','פורים','פסח','שבועות'],ev:['דינרים','אירועי התרמה','כנסים','ערבי הוקרה','תודה לתורמים','מתנות ללקוחות'],joy:['לידה','בר מצווה','חתונה','אירוסין','חנוכת בית'],emp:['יום הולדת לעובד','עובד חדש: ברוכים הבאים','עובד מצטיין','סיום פרויקט','פרישה ופרידה']};
+const S={hol:['ראש השנה','סוכות','חנוכה','ט״ו בשבט','פורים','פסח','שבועות'],ev:['דינרים','אירועי התרמה','כנסים','ערבי הוקרה','תודה לתורמים','מתנות ללקוחות'],joy:['לידה','בר מצווה','אירוסין','חתונה'],emp:['יום הולדת לעובד','עובד חדש: ברוכים הבאים','עובד מצטיין','סיום פרויקט','פרישה ופרידה']};
 const T={hol:'חגים',ev:'אירועים',joy:'שמחות',emp:'הוקרה לעובדים'};const live=['חנוכה','ט״ו בשבט','פורים','פסח','לידה'];
 function show(k){document.getElementById('subT').textContent=T[k];document.getElementById('subL').innerHTML=S[k].map(x=>`<a href="#${({'חנוכה':'hanukkah','ט״ו בשבט':'tu-bishvat','פורים':'purim','פסח':'pesach','לידה':'birth','ראש השנה':'rosh-hashana','סוכות':'sukkot','שבועות':'shavuot'})[x]||''}" class="${live.includes(x)?'':'soon'}">${x}${live.includes(x)?'':' · בקרוב'}</a>`).join('');document.querySelectorAll('#vc .cat').forEach(c=>c.classList.toggle('on',c.dataset.k===k))}
 
@@ -2748,13 +2749,13 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 </script>
 <script>(function(){
 const IC={'hanukkah':'ic-hanukkah.svg','tu-bishvat':'ic-tu.svg','purim':'ic-purim.svg','pesach':'hol-pesach.svg','birth':'hol-birth.svg'};
-const CATS={hol:{t:'חגים',ic:'ic-hol.svg',lead:'מארזים לכל חגי השנה. בחרו חג.'},ev:{t:'אירועים',ic:'ic-ev.svg',lead:'מתנות ומארזים לאירועים שלכם.',items:['דינרים','אירועי התרמה','כנסים','ערבי הוקרה','תודה לתורמים','מתנות ללקוחות']},joy:{t:'שמחות',ic:'hol-birth.svg',lead:'מתנות לשמחות של העובדים, התורמים והלקוחות.',items:[['לידה','birth'],'בר מצווה','חתונה','אירוסין','חנוכת בית']},emp:{t:'הוקרה לעובדים',ic:'ic-emp.svg',lead:'תודה לעובדים, לאורך כל השנה.',items:['יום הולדת לעובד','עובד חדש: ברוכים הבאים','עובד מצטיין','סיום פרויקט','פרישה ופרידה']}};
+const CATS={hol:{t:'חגים',ic:'ic-hol.svg',lead:'מארזים לכל חגי השנה. בחרו חג.'},ev:{t:'אירועים',ic:'ic-ev.svg',lead:'מתנות ומארזים לאירועים שלכם.',items:[['דינרים','','ic-dinner.svg'],['אירועי התרמה','','ic-fund.svg'],['כנסים','','ic-conf.svg'],['ערבי הוקרה','','ic-emp.svg'],['תודה לתורמים','','ic-donors.svg'],['מתנות ללקוחות','','ic-client.svg']]},joy:{t:'שמחות',ic:'hol-birth.svg',lead:'מתנות לשמחות של העובדים, התורמים והלקוחות.',items:[['לידה','birth'],['בר מצווה','','ic-barmitzva.svg'],['אירוסין','','ic-engage.svg'],['חתונה','','ic-wedding.svg']]},emp:{t:'הוקרה לעובדים',ic:'ic-emp.svg',lead:'תודה לעובדים, לאורך כל השנה.',items:['יום הולדת לעובד','עובד חדש: ברוכים הבאים','עובד מצטיין','סיום פרויקט','פרישה ופרידה']}};
 function icon(id){if(IC[id])return `<img src="${IC[id]}" alt="">`;try{return `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${HOL_ICONS[id]||''}</svg>`}catch(e){return ''}}
 function card(name,href,sub,live,id,ic){return `<a class="k${live?'':' soon'}" href="${href}"><div class="c">${ic||icon(id)}</div><b>${name}</b>${sub?`<small>${sub}</small>`:''}<em>${live?'לבחירת מתנה ‹':'בקרוב · השאירו פרטים'}</em></a>`}
 function render(){const h=location.hash.slice(1);const el=document.getElementById('vcat');if(!h.startsWith('cat-')){document.body.classList.remove('vc-cat');return}
  const k=h.slice(4),C=CATS[k];if(!C)return;let g='';
  if(k==='hol'){g=HOLIDAYS.filter(x=>x.id!=='birth').map(x=>{const live=(typeof holHas==='function'&&holHas(x))||(typeof holEarly==='function'&&holEarly(x));return card(x.name,'#'+x.id,x.when,live,x.id)}).join('')}
- else g=C.items.map(it=>{const [n,id]=Array.isArray(it)?it:[it,''];return card(n,id?'#'+id:'#contact','',!!id,id,id?icon(id):`<img src="${C.ic}" alt="">`)}).join('');
+ else g=C.items.map(it=>{const [n,id,ic]=Array.isArray(it)?it:[it,''];return card(n,id?'#'+id:'#contact','',!!id,id,id?icon(id):`<img src="${ic||C.ic}" alt="">`)}).join('');
  el.innerHTML=`<div class="crumb"><a href="#">דף הבית</a> ‹ ${C.t}</div><img class="ico" src="${C.ic}" alt=""><h1>${C.t}</h1><p class="lead">${C.lead}</p><div class="g">${g}</div>`;
  document.body.classList.add('vc-cat');scrollTo(0,0)}
 addEventListener('hashchange',()=>setTimeout(render,30));setTimeout(render,50);
