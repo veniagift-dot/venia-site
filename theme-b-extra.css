@@ -1,0 +1,67 @@
+.hero{padding-top:28px!important}
+.vb-frame{position:relative;width:270px;height:310px;margin:0 auto;border:1px solid var(--ink);border-radius:135px 135px 6px 6px}
+.vb-frame:before{content:"";position:absolute;inset:9px;border:1px solid var(--gold);border-radius:126px 126px 2px 2px;opacity:.7}
+.vb-frame img{position:absolute;left:12%;right:12%;bottom:22px;width:76%;height:76%;object-fit:contain}
+.vb-med{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--cream);border:1px solid var(--gold);color:var(--gold);font-family:var(--latin);font-size:14px;display:grid;place-items:center;line-height:1;top:-12px;left:calc(50% - 12px)}
+.vb-kick{margin-top:22px;font-family:var(--latin);font-size:13px;letter-spacing:.5em;color:var(--gold);direction:ltr}
+.hero h1.vb-h{font-size:36px!important;font-weight:300!important;line-height:1.15;margin:10px 0 0!important}.hero h1.vb-h b{display:block;font-weight:800;font-size:38px}
+.vb-pill{display:inline-flex;align-items:center;gap:10px;margin-top:20px;border:1px solid var(--ink);border-radius:30px;padding:9px 8px 9px 20px;font-size:16px;color:var(--ink);text-decoration:none;background:transparent}
+.vb-pill i{width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:14px}
+.vq{text-align:center;padding:34px 28px 30px;max-width:620px;margin:0 auto;position:relative}
+.vq:before{content:"V";display:grid;place-items:center;width:22px;height:22px;margin:0 auto 14px;border-radius:50%;border:1px solid var(--gold);color:var(--gold);font-family:var(--latin);font-size:12px;box-shadow:0 0 0 0 transparent;background:var(--cream)}
+.vq p{font-family:"Frank Ruhl Libre",serif;font-size:23px;font-weight:300;line-height:1.5;margin:0;color:var(--ink)}
+.vq small{display:block;margin-top:10px;color:var(--gold);font-size:13px;letter-spacing:.08em}
+.vq .ln{display:flex;align-items:center;gap:10px;margin-top:18px}.vq .ln:before,.vq .ln:after{content:"";flex:1;border-top:1px solid #cdbfac}
+/* כרטיסי חגים: עיגול בפנים */
+.hol-card{border-radius:90px 90px 16px 16px!important;background:var(--cream2)!important;border:none!important;padding-top:14px;text-align:center}
+.hol-card .hv{background:transparent!important;border-radius:0!important;margin:0!important;aspect-ratio:auto!important;display:grid;place-items:center;padding:4px 0 0;overflow:visible!important}
+.hcirc{width:130px;height:130px;border-radius:50%;border:1px dashed #c9b896;background:var(--cream);display:grid;place-items:center;overflow:hidden;position:relative}
+.hcirc img{width:100px;height:100px;object-fit:contain;mix-blend-mode:multiply}
+.hcirc svg{width:56px;height:56px}
+.hcirc .hv-icon,.hcirc>*{background:transparent!important;color:var(--gold)!important}
+.hol-card .hc-body{text-align:center}
+.hol-card .hl-next{position:static!important;display:inline-block;margin-top:8px;background:var(--sage,#a9b39a)!important;color:#fff!important;border-radius:20px;padding:1px 10px;font-size:12px}
+.hol-grid{grid-template-columns:1fr 1fr!important;gap:14px!important}
+.hol-card .hc-body{align-items:center}
+.hol-card .hl-next{align-self:center;width:auto!important}
+.hol-card h3{font-size:18px}
+@media (max-width:560px){.hcirc{width:116px;height:116px}.hcirc img{width:90px;height:90px}}
+/* ===== שפה אחידה בכל דפי החגים ===== */
+.bld-hero h1,.holiday-head h2,.bld-step h2,.bs-head h2{font-weight:300!important}
+.bld-hero,.bld-step .st-hd{text-align:center}
+.bld-step .st-hd{flex-direction:column;align-items:center;gap:8px}
+.bld-step .st-hd p{max-width:42ch}
+/* בחירה בשלב 1/2: כמו כרטיס חג */
+.bld-chocs{gap:12px!important}
+.bld-choc{border:none!important;background:var(--cream)!important;border-radius:80px 80px 16px 16px!important;padding:12px 8px 12px!important;align-items:center}
+.bld-choc img,.bld-choc .bc-ph{width:96px!important;height:96px!important;aspect-ratio:1!important;border-radius:50%!important;border:1px dashed #c9b896!important;background:var(--cream2)!important;padding:10px;object-fit:contain;margin:0 auto 4px;display:grid;place-items:center}
+.bld-choc[aria-pressed=true]{box-shadow:0 0 0 1.5px var(--ink),0 0 0 4px var(--cream2),0 0 0 5px var(--gold)!important}
+.bld-choc[aria-pressed=true] img{border-style:solid;border-color:var(--gold)!important}
+.bc-chk{top:10px!important;inset-inline-start:auto!important;inset-inline-end:10px!important;border-radius:50%!important}
+/* מוצרים בקטגוריה */
+.bld-item{border:none!important;background:var(--cream2)!important;border-radius:80px 80px 16px 16px!important;padding:12px 10px 12px!important;text-align:center;align-items:center}
+.bld-item .bi-img{width:112px!important;height:112px!important;aspect-ratio:auto!important;margin:0 auto;border-radius:50%!important;border:1px dashed #c9b896;background:var(--cream)!important;overflow:hidden}
+.bld-item .bi-img img{inset:12px!important;width:calc(100% - 24px)!important;height:calc(100% - 24px)!important}
+.bld-item.on{box-shadow:0 0 0 1.5px var(--ink),0 0 0 4px var(--cream),0 0 0 5px var(--gold)!important}
+.bld-item.on .bi-img{border-style:solid;border-color:var(--gold)}
+.bld-item .bi-row{width:100%}
+.bld-acc{background:transparent!important;border:none!important;padding-inline:0!important}
+.bld-items:not(.cat-list){gap:12px!important}
+/* שורות קטגוריה: תמונה בעיגול */
+.bld-catrow{background:var(--cream2)!important;border:none!important;border-radius:60px!important;padding:8px 8px 8px 16px!important}
+.bld-catrow.open{border-radius:40px 40px 18px 18px!important;box-shadow:0 0 0 1px var(--gold)!important}
+.bld-catrow .cr-img{width:64px;height:64px;border-radius:50%;border:1px dashed #c9b896;background:var(--cream);display:grid;place-items:center;overflow:hidden;flex:none}
+.bld-catrow .cr-img img{width:46px!important;height:46px!important;object-fit:contain}
+.bld-catrow .cr-arrow{width:34px;height:34px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center}
+.bld-catrow.cr-custom{background:var(--cream2)!important;box-shadow:0 0 0 1px var(--gold)!important}
+/* סיכום המארז: קשת */
+.bld-sum,#bldSum{border-radius:160px 160px 22px 22px!important;padding-top:54px!important}
+.bs-head{justify-content:center!important;text-align:center;flex-direction:column;align-items:center}
+.bs-items .tl{border-radius:50%!important}
+.bld-stage,.pk-wrap{border-radius:160px 160px 22px 22px!important}
+.bld-disc-note,.bs-note{text-align:center}
+/* ===== אנימציות כניסה: מטושטש → ברור ===== */
+.vb-rv{opacity:.12;filter:blur(5px);transform:translateY(16px);transition:opacity 1s ease,filter 1s ease,transform 1s ease}
+.vb-rv.vb-in{opacity:1;filter:none;transform:none}
+@media (prefers-reduced-motion:reduce){.vb-rv{opacity:1;filter:none;transform:none;transition:none}}
+body:not([data-view=home]) .vq{display:none}

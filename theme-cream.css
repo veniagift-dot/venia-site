@@ -1,0 +1,62 @@
+/* VENIA – עיצוב "שמנת וקשתות" (טיוטה) */
+:root{--navy:#f3ebe1;--navy-2:#f9f4ed;--navy-3:#ebe0d1;--line:rgba(20,29,51,.16);--shadow:none;--cream:#f3ebe1;--cream2:#f9f4ed}
+html,body{background:var(--cream)}
+header{background:rgba(243,235,225,.96)!important;border-bottom:1px solid rgba(20,29,51,.12)}
+header .menu-btn{border-radius:999px;border-color:rgba(20,29,51,.25)}
+.burger span{background:var(--ink)}
+
+/* תמונות בלי ריבוע לבן */
+img{mix-blend-mode:multiply}
+.bi-img,.bld-choc img,.tl,.tl img,.hv,.tier-card .hv,.tier-card .hv img,.hol-card .hv,.hol-card img,.thumb,.cr-img,.gr-img,.bz-card img,.base-img,.ci,.cart-row img{background:transparent!important}
+.brand svg,.logo-frame svg,.pk-bag-img,header img{mix-blend-mode:normal}
+
+/* כרטיסים */
+.card,.bld-step,.bld-sum,#bldSum,.tier-card,.hol-card,.modal-box,.pop-box,.calc-box,.contact-cards>*,.lead-box{border-radius:26px!important;box-shadow:none!important;background:var(--cream2)!important;border:1px solid rgba(20,29,51,.14)!important}
+.hol-card,.tier-card{border-radius:140px 140px 22px 22px!important;overflow:hidden;position:relative}
+.hol-card .hv,.tier-card .hv{border-radius:130px 130px 0 0;margin:8px 8px 0}
+.bld-step{position:relative;padding-top:26px}
+.bld-step::before,.bld-sum::before,#bldSum::before{content:"V";position:absolute;top:-12px;left:50%;transform:translateX(-50%);width:24px;height:24px;border-radius:50%;background:var(--cream);border:1px solid var(--gold);color:var(--gold);font-family:var(--latin);font-size:14px;display:grid;place-items:center;line-height:1}
+.bld-sum,#bldSum{position:relative}
+
+/* מספרי שלבים: עיגול כפול */
+.bld-n{border-color:var(--ink);color:var(--ink);box-shadow:0 0 0 3px var(--cream2),0 0 0 4px var(--gold);background:var(--cream2)}
+
+/* בחירות ומוצרים */
+.bld-choc{border-radius:22px;background:transparent!important;border:1px solid rgba(20,29,51,.16)}
+.bld-choc[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 3px var(--cream2),0 0 0 4px var(--gold)}
+.bld-item{border-radius:22px!important;background:transparent!important;border:1px solid rgba(20,29,51,.14)!important;box-shadow:none!important}
+.bld-catrow{border-radius:999px!important;background:transparent!important;border:1px solid rgba(20,29,51,.18)!important}
+.bld-acc{border-radius:26px!important;background:var(--cream)!important}
+.qty,.stp,.bi-row .stp{border-radius:999px;background:transparent!important;border:1px solid rgba(20,29,51,.2)!important}
+[data-binc],.bz-stp button:last-child{background:var(--ink)!important;color:var(--gold)!important;border-radius:50%!important}
+
+/* כפתורים: גלולה עם מסגרת */
+.add,.order,.bs-add,.cf-go,.page-cta a,.strip-cta a,.gift-cta,.hc-cta,.early-form button,.lead-form button,.contact-form button,.pop-box button[type=submit]{border-radius:999px!important}
+.add,.order,.bs-add,.cf-go{background:var(--ink)!important;color:#fff!important;box-shadow:0 0 0 3px var(--cream2),0 0 0 4px var(--gold)}
+
+/* כותרות */
+.sec-h,.bld-hero h1,.page-hero h1{font-weight:300!important;letter-spacing:0}
+.sec-h b,.bld-hero h1 b{font-weight:800}
+.bld-eyebrow,.kicker{font-family:var(--latin);letter-spacing:.45em}
+
+/* מסגרת הלוגו בדף הראשי: קשת כפולה */
+.logo-frame{border:1px solid var(--ink);border-radius:220px 220px 8px 8px;padding:9px;position:relative}
+.logo-frame{max-width:calc(100vw - 40px)}.logo-frame>div{border:1px solid var(--gold);border-radius:210px 210px 4px 4px;padding:64px 30px 34px}.logo-frame svg{width:min(300px,62vw)!important}
+.logo-frame::before{content:"V";position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:26px;height:26px;border-radius:50%;background:var(--cream);border:1px solid var(--gold);color:var(--gold);font-family:var(--latin);font-size:15px;display:grid;place-items:center;line-height:1}
+.hero-rule{border:none!important;height:26px;position:relative;background:linear-gradient(var(--line),var(--line)) center/100% 1px no-repeat}
+.hero-rule::after{content:"V";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:var(--cream);border:1px solid var(--gold);color:var(--gold);font-family:var(--latin);font-size:12px;display:grid;place-items:center}
+
+/* תצוגת המארז והשקית */
+.bs-items .tl{border-radius:14px;box-shadow:0 0 0 1px rgba(20,29,51,.12)!important;background:var(--cream2)!important}
+.pk-bagset,.bld-stage{background:transparent!important}
+
+/* הכפתור הצף והוואטסאפ */
+.fab,.wa{border-radius:50%!important}
+
+/* פוטר נשאר כחול */
+.foot{background:var(--ink)!important}
+.foot img{mix-blend-mode:normal}
+.logo-frame>div{display:flex;justify-content:center}.logo-frame svg{margin:0 auto}
+.steps-list>*,.faq details,.faq>div>*,.values>*,.about-grid>*,.contact-form,.lead-form,.early,.early-form,.gc-card,.c-card,.wa-card,.calc-sec,.tier-tabs button,.hs-item,.cart-row{background:var(--cream2)!important;box-shadow:none!important;border:1px solid rgba(20,29,51,.12)!important;border-radius:22px!important}
+.steps-list .tier-n{box-shadow:0 0 0 3px var(--cream2),0 0 0 4px var(--gold)}
+input,textarea,select{background:var(--cream)!important;border-radius:14px!important}
