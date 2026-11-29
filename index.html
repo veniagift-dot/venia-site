@@ -2364,7 +2364,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
   const cardTile=k=>`<span class="tl card" style="width:${Math.round(44*k)}px;height:${Math.round(36*k)}px">תודה!<em>VENIA</em></span>`;
   function stage(P){
     let html='';
-    {const tiles=[`<span class="tl card">תודה!<em>VENIA</em></span>`,P.choc,...(P.baseItem?[P.baseItem]:[]),...P.inside.filter(i=>!i.upg)].map(o=>typeof o==='string'?o:(o.img?`<span class="tl"><img src="${o.img}" alt=""></span>`:`<span class="tl ph">✦</span>`));
+    {const tiles=[`<span class="tl card">תודה!<em>VENIA</em></span>`,P.choc,...(P.baseItem&&!(bHol(B.h.id).upg||{}).multi?[P.baseItem]:[]),...P.inside.filter(i=>!i.upg)].map(o=>typeof o==='string'?o:(o.img?`<span class="tl"><img src="${o.img}" alt=""></span>`:`<span class="tl ph">✦</span>`));
       const cols=Math.ceil(tiles.length/3),rows=Math.min(3,tiles.length);
       html=`<div class="pk-wrap"><div class="pk-bagset"><div class="pk-bag-img sz-${P.pack}"><img src="img/bag-venia.webp" alt="שקית VENIA ממותגת" width="640" height="823"></div><div class="bs-items c${Math.min(cols,4)}" style="grid-template-rows:repeat(${rows},auto)">${tiles.join('')}</div></div></div>`;}
     html+=P.separate.map(s=>`<span class="pk-plus" aria-hidden="true">+</span><div class="pk-wrap"><div class="pk-gift"><div class="g"></div><span class="bow"></span><span class="label">${s.img?`<img src="${s.img}" alt="">`:''}</span></div><span class="pk-cap">${esc(s.name)}<br>עטוף בנפרד</span></div>`).join('');
