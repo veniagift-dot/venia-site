@@ -1721,7 +1721,7 @@ const DRAFT={
       {id:'tt3',cat:'tbtray',name:'מגש עלה ממתכת בגוון זהב',img:'img/tu-tray-leaf.webp',price:29,pts:4},
       {id:'tt4',cat:'tbtray',name:'מגש מתכת שחור מחולק ל־3, עם ידית',img:'img/tu-tray-metal3.webp',price:59,pts:5},
       {id:'tt5',cat:'tbtray',name:'מגש עץ יוקרתי מחולק ל־2',img:'img/tu-tray-wood.webp',price:64,pts:6},
-      {id:'fr1',cat:'fruit',name:'מגש פירות טריים חתוכים ומעוצבים, נשלח ישר לבית הלקוח',price:150,from:true,pts:1,todo:'מעצבת פירות, רמות מחיר ותמונות'},
+      {id:'fr1',cat:'fruit',name:'מגש פירות טריים חתוכים ומעוצבים, בהתאמה אישית לפי התקציב שלכם. נשלח ישר לבית הלקוח',img:'img/tu-fruit.webp',price:null,ptxt:'לפי תקציב. דברו איתנו',pts:1},
       ...BCAT.choc.map(c=>({...c,id:'tc-'+c.id,cat:'tbchoc'}))],
     'purim':[
       {id:'ek-tab',cat:'pchoc',name:'טבלת שוקולד (פיסטוק / שקדים / קראנץ׳ לוז / נוגט)',img:'img/elkarif-tab.webp',price:29,pts:2},
@@ -2399,7 +2399,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const itemCard=i=>{const n=B.q[i.id]||0;
         return `<div class="bld-item${n?' on':''}"><div class="bi-img"${i.img?` data-bzoom="${i.id}" role="button" tabindex="0" aria-label="הגדלת התמונה: ${esc(i.name)}"`:''}>${i.img?`<img src="${i.img}" alt="">`:'<span class="bi-ph" aria-hidden="true">✦</span>'}</div>
         <b>${esc(i.name)}</b>${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
-        <div class="bi-row">${i.price==null?'<span class="bi-price soon">המחיר יעודכן בקרוב</span>':`<span class="bi-price">${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span></span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
+        <div class="bi-row">${i.price==null?`<span class="bi-price soon">${i.ptxt||'המחיר יעודכן בקרוב'}</span>`:`<span class="bi-price">${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span></span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
     const panel=c=>{let shown=items.filter(i=>i.cat===c.id&&(!B.price||B.price==='all'||(i.price!=null&&i.price>pr[0]&&i.price<=pr[1])));
       shown=shown.slice().sort(so==='pd'?(a,b)=>(b.price==null?-1:b.price)-(a.price==null?-1:a.price):so==='nm'?(a,b)=>a.name.localeCompare(b.name,'he'):(a,b)=>pv(a)-pv(b));
       const rgOf=i=>i.rg!=null?i.rg:c.ranges.findIndex(r=>i.price!=null&&i.price>=r[0]&&i.price<r[1]);
