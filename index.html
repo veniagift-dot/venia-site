@@ -1721,7 +1721,7 @@ const DRAFT={
       {id:'tt3',cat:'tbtray',name:'מגש עלה ממתכת בגוון זהב',img:'img/tu-tray-leaf.webp',price:29,pts:4},
       {id:'tt4',cat:'tbtray',name:'מגש מתכת שחור מחולק ל־3, עם ידית',img:'img/tu-tray-metal3.webp',price:59,pts:5},
       {id:'tt5',cat:'tbtray',name:'מגש עץ יוקרתי מחולק ל־2',img:'img/tu-tray-wood.webp',price:64,pts:6},
-      {id:'fr1',cat:'fruit',name:'מגשי פירות מעוצבים',img:'img/tu-fruit.webp',price:null,ptxt:'לפי תקציב',pts:1},
+      {id:'fr1',cat:'fruit',name:'מגשי פירות מעוצבים',img:'img/tu-fruit.webp',price:0,ptxt:'לפי תקציב',pts:1},
       ...BCAT.choc.map(c=>({...c,id:'tc-'+c.id,cat:'tbchoc'}))],
     'purim':[
       {id:'ek-tab',cat:'pchoc',name:'טבלת שוקולד (פיסטוק / שקדים / קראנץ׳ לוז / נוגט)',img:'img/elkarif-tab.webp',price:29,pts:2},
@@ -2031,7 +2031,7 @@ function gcDet(g){if(!g)return["כרטיס ברכה: ננסח יחד"];const o=[
   if(g.sig)o.push(`חתימה: ${g.sig}`);if(g.logo)o.push(`לוגו: ${g.logo}`);return o}
 function lineKey(l){return JSON.stringify([l.h,l.c,l.it,l.g||null])}
 function lineInfo(l){const h=HOLIDAYS.find(x=>x.id===l.h)||{name:""};const P=bPlan(l.h,l.c,l.it);
-  const det=[`שוקולד: ${P.choc.name}`,...P.counts.map(i=>`${i.name}${i.q>1?" ×"+i.q:""}`),...(P.separate.length?[`עטוף בנפרד: ${P.separate.map(x=>x.name).join(", ")}`]:[]),...gcDet(l.g)];
+  const det=[`שוקולד: ${P.choc.name}`,...P.counts.map(i=>`${i.name}${i.q>1?" ×"+i.q:""}${i.ptxt?" ("+i.ptxt+", לתאם תקציב)":""}`),...(P.separate.length?[`עטוף בנפרד: ${P.separate.map(x=>x.name).join(", ")}`]:[]),...gcDet(l.g)];
   return {title:`מארז ${h.name}`,hol:h.name,pack:BCAT.packs[P.pack].name+(P.separate.length?" + עטיפה נפרדת":""),unit:P.unit,img:P.choc.img||"img/bag-venia.webp",det}}
 const GFILES={}; // קבצי לוגו/כרטיס נשמרים בזיכרון עד שליחת ההזמנה
 function bAdd(h,c,it,q,gc){const clean={};Object.keys(it||{}).sort().forEach(k=>{if(it[k]>0)clean[k]=it[k]});
@@ -2399,7 +2399,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const itemCard=i=>{const n=B.q[i.id]||0;
         return `<div class="bld-item${n?' on':''}"><div class="bi-img"${i.img?` data-bzoom="${i.id}" role="button" tabindex="0" aria-label="הגדלת התמונה: ${esc(i.name)}"`:''}>${i.img?`<img src="${i.img}" alt="">`:'<span class="bi-ph" aria-hidden="true">✦</span>'}</div>
         <b>${esc(i.name)}</b>${i.todo?`<em class="todo">חסר: ${esc(i.todo)}</em>`:''}
-        <div class="bi-row">${i.price==null?`<span class="bi-price soon">${i.ptxt||'המחיר יעודכן בקרוב'}</span>`:`<span class="bi-price">${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span></span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
+        <div class="bi-row">${i.price==null?`<span class="bi-price soon">${i.ptxt||'המחיר יעודכן בקרוב'}</span>`:`<span class="bi-price">${i.ptxt?`<span style="font-size:15px">${i.ptxt}</span>`:`${i.from?'<small>החל מ־</small>':''}<span>${nis(i.price)}</span>`}</span><span class="stp"><button type="button" data-bdec="${i.id}" aria-label="פחות ${esc(i.name)}">−</button><output>${n}</output><button type="button" data-binc="${i.id}" aria-label="עוד ${esc(i.name)}">+</button></span>`}</div></div>`};
     const panel=c=>{let shown=items.filter(i=>i.cat===c.id&&(!B.price||B.price==='all'||(i.price!=null&&i.price>pr[0]&&i.price<=pr[1])));
       shown=shown.slice().sort(so==='pd'?(a,b)=>(b.price==null?-1:b.price)-(a.price==null?-1:a.price):so==='nm'?(a,b)=>a.name.localeCompare(b.name,'he'):(a,b)=>pv(a)-pv(b));
       const rgOf=i=>i.rg!=null?i.rg:c.ranges.findIndex(r=>i.price!=null&&i.price>=r[0]&&i.price<r[1]);
@@ -2418,9 +2418,9 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const dTiers=`<span class="dt-h">הנחות כמות:</span>`+VOLUME_DISCOUNTS.map(d=>`<span class="dt${dp===d.pct?' on':''}"><span>מ־${d.min} מארזים</span><b>${d.pct}% הנחה</b></span>`).join('');
     const pk=BCAT.packs[P.pack];
     const lines=[[`בסיס: ${bHol(h.id).baseLbl}, ${P.choc.name}`,bBase(P.choc)],...(P.boxAdd?[[`מעבר ל${pk.name}`,P.boxAdd]]:[]),
-      ...P.counts.map(i=>[`${i.name}${i.q>1?' ×'+i.q:''}`,i.price*i.q]),...(P.separate.length?[[`עטיפה נפרדת ×${P.separate.length}`,P.separate.length*BCAT.wrap]]:[])];
+      ...P.counts.map(i=>[`${i.name}${i.q>1?' ×'+i.q:''}`,i.ptxt?i.ptxt+', ניצור קשר':i.price*i.q]),...(P.separate.length?[[`עטיפה נפרדת ×${P.separate.length}`,P.separate.length*BCAT.wrap]]:[])];
     q('#bldSum').innerHTML=`<h2>סיכום המארז</h2>
-      <div class="bs-lines">${lines.map(([t,v])=>`<div class="bs-line"><span>${esc(t)}</span><span>${nis(v)}</span></div>`).join('')}</div>
+      <div class="bs-lines">${lines.map(([t,v])=>`<div class="bs-line"><span>${esc(t)}</span><span>${typeof v==='string'?esc(v):nis(v)}</span></div>`).join('')}</div>
       <div class="bs-total"><span>מחיר למארז</span><b>${nis(P.unit)}</b></div>
       <div class="bs-qty"><span>כמה מארזים?</span><span class="bld-qty"><button type="button" id="bldMinus" aria-label="פחות">−</button><input id="bldQ" type="number" inputmode="numeric" min="1" value="${n}" aria-label="כמות מארזים"><button type="button" id="bldPlus" aria-label="עוד">+</button></span></div>
       <div class="bs-disc">${dTiers}</div>
@@ -2447,7 +2447,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       ${on?`<button type="button" class="add bz-add bz-x2">✓ נבחר · חזרה</button>`:`<button type="button" class="add bz-add bz-pick">בחירה</button>`}</div>`;return}
     const it=bItems(B.h.id).find(x=>x.id===lb.dataset.id);if(!it)return;const n=B.q[it.id]||0;
     lb.innerHTML=`<div class="bz-card"><button type="button" class="bz-x" aria-label="סגירה">×</button><img src="${it.img}" alt="${esc(it.name)}"><b>${esc(it.name)}</b>
-      <div class="bz-row">${it.price==null?'<span class="bz-price soon">המחיר יעודכן בקרוב</span>':`<span class="bz-price">${it.from?'<small>החל מ־</small>':''}${nis(it.price)}</span><span class="stp bz-stp"><button type="button" class="bz-inc" aria-label="עוד ${esc(it.name)}">+</button><output aria-live="polite">${n}</output><button type="button" class="bz-dec" aria-label="פחות ${esc(it.name)}">−</button></span>`}</div>
+      <div class="bz-row">${it.price==null?'<span class="bz-price soon">המחיר יעודכן בקרוב</span>':`<span class="bz-price">${it.ptxt?it.ptxt:`${it.from?'<small>החל מ־</small>':''}${nis(it.price)}`}</span><span class="stp bz-stp"><button type="button" class="bz-inc" aria-label="עוד ${esc(it.name)}">+</button><output aria-live="polite">${n}</output><button type="button" class="bz-dec" aria-label="פחות ${esc(it.name)}">−</button></span>`}</div>
       ${it.price==null?'':(n?`<button type="button" class="add bz-add bz-x2">✓ נוסף למארז · חזרה למוצרים</button>`:`<button type="button" class="add bz-add bz-inc">הוספה למארז</button>`)}</div>`}
   function gcPrev(){const g=B.gc;if(!q('#gcHol'))return;
     q('#gcHol').textContent=B.h&&B.h.greet?B.h.greet:`${B.h?B.h.name:'חג'} שמח!`;
