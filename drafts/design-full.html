@@ -1228,6 +1228,7 @@ body,body :is(p,h1,h2,h3,h4,h5,h6,span,a,b,small,em,i,li,label,button,input,text
 .bld-eyebrow,.holiday-head small,.kicker{letter-spacing:.08em!important}
 svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
 .tl.card em,.greet-in .lat{font-family:"Cormorant Garamond",Georgia,serif!important}
+.bcust{background:var(--cream2,#f9f4ed);border:1px solid #b08d4a;border-radius:24px;padding:18px 16px;margin:-4px 0 10px;text-align:right}.bcust p{margin:4px 0 10px;color:var(--muted);font-size:14px}.bcust-c{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}.bcust-c label{display:flex;gap:6px;align-items:center;font-size:14px;background:var(--cream,#f3ebe1);border-radius:30px;padding:6px 10px}.bcust-l{display:block;font-size:14px;font-weight:600;margin-top:8px}.bcust-l input,.bcust-l textarea{display:block;width:100%;margin-top:4px;border:1px solid rgba(20,29,51,.2);border-radius:14px;padding:8px 10px;font:inherit}.bcust small{display:block;margin-top:8px;color:var(--muted)}
 </style>
 </head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
@@ -1890,15 +1891,15 @@ const DRAFT={
             {id:'d2',name:'מפיץ ריח בינוני',price:90,bag:0,pts:4,todo:'מחיר ותמונה מדבוס'},
             {id:'d3',name:'מפיץ ריח גדול',price:130,bag:0,pts:5,todo:'מחיר ותמונה מדבוס'}]},
     'birth':{t1:'בוחרים מארז לידה',sub1:'מארזים לדוגמה. כל מארז כולל שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. רוצים תקציב אחר? בחרו "התאמה אישית" ונרכיב בשבילכם.',
-      t3:'מוסיפים למארז',sub3:'אפשר להוסיף פריטים לכל מארז, ומשלוח ישר לבית היולדת. רוצים משהו אחר? בחרו "התאמה אישית".',
+      t3:'מוסיפים למארז',sub3:'אפשר להוסיף פריטים לכל מארז. רוצים להרכיב משהו משלכם? הציצו בקטגוריות ובמחירים, ובחרו "התאמה אישית".',
       lead:'מתנה מהודרת לתינוק ולהורים',baseLbl:'שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
       base:{name:'צבעים ניטרליים',pts:0},
       upg:{title:'למי המתנה?',sub:'בוחרים אפשרות אחת, ונתאים את הצבעים.',noIncl:true,
         opts:[{id:'gBoy',name:'בן',price:0,pts:0},{id:'gGirl',name:'בת',price:0,pts:0}]},
-      choc:[{id:'bb1',name:'מתוק: בייבי גרו יוקרתי עם כובע, ומארז שוקולד קטן',price:129,bag:0,pts:6,todo:'תמונה'},
-            {id:'bb2',name:'מפנק: בייבי גרו עם כובע, שמיכה תואמת ושוקולד',price:199,bag:0,pts:10,todo:'תמונה'},
-            {id:'bb3',name:'יוקרתי: חליפת סריג, שמיכת סריג ושוקולד',price:299,bag:0,pts:14,todo:'תמונה'},
-            {id:'bb4',name:'VIP: סט מצעים לעריסה, חליפת סריג, שמיכת סריג, מובייל ושוקולד',price:499,from:true,bag:0,pts:20,todo:'תמונה'}]}
+      choc:[{id:'bb1',name:'מתוק: בייבי גרו יוקרתי עם כובע, ומארז שוקולד קטן',img:'img/baby/bb1.webp',price:159,bag:0,pts:6},
+            {id:'bb2',name:'מפנק: בייבי גרו עם כובע, שמיכה תואמת ושוקולד',img:'img/baby/bb2.webp',price:234,bag:0,pts:10},
+            {id:'bb3',name:'יוקרתי: חליפת סריג, שמיכת סריג ושוקולד',img:'img/baby/bb3.webp',price:334,bag:0,pts:14},
+            {id:'bb4',name:'VIP: סט מצעים לעריסה, חליפת סריג, שמיכת סריג, מובייל ושוקולד',img:'img/baby/bb4.webp',price:534,from:true,bag:0,pts:20}]}
   },
   cats:[
     {id:'pupg',h:['purim'],name:'שדרוגים למארז'},
@@ -1907,14 +1908,13 @@ const DRAFT={
     {id:'liq',h:['purim'],name:'ליקרים וויסקי'},
     {id:'glass',h:['purim'],name:'כוסות ובקבוקים'},
     {id:'fish',h:['purim'],name:'מגשי דגים מעוצבים'},
-    {id:'bclo',h:['birth'],name:'בגדים וסטים'},
-    {id:'bknit',h:['birth'],name:'סריג וחליפות ברית'},
-    {id:'bacc',h:['birth'],name:'אקססוריז'},
-    {id:'btoy',h:['birth'],name:'משחקים'},
-    {id:'bbed',h:['birth'],name:'מצעים ורחצה'},
-    {id:'bstr',h:['birth'],name:'לעגלה'},
+    {id:'bclo',h:['birth'],img:'img/baby/c1.webp',name:'בגדים וסטים'},
+    {id:'bknit',h:['birth'],img:'img/baby/k2.webp',name:'סריג וחליפות ברית'},
+    {id:'bacc',h:['birth'],img:'img/baby/a2.webp',name:'אקססוריז'},
+    {id:'btoy',h:['birth'],img:'img/baby/t4.webp',name:'משחקים'},
+    {id:'bbed',h:['birth'],img:'img/baby/e1.webp',name:'מצעים ורחצה'},
+    {id:'bstr',h:['birth'],img:'img/baby/s1.webp',name:'לעגלה'},
     {id:'bpar',h:['birth'],name:'שוקולד להורים',img:'img/pralines-6.jpg'},
-    {id:'bship',h:['birth'],name:'משלוח לבית היולדת'},
     {id:'gc',h:['pesach'],name:'גיפט קארד לרשתות החרדיות'},
     {id:'pkit',h:['pesach'],name:'לשולחן החג ולמטבח'},
     {id:'pel',h:['pesach'],name:'מכשירי חשמל לפסח'},
@@ -1976,30 +1976,29 @@ const DRAFT={
       {id:'gl6',cat:'glass',name:'קנקן יין מזכוכית',img:'img/pu-decanter.webp',price:null,pts:8,todo:'ספק ומחיר'},
       {id:'fs1',cat:'fish',name:'מגש דגים מעוצב',price:null,pts:1,todo:'ספק, רמות מחיר ותמונות'}],
     'birth':[
-      {id:'c1',cat:'bclo',name:'בייבי גרו וכובע',price:84,pts:4,todo:'תמונה'},
-      {id:'c2',cat:'bclo',name:'מעיל פרוותי',price:105,pts:4,todo:'תמונה'},
-      {id:'c3',cat:'bclo',name:'כובע צמר',price:53,pts:4,todo:'תמונה'},
-      {id:'c4',cat:'bclo',name:'בגד גוף',price:46,pts:4,todo:'תמונה'},
-      {id:'k1',cat:'bknit',name:'חליפת ברית סריג',price:133,pts:4,todo:'תמונה'},
-      {id:'k2',cat:'bknit',name:'חליפת ברית סריג יוקרתית',price:175,pts:4,todo:'תמונה'},
-      {id:'k3',cat:'bknit',name:'חליפת סריג',price:154,pts:4,todo:'תמונה'},
-      {id:'k4',cat:'bknit',name:'שמיכת סריג',price:112,pts:4,todo:'תמונה'},
-      {id:'a1',cat:'bacc',name:'3 חיתולי טטרה במארז',price:46,pts:4,todo:'תמונה'},
-      {id:'a2',cat:'bacc',name:'מחזיק מוצץ',price:17,pts:4,todo:'תמונה'},
-      {id:'a3',cat:'bacc',name:'סרט לתינוקת',price:17,pts:4,todo:'תמונה'},
-      {id:'a4',cat:'bacc',name:'צמיד זהב לתינוקת',price:56,pts:4,todo:'תמונה'},
-      {id:'t1',cat:'btoy',name:'משחק סריג רך',price:35,pts:4,todo:'תמונה'},
-      {id:'t2',cat:'btoy',name:'ספרון בד',price:48,pts:4,todo:'תמונה'},
-      {id:'t3',cat:'btoy',name:'קשת פעילות',price:102,pts:4,todo:'תמונה'},
-      {id:'t4',cat:'btoy',name:'מובייל לעריסה',price:168,pts:4,todo:'תמונה'},
-      {id:'e1',cat:'bbed',name:'סט מצעים לעריסה',price:161,pts:4,todo:'תמונה'},
-      {id:'e2',cat:'bbed',name:'ארגונית לעריסה',price:53,pts:4,todo:'תמונה'},
-      {id:'e3',cat:'bbed',name:'מגבת קפוצ׳ון',price:70,pts:4,todo:'תמונה'},
-      {id:'s1',cat:'bstr',name:'תיק לעגלה',price:112,pts:4,todo:'תמונה'},
-      {id:'s2',cat:'bstr',name:'מזרן לעגלה',price:109,pts:4,todo:'תמונה'},
-      {id:'s3',cat:'bstr',name:'כיסוי לידית העגלה',price:42,pts:4,todo:'תמונה'},
-      ...BCAT.choc.map(c=>({...c,id:'bp-'+c.id,cat:'bpar'})),
-      {id:'sh1',cat:'bship',name:'משלוח ישר לבית היולדת (לכל מארז)',price:30,pts:0}],
+      {id:'c1',cat:'bclo',name:'בייבי גרו וכובע',img:'img/baby/c1.webp',price:84,pts:4},
+      {id:'c2',cat:'bclo',name:'מעיל פרוותי',img:'img/baby/c2.webp',price:105,pts:4},
+      {id:'c3',cat:'bclo',name:'כובע צמר',img:'img/baby/c3.webp',price:53,pts:4},
+      {id:'c4',cat:'bclo',name:'בגד גוף',img:'img/baby/c4.webp',price:46,pts:4},
+      {id:'k1',cat:'bknit',name:'חליפת ברית סריג',img:'img/baby/k1.webp',price:133,pts:4},
+      {id:'k2',cat:'bknit',name:'חליפת ברית סריג יוקרתית',img:'img/baby/k2.webp',price:175,pts:4},
+      {id:'k3',cat:'bknit',name:'חליפת סריג',img:'img/baby/k3.webp',price:154,pts:4},
+      {id:'k4',cat:'bknit',name:'שמיכת סריג',img:'img/baby/k4.webp',price:112,pts:4},
+      {id:'a1',cat:'bacc',name:'3 חיתולי טטרה במארז',img:'img/baby/a1.webp',price:46,pts:4},
+      {id:'a2',cat:'bacc',name:'מחזיק מוצץ',img:'img/baby/a2.webp',price:17,pts:4},
+      {id:'a3',cat:'bacc',name:'סרט לתינוקת',img:'img/baby/a3.webp',price:17,pts:4},
+      {id:'a4',cat:'bacc',name:'צמיד זהב לתינוקת',img:'img/baby/a4.webp',price:56,pts:4},
+      {id:'t1',cat:'btoy',name:'משחק סריג רך',img:'img/baby/t1.webp',price:35,pts:4},
+      {id:'t2',cat:'btoy',name:'ספרון בד',img:'img/baby/t2.webp',price:48,pts:4},
+      {id:'t3',cat:'btoy',name:'קשת פעילות',img:'img/baby/t3.webp',price:102,pts:4},
+      {id:'t4',cat:'btoy',name:'מובייל לעריסה',img:'img/baby/t4.webp',price:168,pts:4},
+      {id:'e1',cat:'bbed',name:'סט מצעים לעריסה',img:'img/baby/e1.webp',price:161,pts:4},
+      {id:'e2',cat:'bbed',name:'ארגונית לעריסה',img:'img/baby/e2.webp',price:53,pts:4},
+      {id:'e3',cat:'bbed',name:'מגבת קפוצ׳ון',img:'img/baby/e3.webp',price:70,pts:4},
+      {id:'s1',cat:'bstr',name:'תיק לעגלה',img:'img/baby/s1.webp',price:112,pts:4},
+      {id:'s2',cat:'bstr',name:'מזרן לעגלה',img:'img/baby/s2.webp',price:109,pts:4},
+      {id:'s3',cat:'bstr',name:'כיסוי לידית העגלה',img:'img/baby/s3.webp',price:42,pts:4},
+      ...BCAT.choc.map(c=>({...c,id:'bp-'+c.id,cat:'bpar'}))],
     'pesach':[
       {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
       {id:'gc2',cat:'gc',name:'גיפט קארד ₪200',price:200,pts:1,todo:'תמחור ותמונת כרטיס'},
@@ -2253,6 +2252,7 @@ function findGift(l){const p=((PRODUCTS[l.h]||{})[l.t]||[])[l.i];return p?{p,h:H
 CART=CART.filter(l=>l&&l.b&&BCAT.items[l.h]);
 function gcDet(g){if(!g)return["כרטיס ברכה: ננסח יחד"];const o=[];
   o.push(g.mode==='file'?`כרטיס ברכה: קובץ מעוצב${g.card?" ("+g.card+")":""}`:g.mode==='ours'?'כרטיס ברכה: VENIA תנסח ותשלח לאישור':`כרטיס ברכה: ${g.text?"״"+g.text+"״":"ננסח יחד"}`);
+  if(g.cust)o.push(`התאמה אישית: ${[g.cust.cats.join(', '),g.cust.budget?'תקציב ₪'+g.cust.budget:'',g.cust.note].filter(Boolean).join(' · ')}`);
   if(g.sig)o.push(`חתימה: ${g.sig}`);if(g.logo)o.push(`לוגו: ${g.logo}`);return o}
 function lineKey(l){return JSON.stringify([l.h,l.c,l.it,l.g||null])}
 function lineInfo(l){const h=HOLIDAYS.find(x=>x.id===l.h)||{name:""};const P=bPlan(l.h,l.c,l.it);
@@ -2260,7 +2260,7 @@ function lineInfo(l){const h=HOLIDAYS.find(x=>x.id===l.h)||{name:""};const P=bPl
   return {title:`מארז ${h.name}`,hol:h.name,pack:BCAT.packs[P.pack].name+(P.separate.length?" + עטיפה נפרדת":""),unit:P.unit,img:P.choc.img||"img/bag-venia.webp",det}}
 const GFILES={}; // קבצי לוגו/כרטיס נשמרים בזיכרון עד שליחת ההזמנה
 function bAdd(h,c,it,q,gc){const clean={};Object.keys(it||{}).sort().forEach(k=>{if(it[k]>0)clean[k]=it[k]});
-  gc=gc||{mode:'text',text:'',sig:''};const g={mode:gc.mode,text:gc.text||'',sig:gc.sig||'',logo:gc.logo?gc.logo.name:'',card:gc.card?gc.card.name:''};
+  gc=gc||{mode:'text',text:'',sig:''};const g={mode:gc.mode,text:gc.text||'',sig:gc.sig||'',logo:gc.logo?gc.logo.name:'',card:gc.card?gc.card.name:''};if(gc.cust)g.cust=gc.cust;
   const key=JSON.stringify([h,c,clean,g]);
   const l=CART.find(x=>JSON.stringify([x.h,x.c,x.it,x.g||null])===key);if(l)l.q+=q;else{CART.push({b:1,h,c,it:clean,q,g});GFILES[key]={logo:gc.logo||null,card:gc.card||null}}saveCart();updateBadge(true);renderCart()}
 const shek=n=>"₪"+n.toLocaleString("he-IL");
@@ -2693,13 +2693,14 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
   document.addEventListener('input',e=>{if(e.target.closest('#buildPage'))gcRead(e)});
   document.addEventListener('change',e=>{const t=e.target.closest&&e.target.closest('[data-bbud]');if(!t)return;const src=(BCAT.items[B.h.id]||[]).find(x=>x.id===t.dataset.bbud);if(!src)return;let v=Math.round(+t.value||0);src.bnote='';if(v&&src.bmin&&v<src.bmin){v=src.bmin;src.bnote='התקציב המינימלי למגש הוא '+nis(src.bmin)}src.price=v;render()});
   document.addEventListener('change',e=>{if(e.target.closest('#buildPage')&&e.target.type!=='text'&&e.target.tagName!=='TEXTAREA')gcRead(e)});
-  window.bldOpen=function(h){if(!B.h||B.h.id!==h.id){B.h=h;B.q={};B.choc=bHol(h.id).choc[0].id;B.group=null;B.cat='all'}render()};
+  window.bldOpen=function(h){if(!B.h||B.h.id!==h.id){B.h=h;B.q={};B.choc=bHol(h.id).choc[0].id;B.group=null;B.cat='all';if(h.id==='birth')B.n=1;B.gc.cust=null}render()};
   document.addEventListener('click',e=>{
     if(!e.target.closest('#buildPage'))return;
     const cz=e.target.closest('[data-bczoom]');if(cz){zoom({choc:cz.dataset.bczoom});return}
     const c=e.target.closest('[data-bchoc]');if(c){B.choc=c.dataset.bchoc;render();return}
     const u=e.target.closest('[data-bupg]');if(u){const UP=bHol(B.h.id).upg;if(UP&&UP.multi){const id=u.dataset.bupg;if(B.q[id]>0){if(UP.opts.filter(o=>B.q[o.id]>0).length>1)delete B.q[id]}else B.q[id]=1}else if(UP){UP.opts.forEach(o=>delete B.q[o.id]);if(u.dataset.bupg)B.q[u.dataset.bupg]=1}render();return}
     const g=e.target.closest('[data-bgrp]');if(g){B.group=g.dataset.bgrp;render();return}
+    if(e.target.closest('[data-custom]')&&B.h&&B.h.id==='birth'){const ex=q('#bCust');if(ex){ex.remove();return}const cats=BCAT.cats.filter(c=>(c.h||[]).includes('birth'));const C=B.gc.cust||{cats:[],budget:'',note:''};e.target.closest('[data-custom]').insertAdjacentHTML('afterend',`<div id="bCust" class="bcust"><b>מה דיבר אליכם?</b><p>סמנו קטגוריות, כתבו תקציב ומה תרצו, ונרכיב בשבילכם מארז אישי.</p><div class="bcust-c">${cats.map(c=>`<label><input type="checkbox" value="${c.name}"${C.cats.includes(c.name)?' checked':''}> ${c.name}</label>`).join('')}</div><label class="bcust-l">תקציב למארז (₪)<input type="number" inputmode="numeric" id="bcBud" value="${C.budget}" placeholder="למשל 300"></label><label class="bcust-l">מה תרצו שיהיה בפנים?<textarea id="bcNote" rows="3" placeholder="למשל: חליפת סריג, שמיכה ומשהו לעגלה">${C.note}</textarea></label><small>הבקשה תצורף להזמנה, ונחזור אליכם לאישור.</small></div>`);q('#bCust').addEventListener('input',()=>{B.gc.cust={cats:[...q('#bCust').querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value),budget:q('#bcBud').value,note:q('#bcNote').value}});return}
     if(e.target.closest('[data-custom]')){const pp=q('#pop');if(pp){q('#popForm').hidden=false;q('#pDone').hidden=true;pp.hidden=false;q('#pName').focus()}return}
     const bc=e.target.closest('[data-bcat]');if(bc){const id=bc.dataset.bcat,closing=B.cat===id;B.cat=closing?'all':id;B.price='all';render();const row=q(`#bldItems .bld-catrow[data-bcat="${id}"]`);if(row){const hd=(q('.top')||q('header')||{offsetHeight:70}).offsetHeight||70;window.scrollTo({top:row.getBoundingClientRect().top+scrollY-hd-12,behavior:'smooth'})}return}
     const z=e.target.closest('[data-bzoom]');if(z){const it=bItems(B.h.id).find(x=>x.id===z.dataset.bzoom);if(it)zoom(it);return}
@@ -2708,7 +2709,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     if(e.target.closest('#bldMinus')){B.n=Math.max(1,B.n-1);render();return}
     if(e.target.closest('#bldPlus')){B.n=B.n+1;render();return}
     if(e.target.closest('#bldAdd')){const g=B.gc;if(g.mode==='file'&&!g.card){q('#gcCard').focus();q('#gcFileNote').textContent='צריך לבחור את קובץ הכרטיס, או לבחור באפשרות אחרת';return}
-      bAdd(B.h.id,B.choc,B.q,Math.max(1,parseInt(B.n)||1),{mode:g.mode,text:g.text.trim(),sig:g.sig.trim(),logo:g.logo,card:g.mode==='file'?g.card:null});q('#bldAdded').hidden=false;return}
+      bAdd(B.h.id,B.choc,B.q,Math.max(1,parseInt(B.n)||1),{mode:g.mode,text:g.text.trim(),sig:g.sig.trim(),logo:g.logo,card:g.mode==='file'?g.card:null,cust:(B.h.id==='birth'&&g.cust&&(g.cust.cats.length||g.cust.budget||g.cust.note))?g.cust:null});q('#bldAdded').hidden=false;return}
     if(e.target.closest('#bldGoCart')){openCart(true);return}
     if(e.target.closest('#bldBarGo')){e.preventDefault();q('#bldSum').scrollIntoView({behavior:'smooth',block:'start'});return}
   });
