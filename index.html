@@ -1376,8 +1376,8 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
   <h2 class="rv">הכי אהובים</h2>
   <div class="grid">
     <div class="p rv"><div class="c"><img class="cut" src="img/tu-box7.webp"></div><b>מארז ט״ו בשבט, 7 תאים</b><span>₪75</span><a href="#tu-bishvat">לבחירה</a></div>
-    <div class="p rv"><div class="c"><img class="cut" src="img/pralines-12.jpg"></div><b>12 פרלינים</b><span>₪108</span><a href="#hanukkah">לבחירה</a></div>
-    <div class="p rv"><div class="c"><img class="cut" src="img/pralines-9.jpg"></div><b>9 פרלינים</b><span>₪93</span><a href="#hanukkah">לבחירה</a></div>
+    <div class="p rv"><div class="c"><img class="cut" src="img/pralines-12.jpg"></div><b>12 פרלינים</b><span>₪149</span><a href="#hanukkah">לבחירה</a></div>
+    <div class="p rv"><div class="c"><img class="cut" src="img/pralines-9.jpg"></div><b>9 פרלינים</b><span>₪119</span><a href="#hanukkah">לבחירה</a></div>
     <div class="p rv"><div class="c"><img class="cut" src="img/tu-tray-wood.webp"></div><b>מגש עץ מחולק ל־2</b><span>₪64</span><a href="#tu-bishvat">לבחירה</a></div>
   </div>
 </section>
@@ -1863,20 +1863,20 @@ UPGRADES.sort((a,b)=>a.price-b.price);
 // כל המחירים והנפחים כאן לדוגמה — לעדכן לערכים האמיתיים
 var BCAT={
   cap:{bag:8,med:15,lrg:30},          // נקודות: כמה נכנס בכל אריזה
-  bag:38,                              // שקית + כרטיס ברכה + תבנית סיליקון. בסיס עם 2 פרלינים = 38+17 = ₪55
+  bag:38,                              // שקית + כרטיס ברכה + תבנית סיליקון. מחירי השוקולד מעודכנים ל־40% רווח (עלות שוקולאב כולל מע״מ + ₪30 אריזה ותבנית)
   base:{name:'תבנית סיליקון לדונאטס',img:'img/item-mold.jpg',pts:3},
   packs:{bag:{name:'שקית ממותגת',price:10},med:{name:'שקית בינונית',price:20},lrg:{name:'שקית גדולה',price:30}}, // מחירי שקיות (הקטנה כלולה בבסיס) – זמני
   cats:[{id:'men',h:['hanukkah'],name:'חנוכיות',img:'img/cr-large.webp'},{id:'oil',h:['hanukkah'],name:'שמן זית, נרות וסביבונים',img:'img/item-dreidels.jpg'},{id:'elec',name:'מכשירי חשמל / אפייה',img:'img/waffle2.jpg'}],
   wrap:10,
   choc:[ // מחיר הבסיס = שקית + דף ברכה + השוקולד
-    {id:'p2',name:'2 פרלינים',img:'img/pralines-2.jpg',price:17,pts:2},
-    {id:'p3',name:'3 פרלינים',img:'img/pralines-3.jpg',price:23,pts:2},
-    {id:'p4',name:'4 פרלינים',img:'img/pralines-4.jpg',price:28,pts:2},
-    {id:'p6',name:'6 פרלינים',img:'img/pralines-6.jpg',price:40,pts:2},
-    {id:'p9',name:'9 פרלינים',img:'img/pralines-9.jpg',price:55,pts:4},
-    {id:'p12',name:'12 פרלינים',img:'img/pralines-12.jpg',price:70,pts:4},
-    {id:'p18',name:'18 פרלינים',img:'img/pralines-12.jpg',price:100,pts:4},
-    {id:'p24',name:'24 פרלינים',img:'img/pralines-12.jpg',price:120,pts:4}],
+    {id:'p2',name:'2 פרלינים',img:'img/pralines-2.jpg',price:36,pts:2},
+    {id:'p3',name:'3 פרלינים',img:'img/pralines-3.jpg',price:41,pts:2},
+    {id:'p4',name:'4 פרלינים',img:'img/pralines-4.jpg',price:51,pts:2},
+    {id:'p6',name:'6 פרלינים',img:'img/pralines-6.jpg',price:66,pts:2},
+    {id:'p9',name:'9 פרלינים',img:'img/pralines-9.jpg',price:81,pts:4},
+    {id:'p12',name:'12 פרלינים',img:'img/pralines-12.jpg',price:111,pts:4},
+    {id:'p18',name:'18 פרלינים',img:'img/pralines-12.jpg',price:151,pts:4},
+    {id:'p24',name:'24 פרלינים',img:'img/pralines-12.jpg',price:191,pts:4}],
   groups:{hanukkah:'מתנות לחנוכה',general:'לכל השנה'},
   items:{
     hanukkah:[
@@ -1992,7 +1992,14 @@ const DRAFT={
       {id:'tt4',cat:'tbtray',name:'מגש מתכת שחור מחולק ל־3, עם ידית',img:'img/tu-tray-metal3.webp',price:59,pts:5},
       {id:'tt5',cat:'tbtray',name:'מגש עץ יוקרתי מחולק ל־2',img:'img/tu-tray-wood.webp',price:64,pts:6},
       {id:'fr1',cat:'fruit',name:'מגשי פירות מעוצבים',img:'img/tu-fruit.webp',price:0,ptxt:'לפי תקציב',budget:true,bmin:150,pts:1},
-      ...BCAT.choc.map(c=>({...c,id:'tc-'+c.id,cat:'tbchoc'}))],
+      {id:'tc-p2',cat:'tbchoc',name:'2 פרלינים',img:'img/pralines-2.jpg',price:24,pts:2},
+      {id:'tc-p3',cat:'tbchoc',name:'3 פרלינים',img:'img/pralines-3.jpg',price:28,pts:2},
+      {id:'tc-p4',cat:'tbchoc',name:'4 פרלינים',img:'img/pralines-4.jpg',price:36,pts:2},
+      {id:'tc-p6',cat:'tbchoc',name:'6 פרלינים',img:'img/pralines-6.jpg',price:54,pts:2},
+      {id:'tc-p9',cat:'tbchoc',name:'9 פרלינים',img:'img/pralines-9.jpg',price:69,pts:2},
+      {id:'tc-p12',cat:'tbchoc',name:'12 פרלינים',img:'img/pralines-12.jpg',price:99,pts:2},
+      {id:'tc-p18',cat:'tbchoc',name:'18 פרלינים',img:'img/pralines-12.jpg',price:139,pts:2},
+      {id:'tc-p24',cat:'tbchoc',name:'24 פרלינים',img:'img/pralines-12.jpg',price:179,pts:2}],
     'purim':[
             {id:'pu9',cat:'pupg',name:'שדרוג השוקולד ל־9 פרלינים',img:'img/elkarif-cl9.webp',price:23,pts:2},
       {id:'puB',cat:'pupg',name:'שקית ותיקייה גדולות (45×35), לבקבוק יין מלא',price:20,pts:0,todo:'תמונה'},
