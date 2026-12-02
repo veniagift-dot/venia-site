@@ -391,7 +391,7 @@ html.anim .steps:not(.in) .steps-list::before{transform:scaleX(0)}
 #pkModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}
 .pkm-bg{position:absolute;inset:0;background:rgba(20,29,51,.55)}
 .pkm{position:relative;background:#f9f4ec;border-radius:24px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:26px 22px 22px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
-.pkm h3{margin:0;font-size:26px;font-weight:800;color:#141d33}.pkm-pr{margin:4px 0 16px;font-size:30px;font-weight:800;color:#9a7531}
+.pkm h3{margin:0;padding:0 44px;font-size:26px;font-weight:800;color:#141d33}.pkm-pr{margin:4px 0 16px;font-size:30px;font-weight:800;color:#9a7531}
 .pkm-x{position:absolute;top:12px;left:12px;width:40px;height:40px;border-radius:50%;border:0;background:#141d33;color:#f6efe5;font-size:24px;line-height:1;cursor:pointer}
 .pkm-items{display:flex;align-items:flex-start;justify-content:center;gap:8px;flex-wrap:wrap}
 .pkm-items figure{margin:0;flex:1 1 200px;max-width:260px;background:#fff;border:1px solid #e3d6bf;border-radius:18px;padding:12px}
@@ -815,6 +815,11 @@ input::placeholder,textarea::placeholder{color:#8a90a0;-webkit-text-fill-color:#
 .bld-qty button{border:0;background:transparent;width:42px;font-size:20px;color:var(--ink)}
 .bld-qty input{border:0;border-radius:0;text-align:center;background:transparent}
 .bld-panel{display:none!important}
+.pkm-main{background:#fff;border:1px solid #e3d6bf;border-radius:18px;padding:12px;margin:0 auto 14px;max-width:420px}.pkm-main img{width:100%;max-height:340px;object-fit:contain;display:block}
+.pkm h4{margin:4px 0 8px;font-size:16px;color:#141d33;text-align:right}.pkm-inc{list-style:none;margin:0;padding:0;text-align:right;display:grid;gap:8px}
+.pkm-inc li{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3d6bf;border-radius:14px;padding:10px 12px}.pkm-inc img{width:64px;height:64px;object-fit:contain;border-radius:10px;flex:none}
+.pkm-inc .dot{width:10px;height:10px;border-radius:50%;background:#b08d4a;flex:none;margin:0 4px}.pkm-inc b{display:block;font-size:15px;color:#141d33}.pkm-inc span{font-size:13.5px;color:#5b6170}
+
 .bld-hero{grid-template-columns:minmax(0,1fr)!important;max-width:880px;margin-inline:auto}
 .bld-grid{grid-template-columns:minmax(0,1fr)!important;max-width:880px;margin-inline:auto}
 .bld-panel-old{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:flex;flex-direction:column;gap:14px;min-width:0}
@@ -1910,7 +1915,7 @@ var BCAT={
 const DRAFT_ON=true;window.DRAFT_ONLY=['tu-bishvat'];
 const DRAFT={
   hol:{
-    'tu-bishvat':{t1:'בוחרים את גודל המארז',sub1:'קופסה שקופה מחולקת לתאים. המחיר כולל שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. הכול בבד״ץ העדה החרדית.',
+    'tu-bishvat':{t1:'בוחרים את גודל המארז',incl:[['מילוי לבחירה בשלב הבא: פיצוחים, פירות יבשים, שוקולדים או ג׳לים','img/tu-fill-nuts.webp'],['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה'],['כשרות בד״ץ העדה החרדית']],inclMain:'קופסה שקופה ומהודרת, מחולקת לתאים',sub1:'קופסה שקופה מחולקת לתאים. המחיר כולל שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. הכול בבד״ץ העדה החרדית.',
       t3:'משדרגים ומוסיפים',sub3:'אפשר לשדרג את המארז עם כלי הגשה ולהוסיף מתנות. כל תוספת בתשלום. רוצים משהו אחר? בחרו "התאמה אישית".',
       lead:'קופסה מחולקת לתאים, עם פיצוחים, פירות יבשים, שוקולדים או ג׳לים',baseLbl:'שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',
       base:{name:'פיצוחים',img:'img/tu-fill-nuts.webp',pts:0},
@@ -1922,14 +1927,14 @@ const DRAFT={
       choc:[{id:'b4',name:'קופסה שקופה מחולקת ל־4 תאים',img:'img/tu-box4.webp',price:79,bag:0,pts:3},
             {id:'b7',name:'קופסה שקופה מחולקת ל־7 תאים',img:'img/tu-box7.webp',price:139,bag:0,pts:4}]},
 
-    'purim':{t1:'בוחרים מארז פורים',sub1:'שלוש רמות של מארזי יוקרה. כל מארז כולל זוג כוסות יין, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. הכול בבד״ץ העדה החרדית. רוצים משהו אחר? אצלנו כל דבר אפשרי: בחרו "התאמה אישית".',
+    'purim':{t1:'בוחרים מארז פורים',incl:[['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה'],['כשרות בד״ץ העדה החרדית']],sub1:'שלוש רמות של מארזי יוקרה. כל מארז כולל זוג כוסות יין, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. הכול בבד״ץ העדה החרדית. רוצים משהו אחר? אצלנו כל דבר אפשרי: בחרו "התאמה אישית".',
       t3:'מוסיפים ומשדרגים',sub3:'יינות לפי תקציב, ליקרים, כוסות, שוקולדים ועוד. לא מצאתם? ספרו לנו מה תרצו, גם אם זה לא באתר, ואנחנו נחשוב, נעצב וניצור בשבילכם.',
       lead:'מארזי יוקרה: שוקולד משובח, זוג כוסות יין, ויין או ליקר',baseLbl:'זוג כוסות יין, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',base:null,card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
       choc:[ // מחירים משוערים, לאישור
             {id:'pk1',name:'מארז קלאסי',desc:'6 פרלינים וזוג כוסות יין',img:'img/elkarif-cl6.webp',price:99,bag:0,pts:8,todo:'מחיר זוג כוסות יין ומחיר סופי'},
             {id:'pk2',name:'מארז לחיים',desc:'6 פרלינים, זוג כוסות יין ובקבוק יין או ליקר קטן',img:'img/elkarif-w6.webp',price:139,bag:0,pts:10,todo:'מחיר בקבוק קטן ומחיר סופי'},
             {id:'pk3',name:'מארז משובח',desc:'9 פרלינים, זוג כוסות יין ובקבוק יין מלא, בשקית גדולה',img:'img/pu-wine3.webp',price:229,from:true,bag:0,pts:14,todo:'מחיר יין מלא ומחיר סופי'}]},
-    'pesach':{t1:'בוחרים מפיץ ריח',sub1:'מפיץ ריח איכותי של דבוס בשלוש רמות, עם שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. רוצים משהו אחר? אצלנו כל דבר אפשרי: בחרו "התאמה אישית".',
+    'pesach':{t1:'בוחרים מפיץ ריח',incl:[['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה']],sub1:'מפיץ ריח איכותי של דבוס בשלוש רמות, עם שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. רוצים משהו אחר? אצלנו כל דבר אפשרי: בחרו "התאמה אישית".',
       t3:'מוסיפים מתנות',sub3:'גיפט קארד לרשתות, כלים לשולחן החג, מכשירי חשמל ושוקולדים כשרים לפסח. לא מצאתם? ספרו לנו מה תרצו, ונרכיב בשבילכם.',
       lead:'מפיץ ריח איכותי של דבוס',baseLbl:'מפיץ ריח, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',base:null,card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
       choc:[{id:'d1',name:'מפיץ ריח קטן',desc:'מפיץ ריח של דבוס, שקית וכרטיס ברכה',price:60,bag:0,pts:3,todo:'מחיר ותמונה מדבוס'},
@@ -2109,7 +2114,7 @@ if(DRAFT_ON){if(window.DRAFT_ONLY){const K=DRAFT_ONLY;Object.keys(DRAFT.hol).for
   if(!window.DRAFT_ONLY||DRAFT_ONLY.includes('birth'))HOLIDAYS.push({id:'birth',name:'לידה',when:'כל השנה',date:'2099-12-31',greet:'מזל טוב!',gtext:'מזל טוב להולדת הבן או הבת! שתזכו לגדלו לתורה, לחופה ולמעשים טובים.'})}
 function bBase(c){return (c.bag!=null?c.bag:BCAT.bag)+c.price}
 // ===== פרופיל לכל חג: מה המוצר המרכזי בבסיס, ומה כתוב בשלב 1 =====
-function bHol(hid){const d={choc:BCAT.choc,base:BCAT.base,t1:'בוחרים גודל שוקולד',sub1:'המחיר כולל שקית ממותגת, תבנית סיליקון לדונאטס ודף ברכה עם הלוגו שלכם.',lead:'שוקולד משובח ותבנית סיליקון לדונאטס',baseLbl:'שקית, דף ברכה, תבנית סיליקון'};
+function bHol(hid){const d={choc:BCAT.choc,base:BCAT.base,t1:'בוחרים גודל שוקולד',incl:[['תבנית סיליקון לדונאטס','img/item-mold.jpg'],['שקית ממותגת'],['דף ברכה עם הלוגו שלכם']],inclMain:'פרלינים בלגיים מהודרים, בטעמים שונים, באריזה מעוצבת',sub1:'המחיר כולל שקית ממותגת, תבנית סיליקון לדונאטס ודף ברכה עם הלוגו שלכם.',lead:'שוקולד משובח ותבנית סיליקון לדונאטס',baseLbl:'שקית, דף ברכה, תבנית סיליקון'};
   return Object.assign({},d,(BCAT.hol||{})[hid]||{})}
 function bItems(hid){return [...(BCAT.items[hid]||[]).map(x=>({...x,g:hid})),...BCAT.items.general.map(x=>({...x,g:'general'}))]}
 function bPlan(hid,cid,qmap){
@@ -2800,6 +2805,9 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
   
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('pkModal');if(m)m.remove()}});
   document.addEventListener('click',e=>{const m=document.getElementById('pkModal');if(!m||!m.contains(e.target))return;if(e.target.closest('.pkm-x,.pkm-bg')){m.remove();return}const ok=e.target.closest('.pkm-ok');if(ok){B.choc=ok.dataset.id;m.remove();render();const n=document.getElementById('bldUpgStep');if(n&&!n.hidden)n.scrollIntoView({behavior:'smooth',block:'start'})}});
+window.openPkm=function(ch,HP){const inc=(HP.incl||[]).map(([n,img])=>`<li>${img?`<img src="${img}" alt="">`:'<i class="dot"></i>'}<div><b>${esc(n)}</b></div></li>`).join('');
+    const m=document.createElement('div');m.id='pkModal';m.innerHTML=`<div class="pkm-bg"></div><div class="pkm" role="dialog" aria-modal="true" aria-label="${esc(ch.name)}"><button type="button" class="pkm-x" aria-label="סגירה">×</button><h3>${esc(ch.name)}</h3><p class="pkm-pr">${nis(bBase(ch))}</p>${ch.img?`<div class="pkm-main"><img src="${ch.img}" alt=""></div>`:''}<h4>המארז כולל</h4><ul class="pkm-inc"><li>${ch.img?`<img src="${ch.img}" alt="">`:'<i class="dot"></i>'}<div><b>${esc(ch.name)}</b><span>${esc(ch.desc||HP.inclMain||'')}</span></div></li>${inc}</ul><button type="button" class="add pkm-ok" data-id="${ch.id}" style="margin-top:16px">בחירת המארז</button></div>`;
+    document.body.appendChild(m);m.querySelector('.pkm-x').focus({preventScroll:true})};
   window.bldOpen=function(h){if(!B.h||B.h.id!==h.id){B.h=h;B.pkf=null;B.q={};B.choc=bHol(h.id).choc[0].id;B.group=null;B.cat='all';if(h.id==='birth')B.n=1;B.gc.cust=null}render()};
   document.addEventListener('click',e=>{
     if(!e.target.closest('#buildPage'))return;
@@ -2812,6 +2820,8 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     const cz=e.target.closest('[data-bczoom]');if(cz){zoom({choc:cz.dataset.bczoom});return}
     {const pf=B.pkf||(B.pkf={t:'all',p:'all',s:'rel'}),x=e.target.closest('[data-pkall],[data-pkopen],[data-pkg],[data-pkt],[data-pkp],[data-pks]');if(x){const d=x.dataset;
       if(d.pkall){pf.t='all';pf.p='all'}else if(d.pkopen){B.pkOpen=B.pkOpen===d.pkopen?null:d.pkopen}else if(d.pkg){B.pkG=B.pkG===d.pkg?null:d.pkg}else if(d.pkt){pf.t=d.pkt}else if(d.pkp){pf.p=d.pkp}else if(d.pks){pf.s=d.pks;B.pkOpen=null}render();return}}
+    {const el=e.target.closest('[data-bczoom],[data-bchoc]');const HPx=B.h&&bHol(B.h.id);const id=el&&(el.dataset.bczoom||el.dataset.bchoc);const ch=id&&HPx&&HPx.choc.find(c=>c.id===id);
+     if(ch&&!ch.items&&HPx.incl){B.choc=id;render();window.openPkm(ch,HPx);return}}
     const c=e.target.closest('[data-bchoc]');if(c){B.choc=c.dataset.bchoc;render();return}
     const u=e.target.closest('[data-bupg]');if(u){const UP=bHol(B.h.id).upg;if(UP&&UP.multi){const id=u.dataset.bupg;if(B.q[id]>0){if(UP.opts.filter(o=>B.q[o.id]>0).length>1)delete B.q[id]}else B.q[id]=1}else if(UP){UP.opts.forEach(o=>delete B.q[o.id]);if(u.dataset.bupg)B.q[u.dataset.bupg]=1}render();return}
     const g=e.target.closest('[data-bgrp]');if(g){B.group=g.dataset.bgrp;render();return}
