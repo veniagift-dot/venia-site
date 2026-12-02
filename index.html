@@ -772,6 +772,10 @@ input::placeholder,textarea::placeholder{color:#8a90a0;-webkit-text-fill-color:#
 .bld-qty button{border:0;background:transparent;width:42px;font-size:20px;color:var(--ink)}
 .bld-qty input{border:0;border-radius:0;text-align:center;background:transparent}
 .bld-panel{display:none!important}
+.crumbs,#vcat .crumb{display:flex!important;flex-wrap:wrap;align-items:center;gap:8px;width:fit-content;max-width:100%;margin:0 0 18px;padding:9px 16px;border-radius:999px;background:#fffaf3;border:1px solid #e3d6bf;font-size:15px;color:#5b6170;text-align:right}
+.crumbs a,#vcat .crumb a{color:#141d33!important;font-weight:600;text-decoration:none}.crumbs a:hover,#vcat .crumb a:hover{color:#9a7531!important;text-decoration:underline}
+.crumbs [aria-current=page],#vcat .crumb b{color:#9a7531;font-weight:700}
+#vcat .crumb{margin-inline:0 auto}
 #pkModal{position:fixed;inset:0;z-index:300;display:grid;place-items:center;padding:16px}
 .pkm-bg{position:absolute;inset:0;background:rgba(20,29,51,.55)}
 .pkm{position:relative;background:#f9f4ec;border-radius:24px;max-width:720px;width:100%;max-height:92vh;overflow:auto;padding:26px 22px 22px;text-align:center;box-shadow:0 30px 80px -30px rgba(0,0,0,.6)}
@@ -2775,7 +2779,7 @@ function render(){const h=location.hash.slice(1);const el=document.getElementByI
  const k=h.slice(4),C=CATS[k];if(!C)return;let g='';
  if(k==='hol'){g=HOLIDAYS.filter(x=>x.id!=='birth').map(x=>{const live=(typeof holHas==='function'&&holHas(x))||(typeof holEarly==='function'&&holEarly(x));return card(x.name,'#'+x.id,x.when,live,x.id)}).join('')}
  else g=C.items.map(it=>{const [n,id,ic]=Array.isArray(it)?it:[it,''];return card(n,id?'#'+id:'#contact','',!!id,id,id?icon(id):`<img src="${ic||C.ic}" alt="">`)}).join('');
- el.innerHTML=`<div class="crumb"><a href="#">דף הבית</a> ‹ ${C.t}</div><img class="ico" src="${C.ic}" alt=""><h1>${C.t}</h1><p class="lead">${C.lead}</p><div class="g">${g}</div>`;
+ el.innerHTML=`<nav class="crumb" aria-label="ניווט"><a href="#">דף הבית</a> <span aria-hidden="true">‹</span> <b aria-current="page">${C.t}</b></nav><img class="ico" src="${C.ic}" alt=""><h1>${C.t}</h1><p class="lead">${C.lead}</p><div class="g">${g}</div>`;
  document.body.classList.add('vc-cat');scrollTo(0,0)}
 addEventListener('hashchange',()=>setTimeout(render,30));setTimeout(render,50);
 {const PARENT={'hanukkah':'#cat-hol','tu-bishvat':'#cat-hol','purim':'#cat-hol','pesach':'#cat-hol','birth':'#cat-joy'};let last=location.hash;
