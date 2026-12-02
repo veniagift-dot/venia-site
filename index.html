@@ -771,7 +771,10 @@ input::placeholder,textarea::placeholder{color:#8a90a0;-webkit-text-fill-color:#
 .bld-qty{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--navy)}
 .bld-qty button{border:0;background:transparent;width:42px;font-size:20px;color:var(--ink)}
 .bld-qty input{border:0;border-radius:0;text-align:center;background:transparent}
-.bld-panel{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:flex;flex-direction:column;gap:14px;min-width:0}
+.bld-panel{display:none!important}
+.bld-hero{grid-template-columns:minmax(0,1fr)!important;max-width:880px;margin-inline:auto}
+.bld-grid{grid-template-columns:minmax(0,1fr)!important;max-width:880px;margin-inline:auto}
+.bld-panel-old{position:sticky;top:calc(env(safe-area-inset-top,0px) + 140px);display:flex;flex-direction:column;gap:14px;min-width:0}
 .bld-sketch{background:linear-gradient(180deg,#fbfaf6,#f1ede3);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:12px}
 .bs-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .bs-head h2{font-size:18px;margin:0}
