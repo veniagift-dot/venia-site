@@ -719,6 +719,8 @@ input::placeholder,textarea::placeholder{color:#8a90a0;-webkit-text-fill-color:#
 .bld-choc:hover{transform:translateY(-1px)}
 .bld-choc img{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:10px;background:#fff}
 .bld-choc b{font-size:14px}
+.bld-choc b.bc-lt{font-weight:400;line-height:1.45}
+.pkm.pkm-lt h3{font-weight:400;font-size:22px;line-height:1.4}
 .bld-choc span{font-size:12px;color:var(--muted)}
 .bld-choc[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 3px rgba(176,141,74,.18)}
 .bld-choc[aria-pressed="true"] span{color:var(--gold-soft);font-weight:700}
@@ -1951,26 +1953,26 @@ const DRAFT={
       upg:{title:'בוחרים בן, בת או ניטרלי',sub:'ואנחנו מתאימים את הצבעים.',noIncl:true,
         opts:[{id:'gBoy',name:'בן',price:0,pts:0},{id:'gGirl',name:'בת',price:0,pts:0}]},
       pkf:{types:[['bg','בייביגרו'],['bl','שמיכות ומעילים'],['kn','סריג וברית'],['rm','לחדר התינוק']],prices:{a:[0,250,'עד ₪250'],b:[250,350,'₪250–₪350'],c:[350,1e9,'מעל ₪350']}},
-      choc:[{id:'bp1',name:'ציפור קטנה',desc:'בייביגרו וכובע עם ציפור + מחזיק מוצץ',img:'img/baby/g1.webp',price:189,items:['g1','a2'],t:'bg',bag:0,pts:6},
-            {id:'bp2',name:'פרפר וסיפור',desc:'בייביגרו וכובע עם פרפר + ספרון בד',img:'img/baby/g2.webp',price:189,items:['g2','t2'],t:'bg',bag:0,pts:7},
-            {id:'bp3',name:'מתוק בכוס',desc:'בייביגרו וכובע עם כוס מתוקה + שמיכי במבוק',img:'img/baby/g3.webp',price:209,items:['g3','w4'],t:'bg',bag:0,pts:8},
-            {id:'bp4',name:'פטרייה ומשחק',desc:'בייביגרו וכובע עם פטרייה + משחק סריג',img:'img/baby/g4.webp',price:209,items:['g4','t1'],t:'bg',bag:0,pts:9},
-            {id:'bp5',name:'שמיכה ומשחק',desc:'שמיכה דגם פפיון + משחק סריג',img:'img/baby/w2.webp',price:209,items:['w2','t1'],t:'bl',bag:0,pts:10},
-            {id:'bp6',name:'חיבוק פרוותי',desc:'שמיכה פרוותית + מחזיק מוצץ',img:'img/baby/w1.webp',price:209,items:['w1','a2'],t:'bl',bag:0,pts:11},
-            {id:'bp7',name:'נוסעים הביתה',desc:'בייביגרו וכובע עם מכונית + מחזיק מוצץ + ספרון בד',img:'img/baby/g5.webp',price:219,items:['g5','a2','t2'],t:'bg',bag:0,pts:12},
-            {id:'bp8',name:'שמירה ראשונה',desc:'בייביגרו וכובע Baby + סיכת ביטחון לשמירה',img:'img/baby/g6.webp',price:219,items:['g6','p1'],t:'bg',bag:0,pts:13},
-            {id:'bp9',name:'לילה טוב',desc:'בייביגרו עם קפוצ׳ון + 3 חיתולי טטרה',img:'img/baby/g7.webp',price:219,items:['g7','a1'],t:'bg',bag:0,pts:14},
-            {id:'bp10',name:'פפיון מתוק',desc:'בייביגרו וכובע עם פפיון + שמיכי במבוק + מחזיק מוצץ',img:'img/baby/c1.webp',price:239,items:['c1','w4','a2'],t:'bg',bag:0,pts:15},
-            {id:'bp11',name:'זהב לתינוקת',desc:'בייביגרו וכובע עם ציפור + צמיד זהב',img:'img/baby/g1.webp',price:239,items:['g1','a4'],t:'bg',bag:0,pts:16},
-            {id:'bp12',name:'סריג רך',desc:'שמיכת סריג + שמיכי במבוק',img:'img/baby/k4.webp',price:249,items:['k4','w4'],t:'bl',bag:0,pts:17},
-            {id:'bp13',name:'חורף ראשון',desc:'מעיל פרוותי + כובע צמר',img:'img/baby/c2.webp',price:259,items:['c2','c3'],t:'bl',bag:0,pts:18},
-            {id:'bp14',name:'ערב ברית',desc:'חליפת ברית סריג + מחזיק מוצץ',img:'img/baby/k1.webp',price:259,items:['k1','a2'],t:'kn',bag:0,pts:19},
-            {id:'bp15',name:'ברית עם שמירה',desc:'חליפת ברית סריג + סיכת ביטחון לשמירה',img:'img/baby/k1.webp',price:289,items:['k1','p1'],t:'kn',bag:0,pts:20},
-            {id:'bp16',name:'סריג וסיפור',desc:'חליפת סריג + ספרון בד',img:'img/baby/k3.webp',price:289,items:['k3','t2'],t:'kn',bag:0,pts:21},
-            {id:'bp17',name:'לילה בעריסה',desc:'סט מצעים לעריסה + שמיכי במבוק',img:'img/baby/e1.webp',price:319,items:['e1','w4'],t:'rm',bag:0,pts:22},
-            {id:'bp18',name:'מנגינה לתינוק',desc:'מובייל מנגן + משחק סריג',img:'img/baby/t4.webp',price:329,items:['t4','t1'],t:'rm',bag:0,pts:23},
-            {id:'bp19',name:'חדר התינוק',desc:'סט מצעים לעריסה + ארגונית לעריסה',img:'img/baby/e1.webp',price:339,items:['e1','e2'],t:'rm',bag:0,pts:24},
-            {id:'bp20',name:'ברית מלכותית',desc:'חליפת ברית סריג יוקרתית + מחזיק מוצץ + סיכת ביטחון לשמירה',img:'img/baby/k2.webp',price:389,items:['k2','a2','p1'],t:'kn',bag:0,pts:25}]}
+      choc:[{id:'bp1',name:'בייביגרו וכובע, דגם ציפור + מחזיק מוצץ',desc:'',img:'img/baby/g1.webp',price:189,items:['g1','a2'],t:'bg',bag:0,pts:6},
+            {id:'bp2',name:'בייביגרו וכובע, דגם פרפר + ספרון בד',desc:'',img:'img/baby/g2.webp',price:189,items:['g2','t2'],t:'bg',bag:0,pts:7},
+            {id:'bp3',name:'בייביגרו וכובע, דגם כוס + שמיכי במבוק',desc:'',img:'img/baby/g3.webp',price:209,items:['g3','w4'],t:'bg',bag:0,pts:8},
+            {id:'bp4',name:'בייביגרו וכובע, דגם סנאו + משחק סריג',desc:'',img:'img/baby/g4.webp',price:209,items:['g4','t1'],t:'bg',bag:0,pts:9},
+            {id:'bp5',name:'שמיכה, דגם פפיון + משחק סריג',desc:'',img:'img/baby/w2.webp',price:209,items:['w2','t1'],t:'bl',bag:0,pts:10},
+            {id:'bp6',name:'שמיכה פרוותית + מחזיק מוצץ',desc:'',img:'img/baby/w1.webp',price:209,items:['w1','a2'],t:'bl',bag:0,pts:11},
+            {id:'bp7',name:'בייביגרו וכובע, דגם מכונית + מחזיק מוצץ + ספרון בד',desc:'',img:'img/baby/g5.webp',price:219,items:['g5','a2','t2'],t:'bg',bag:0,pts:12},
+            {id:'bp8',name:'בייביגרו וכובע, דגם דקורטיב + סיכת ביטחון לשמירה',desc:'',img:'img/baby/g6.webp',price:219,items:['g6','p1'],t:'bg',bag:0,pts:13},
+            {id:'bp9',name:'בייביגרו וכובע, דגם אבנים + 3 חיתולי טטרה',desc:'',img:'img/baby/g7.webp',price:219,items:['g7','a1'],t:'bg',bag:0,pts:14},
+            {id:'bp10',name:'בייביגרו וכובע, דגם פפיון + שמיכי במבוק + מחזיק מוצץ',desc:'',img:'img/baby/c1.webp',price:239,items:['c1','w4','a2'],t:'bg',bag:0,pts:15},
+            {id:'bp11',name:'בייביגרו וכובע, דגם ציפור + צמיד זהב',desc:'',img:'img/baby/g1.webp',price:239,items:['g1','a4'],t:'bg',bag:0,pts:16},
+            {id:'bp12',name:'שמיכת סריג + שמיכי במבוק',desc:'',img:'img/baby/k4.webp',price:249,items:['k4','w4'],t:'bl',bag:0,pts:17},
+            {id:'bp13',name:'מעיל פרוותי + כובע צמר',desc:'',img:'img/baby/c2.webp',price:259,items:['c2','c3'],t:'bl',bag:0,pts:18},
+            {id:'bp14',name:'חליפת ברית סריג + מחזיק מוצץ',desc:'',img:'img/baby/k1.webp',price:259,items:['k1','a2'],t:'kn',bag:0,pts:19},
+            {id:'bp15',name:'חליפת ברית סריג + סיכת ביטחון לשמירה',desc:'',img:'img/baby/k1.webp',price:289,items:['k1','p1'],t:'kn',bag:0,pts:20},
+            {id:'bp16',name:'חליפת סריג + ספרון בד',desc:'',img:'img/baby/k3.webp',price:289,items:['k3','t2'],t:'kn',bag:0,pts:21},
+            {id:'bp17',name:'סט מצעים לעריסה + שמיכי במבוק',desc:'',img:'img/baby/e1.webp',price:319,items:['e1','w4'],t:'rm',bag:0,pts:22},
+            {id:'bp18',name:'מובייל מנגן + משחק סריג',desc:'',img:'img/baby/t4.webp',price:329,items:['t4','t1'],t:'rm',bag:0,pts:23},
+            {id:'bp19',name:'סט מצעים לעריסה + ארגונית לעריסה',desc:'',img:'img/baby/e1.webp',price:339,items:['e1','e2'],t:'rm',bag:0,pts:24},
+            {id:'bp20',name:'חליפת ברית סריג יוקרתית + מחזיק מוצץ + סיכת ביטחון לשמירה',desc:'',img:'img/baby/k2.webp',price:389,items:['k2','a2','p1'],t:'kn',bag:0,pts:25}]}
   },
   cats:[
     {id:'pupg',h:['purim'],name:'שדרוגים למארז'},
@@ -2055,14 +2057,14 @@ const DRAFT={
       {id:'gl6',cat:'glass',name:'קנקן יין מזכוכית',img:'img/pu-decanter.webp',price:null,pts:8,todo:'ספק ומחיר'},
       {id:'fs1',cat:'fish',name:'מגש דגים מעוצב',price:0,ptxt:'לפי תקציב',budget:true,bmin:150,pts:1,todo:'ספק ותמונה'}],
     'birth':[
-      {id:'c1',cat:'bclo',name:'בייביגרו וכובע עם פפיון',img:'img/baby/c1.webp',price:120,pts:4},
-      {id:'g1',cat:'bclo',name:'בייביגרו וכובע עם ציפור',img:'img/baby/g1.webp',price:120,pts:4},
-      {id:'g2',cat:'bclo',name:'בייביגרו וכובע עם פרפר',img:'img/baby/g2.webp',price:120,pts:4},
-      {id:'g3',cat:'bclo',name:'בייביגרו וכובע עם כוס מתוקה',img:'img/baby/g3.webp',price:120,pts:4},
-      {id:'g4',cat:'bclo',name:'בייביגרו וכובע עם פטרייה',img:'img/baby/g4.webp',price:120,pts:4},
-      {id:'g5',cat:'bclo',name:'בייביגרו וכובע עם מכונית',img:'img/baby/g5.webp',price:120,pts:4},
-      {id:'g6',cat:'bclo',name:'בייביגרו וכובע Baby',img:'img/baby/g6.webp',price:120,pts:4},
-      {id:'g7',cat:'bclo',name:'בייביגרו עם קפוצ׳ון',img:'img/baby/g7.webp',price:120,pts:4},
+      {id:'c1',cat:'bclo',name:'בייביגרו וכובע, דגם פפיון',img:'img/baby/c1.webp',price:120,pts:4},
+      {id:'g1',cat:'bclo',name:'בייביגרו וכובע, דגם ציפור',img:'img/baby/g1.webp',price:120,pts:4},
+      {id:'g2',cat:'bclo',name:'בייביגרו וכובע, דגם פרפר',img:'img/baby/g2.webp',price:120,pts:4},
+      {id:'g3',cat:'bclo',name:'בייביגרו וכובע, דגם כוס',img:'img/baby/g3.webp',price:120,pts:4},
+      {id:'g4',cat:'bclo',name:'בייביגרו וכובע, דגם סנאו',img:'img/baby/g4.webp',price:120,pts:4},
+      {id:'g5',cat:'bclo',name:'בייביגרו וכובע, דגם מכונית',img:'img/baby/g5.webp',price:120,pts:4},
+      {id:'g6',cat:'bclo',name:'בייביגרו וכובע, דגם דקורטיב',img:'img/baby/g6.webp',price:120,pts:4},
+      {id:'g7',cat:'bclo',name:'בייביגרו וכובע, דגם אבנים',img:'img/baby/g7.webp',price:120,pts:4},
       {id:'c2',cat:'bcoat',name:'מעיל פרוותי',img:'img/baby/c2.webp',price:150,pts:4},
       {id:'c3',cat:'bcoat',name:'כובע צמר',img:'img/baby/c3.webp',price:75,pts:4},
       {id:'c4',cat:'bclo',name:'בגד גוף',img:'img/baby/c4.webp',price:66,pts:4},
@@ -2071,7 +2073,7 @@ const DRAFT={
       {id:'k3',cat:'bknit',name:'חליפת סריג',img:'img/baby/k3.webp',price:220,pts:4},
       {id:'k4',cat:'bwarm',name:'שמיכת סריג',img:'img/baby/k4.webp',price:160,pts:4},
       {id:'w1',cat:'bwarm',name:'שמיכה פרוותית',img:'img/baby/w1.webp',price:140,pts:4},
-      {id:'w2',cat:'bwarm',name:'שמיכה דגם פפיון',img:'img/baby/w2.webp',price:120,pts:4},
+      {id:'w2',cat:'bwarm',name:'שמיכה, דגם פפיון',img:'img/baby/w2.webp',price:120,pts:4},
       {id:'w3',cat:'bwarm',name:'שמיכה דגם ציפור',img:'img/baby/w3.webp',price:120,pts:4},
       {id:'w4',cat:'bacc',name:'שמיכי במבוק עם בובה',img:'img/baby/w4.webp',price:50,pts:4},
       {id:'a1',cat:'bacc',name:'3 חיתולי טטרה במארז',img:'img/baby/a1.webp',price:66,pts:4},
@@ -2354,7 +2356,7 @@ function gcDet(g){if(!g)return["כרטיס ברכה: ננסח יחד"];const o=[
   if(g.sig)o.push(`חתימה: ${g.sig}`);if(g.logo)o.push(`לוגו: ${g.logo}`);return o}
 function lineKey(l){return JSON.stringify([l.h,l.c,l.it,l.g||null])}
 function lineInfo(l){const h=HOLIDAYS.find(x=>x.id===l.h)||{name:""};const P=bPlan(l.h,l.c,l.it);
-  const det=[`שוקולד: ${P.choc.name}`,...P.counts.map(i=>`${i.name}${i.q>1?" ×"+i.q:""}${i.budget?(i.price?" (תקציב "+nis(i.price)+" למגש)":" (לתאם תקציב)"):""}`),...(P.separate.length?[`עטוף בנפרד: ${P.separate.map(x=>x.name).join(", ")}`]:[]),...gcDet(l.g)];
+  const det=[`${l.h==='birth'?'המארז כולל':'שוקולד'}: ${P.choc.name}`,...P.counts.map(i=>`${i.name}${i.q>1?" ×"+i.q:""}${i.budget?(i.price?" (תקציב "+nis(i.price)+" למגש)":" (לתאם תקציב)"):""}`),...(P.separate.length?[`עטוף בנפרד: ${P.separate.map(x=>x.name).join(", ")}`]:[]),...gcDet(l.g)];
   return {title:`מארז ${h.name}`,hol:h.name,pack:BCAT.packs[P.pack].name+(P.separate.length?" + עטיפה נפרדת":""),unit:P.unit,img:P.choc.img||"img/bag-venia.webp",det}}
 const GFILES={}; // קבצי לוגו/כרטיס נשמרים בזיכרון עד שליחת ההזמנה
 function bAdd(h,c,it,q,gc){const clean={};Object.keys(it||{}).sort().forEach(k=>{if(it[k]>0)clean[k]=it[k]});
@@ -2365,7 +2367,7 @@ const shek=n=>"₪"+n.toLocaleString("he-IL");
 function cartCount(){return CART.reduce((a,l)=>a+l.q,0)}
 function cartSubtotal(){return CART.reduce((a,l)=>a+l.q*lineInfo(l).unit,0)}
 // volume discount by total number of gifts — EXAMPLE values, update to the real ones
-window.BINFO={g1:['בייביגרו וכובע עם ציפור','בייביגרו רך עם כובע תואם ורקמת ציפור קטנה, לצעדים הראשונים בעולם'],g2:['בייביגרו וכובע עם פרפר','בייביגרו קטיפה רכה עם כובע תואם ורקמת פרפר עדינה'],g3:['בייביגרו וכובע עם כוס מתוקה','בייביגרו קטיפה עם כובע קשירה ורקמה מתוקה של כוס קטנה'],g4:['בייביגרו וכובע עם פטרייה','בייביגרו קטיפה עם כובע תואם ורקמת פטרייה חמודה'],g5:['בייביגרו וכובע עם מכונית','בייביגרו קטיפה עם כובע קשירה ורקמת מכונית, מוכן לנסיעה הראשונה הביתה'],g6:['בייביגרו וכובע Baby','בייביגרו קטיפה עם כובע תואם ורקמת Baby עדינה'],g7:['בייביגרו עם קפוצ׳ון','בייביגרו קטיפה נעים עם כובע קפוצ׳ון, חם ועוטף'],c1:['בייביגרו וכובע עם פפיון','בייביגרו קטיפה עם כובע קשירה ופפיון קטן וחגיגי'],c2:['מעיל פרוותי','מעיל פרווה רך וחם עם כפתורי עץ'],c3:['כובע צמר','כובע צמר סרוג עם קשירה'],k1:['חליפת ברית סריג','חליפת סריג חגיגית לברית, עם כובע'],k2:['חליפת ברית סריג יוקרתית','חליפת סריג מהודרת לברית, עם כובע'],k3:['חליפת סריג','חליפת סריג רכה, עם כובע'],k4:['שמיכת סריג','שמיכת סריג עבה ורכה'],w1:['שמיכה פרוותית','שמיכת פרווה רכה במיוחד'],w2:['שמיכה דגם פפיון','שמיכה רכה בדגם פפיון'],e1:['סט מצעים לעריסה','סדין, ציפה ומגן ראש לעריסה'],e2:['ארגונית לעריסה','ארגונית תלויה לעריסה, עם כיסים'],t4:['מובייל מנגן','מובייל מנגן לעריסה, עם בובות רכות'],a1:['3 חיתולי טטרה','שלושה חיתולי טטרה רכים במארז'],a2:['מחזיק מוצץ','מחזיק מוצץ מחרוזת סיליקון'],a4:['צמיד זהב','צמיד ציפוי זהב עדין לתינוקת'],p1:['סיכת ביטחון לשמירה','סיכת ביטחון מוזהבת עם תליונים, לשמירה ולקישוט'],t1:['משחק סריג','רעשן סריג רך בצורת כבשה'],t2:['ספרון בד','ספרון בד רך לדפדוף, עם ציורים צבעוניים'],w4:['שמיכי במבוק','שמיכי במבוק רך עם בובה קטנה']};
+window.BINFO={g1:['בייביגרו וכובע, דגם ציפור','בייביגרו רך עם כובע תואם ורקמת ציפור קטנה, לצעדים הראשונים בעולם'],g2:['בייביגרו וכובע, דגם פרפר','בייביגרו קטיפה רכה עם כובע תואם ורקמת פרפר עדינה'],g3:['בייביגרו וכובע, דגם כוס','בייביגרו קטיפה עם כובע קשירה ורקמה מתוקה של כוס קטנה'],g4:['בייביגרו וכובע, דגם סנאו','בייביגרו קטיפה עם כובע תואם ורקמת פטרייה חמודה'],g5:['בייביגרו וכובע, דגם מכונית','בייביגרו קטיפה עם כובע קשירה ורקמת מכונית, מוכן לנסיעה הראשונה הביתה'],g6:['בייביגרו וכובע, דגם דקורטיב','בייביגרו קטיפה עם כובע תואם ורקמת Baby עדינה'],g7:['בייביגרו וכובע, דגם אבנים','בייביגרו קטיפה נעים עם כובע קפוצ׳ון, חם ועוטף'],c1:['בייביגרו וכובע, דגם פפיון','בייביגרו קטיפה עם כובע קשירה ופפיון קטן וחגיגי'],c2:['מעיל פרוותי','מעיל פרווה רך וחם עם כפתורי עץ'],c3:['כובע צמר','כובע צמר סרוג עם קשירה'],k1:['חליפת ברית סריג','חליפת סריג חגיגית לברית, עם כובע'],k2:['חליפת ברית סריג יוקרתית','חליפת סריג מהודרת לברית, עם כובע'],k3:['חליפת סריג','חליפת סריג רכה, עם כובע'],k4:['שמיכת סריג','שמיכת סריג עבה ורכה'],w1:['שמיכה פרוותית','שמיכת פרווה רכה במיוחד'],w2:['שמיכה, דגם פפיון','שמיכה רכה בדגם פפיון'],e1:['סט מצעים לעריסה','סדין, ציפה ומגן ראש לעריסה'],e2:['ארגונית לעריסה','ארגונית תלויה לעריסה, עם כיסים'],t4:['מובייל מנגן','מובייל מנגן לעריסה, עם בובות רכות'],a1:['3 חיתולי טטרה','שלושה חיתולי טטרה רכים במארז'],a2:['מחזיק מוצץ','מחזיק מוצץ מחרוזת סיליקון'],a4:['צמיד זהב','צמיד ציפוי זהב עדין לתינוקת'],p1:['סיכת ביטחון לשמירה','סיכת ביטחון מוזהבת עם תליונים, לשמירה ולקישוט'],t1:['משחק סריג','רעשן סריג רך בצורת כבשה'],t2:['ספרון בד','ספרון בד רך לדפדוף, עם ציורים צבעוניים'],w4:['שמיכי במבוק','שמיכי במבוק רך עם בובה קטנה']};
 const VOLUME_DISCOUNTS=[{min:50,pct:5},{min:100,pct:10}];
 function discPct(q){let p=0;VOLUME_DISCOUNTS.forEach(d=>{if(q>=d.min)p=d.pct});return p}
 const noDiscL=l=>l.b&&l.h==='birth';
@@ -2728,7 +2730,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       q('#pkFilter').innerHTML=`<div class="pkx"><span class="pkf-n">${CL.length} מארזים</span><button type="button" class="pkx-b" data-pkopen="s" aria-label="מיון" aria-expanded="${B.pkOpen==='s'}">${ic('<path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/>')}</button><button type="button" class="pkx-b" data-pkopen="f" aria-label="סינון" aria-expanded="${B.pkOpen==='f'}">${ic('<path d="M3 5h18l-7 8v5l-4 2v-7z"/>')}${act?'<span class="tool-dot"></span>':''}</button></div>`+
       (B.pkOpen==='s'?`<div class="pkx-p">${[['rel','רלוונטי'],['asc','מהזול ליקר'],['desc','מהיקר לזול']].map(([k,n])=>`<button type="button" class="pkx-c" data-pks="${k}" aria-pressed="${(pf.s||'rel')===k}">${n}</button>`).join('')}</div>`:'')+
       (B.pkOpen==='f'?`<div class="pkx-p col">${grp('t','לפי סוג',PF.types,pf.t)}${grp('p','לפי מחיר',Object.entries(PF.prices).map(([k,v])=>[k,v[2]]),pf.p)}${act?'<button type="button" class="pkx-clr" data-pkall="1">ניקוי הסינון</button>':''}</div>`:'')}
-    q('#bldChocs').innerHTML=(CL.length?'':'<p class="pkf-none">אין מארזים בסינון הזה. <button type="button" class="linkish" data-pkall="1">הצגת כל המארזים</button></p>')+CL.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b>${c.name}</b>${c.desc?`<small class="bc-desc">${c.desc}</small>`:''}<span class="bc-pr">${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
+    q('#bldChocs').innerHTML=(CL.length?'':'<p class="pkf-none">אין מארזים בסינון הזה. <button type="button" class="linkish" data-pkall="1">הצגת כל המארזים</button></p>')+CL.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b${c.items?' class="bc-lt"':''}>${c.name}</b>${c.desc?`<small class="bc-desc">${c.desc}</small>`:''}<span class="bc-pr">${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('');
     const catsWith=BCAT.cats.filter(c=>!c.h||c.h.includes(h.id)).map(c=>{const its=items.filter(i=>i.cat===c.id);const sel=its.reduce((a,i)=>a+(B.q[i.id]||0),0);return {...c,n:its.length,sel,img:c.img||(its.find(i=>i.img)||{}).img||''}});
     if(!B.cat)B.cat='all';
     // קטגוריות נפתחות במקום (אקורדיון): הקטגוריה הפתוחה מציגה את המוצרים מתחתיה, והשאר נשארות גלויות
@@ -2820,7 +2822,7 @@ window.openPkm=function(ch,HP){const inc=(HP.incl||[]).map(([n,img])=>`<li>${img
     const pko=e.target.closest('.pkm-ok');if(pko){B.choc=pko.dataset.id;q('#pkModal').remove();render();const n=q('#bldUpgStep');if(n&&!n.hidden)n.scrollIntoView({behavior:'smooth',block:'start'});return}
     {const el=e.target.closest('[data-bczoom],[data-bchoc]');const id=el&&(el.dataset.bczoom||el.dataset.bchoc);const ch=id&&bHol(B.h.id).choc.find(c=>c.id===id);
      if(ch&&ch.items&&window.BINFO){B.choc=id;render();const its=ch.items.map(k=>[k,BINFO[k]]).filter(x=>x[1]);
-      const m=document.createElement('div');m.id='pkModal';m.innerHTML=`<div class="pkm-bg"></div><div class="pkm" role="dialog" aria-modal="true" aria-label="${esc(ch.name)}"><button type="button" class="pkm-x" aria-label="סגירה">×</button><h3>${esc(ch.name)}</h3><p class="pkm-pr">${nis(bBase(ch))}</p><div class="pkm-items n${its.length}">${its.map(([k,[n,d]])=>`<figure><img src="img/baby/${k}.webp" alt=""><figcaption><b>${esc(n)}</b><span>${esc(d)}</span></figcaption></figure>`).join('<span class="pkm-plus" aria-hidden="true">+</span>')}</div><p class="pkm-n">כולל שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. בשלב הבא בוחרים בן, בת או ניטרלי, ואנחנו מתאימים את הצבעים.</p><button type="button" class="add pkm-ok" data-id="${ch.id}">בחירת המארז</button></div>`;
+      const m=document.createElement('div');m.id='pkModal';m.innerHTML=`<div class="pkm-bg"></div><div class="pkm pkm-lt" role="dialog" aria-modal="true" aria-label="${esc(ch.name)}"><button type="button" class="pkm-x" aria-label="סגירה">×</button><h3>${esc(ch.name)}</h3><p class="pkm-pr">${nis(bBase(ch))}</p><div class="pkm-items n${its.length}">${its.map(([k,[n,d]])=>`<figure><img src="img/baby/${k}.webp" alt=""><figcaption><b>${esc(n)}</b><span>${esc(d)}</span></figcaption></figure>`).join('<span class="pkm-plus" aria-hidden="true">+</span>')}</div><p class="pkm-n">כולל שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. בשלב הבא בוחרים בן, בת או ניטרלי, ואנחנו מתאימים את הצבעים.</p><button type="button" class="add pkm-ok" data-id="${ch.id}">בחירת המארז</button></div>`;
       document.body.appendChild(m);m.querySelector('.pkm-x').focus({preventScroll:true});return}}
     const cz=e.target.closest('[data-bczoom]');if(cz){zoom({choc:cz.dataset.bczoom});return}
     {const pf=B.pkf||(B.pkf={t:'all',p:'all',s:'rel'}),x=e.target.closest('[data-pkall],[data-pkopen],[data-pkg],[data-pkt],[data-pkp],[data-pks]');if(x){const d=x.dataset;
