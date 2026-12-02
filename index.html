@@ -1371,7 +1371,7 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
   </div>
 
   <section class="page wrap" id="buildPage" aria-labelledby="bldH">
-    <nav class="crumbs" aria-label="ניווט"><a href="#">דף הבית</a> <span aria-hidden="true">‹</span> <span aria-current="page" id="bldCrumb">מארזים</span></nav>
+    <nav class="crumbs" aria-label="ניווט"><a href="#">דף הבית</a> <span aria-hidden="true">‹</span> <a href="#cat-hol" id="bldCrumbCat">חגים</a> <span aria-hidden="true">‹</span> <span aria-current="page" id="bldCrumb">מארזים</span></nav>
     <div class="bld-hero">
       <div class="bld-hero-text">
         <span class="bld-eyebrow" id="bldEyebrow"></span>
@@ -2625,7 +2625,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     if(!B.h||!q('#buildPage'))return;
     const h=B.h, P=bPlan(h.id,(bHol(h.id).choc.some(c=>c.id===B.choc)?B.choc:bHol(h.id).choc[0].id),B.q), items=bItems(h.id);
     if(!B.group||(B.group!==h.id&&B.group!=='general'))B.group=(BCAT.items[h.id]||[]).length?h.id:'general';
-    q('#bldCrumb').textContent=`מארזי ${h.name}`;
+    q('#bldCrumb').textContent=`מארזי ${h.name}`;{const cc=({birth:['שמחות','#cat-joy']})[h.id]||['חגים','#cat-hol'];const ca=q('#bldCrumbCat');ca.textContent=cc[0];ca.setAttribute('href',cc[1])}
     q('#bldEyebrow').textContent=h.when;
     q('#bldH').textContent=`מארזי ${h.name}`;
     const HP=bHol(h.id);q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bs3').textContent=HP.t3||'מוסיפים מתנות';q('#bs3sub').textContent=HP.sub3||'פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.';q('#bldLeadMid').textContent=HP.lead;q('#bldLeadCard').textContent=HP.leadCard||'דף ברכה אישי';
@@ -2778,5 +2778,8 @@ function render(){const h=location.hash.slice(1);const el=document.getElementByI
  el.innerHTML=`<div class="crumb"><a href="#">דף הבית</a> ‹ ${C.t}</div><img class="ico" src="${C.ic}" alt=""><h1>${C.t}</h1><p class="lead">${C.lead}</p><div class="g">${g}</div>`;
  document.body.classList.add('vc-cat');scrollTo(0,0)}
 addEventListener('hashchange',()=>setTimeout(render,30));setTimeout(render,50);
+{const PARENT={'hanukkah':'#cat-hol','tu-bishvat':'#cat-hol','purim':'#cat-hol','pesach':'#cat-hol','birth':'#cat-joy'};let last=location.hash;
+ const fix=()=>{const h=location.hash,par=PARENT[h.slice(1)];if(par&&last!==par&&history.replaceState){try{history.replaceState(null,'',par);history.pushState(null,'',h)}catch(e){}}last=location.hash};
+ addEventListener('hashchange',fix);setTimeout(fix,60)}
 const wa=document.querySelector('.fab .h-wa');if(wa)wa.innerHTML='<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 5.5h16a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 3.5V17.5H4A1.5 1.5 0 0 1 2.5 16V7A1.5 1.5 0 0 1 4 5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><circle cx="8" cy="11.5" r="1.4" fill="currentColor"/><circle cx="12" cy="11.5" r="1.4" fill="currentColor"/><circle cx="16" cy="11.5" r="1.4" fill="currentColor"/></svg>';
 })()</script>
