@@ -1590,7 +1590,7 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
 
   <section class="faq wrap" id="faqSec" aria-labelledby="faqH">
     <h2 class="sec-h" id="faqH">שאלות נפוצות</h2>
-    <details><summary>אפשר לשלוח את המארזים ישירות לבית כל עובד?</summary><p>כן. בסיום ההזמנה בוחרים "משלוח לבית כל עובד", ואנחנו ניצור קשר כדי לקבל את רשימת הכתובות.</p></details>
+    <details><summary>כמה עולה המשלוח?</summary><p>משלוח לבית הלקוח: ₪35, וחינם בהזמנה מעל ₪300. הזמנת כמות למשרד, בשליח פרטי: ₪200, וחינם בהזמנה מעל ₪5,000. איסוף עצמי מהעסק: תמיד חינם. האספקה תוך 5–8 ימי עסקים.</p></details>
     <details><summary>כמה זמן לוקח המשלוח?</summary><p>אנחנו שולחים לכל הארץ. זמן האספקה נקבע לפי אזור המשלוח, ויש גם אפשרות למשלוח מהיר או אקספרס. נתאם איתכם את המועד המדויק אחרי ההזמנה.</p></details>
     <details><summary>מקבלים חשבונית מס?</summary><p>כן. בסיום ההזמנה רושמים את שם העסק לחשבונית.</p></details>
     <details><summary>איך בונים מארז?</summary><p>כל מארז מתחיל מהבסיס: שקית ממותגת, דף ברכה עם הלוגו שלכם והמוצר המרכזי של החג (שוקולד, פרלינים או פיצוחים). מחיר הבסיס נקבע לפי הגודל שבוחרים. מוסיפים מתנות לפי הטעם, ואחרי ההזמנה נחזור אליכם לתאם את כל הפרטים.</p></details>
@@ -1642,6 +1642,7 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
     <div id="cartTotalRow">
       <div class="cart-row" hidden><span>סה״כ לפני מע״מ</span><b id="cartNet">₪0</b></div>
       <div class="cart-row" hidden><span>מע״מ 18%</span><b id="cartVat">₪0</b></div>
+      <div class="cart-row"><span id="cartShipLbl">משלוח</span><b id="cartShip">₪0</b></div>
       <div class="cart-total"><span>סה״כ לתשלום</span><b id="cartTotal">₪0</b></div></div>
     <form id="checkout" novalidate>
       <h3>פרטים להשלמת ההזמנה</h3>
@@ -1654,9 +1655,10 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
       <label for="fBiz">שם העסק לחשבונית</label>
       <input id="fBiz" name="business" autocomplete="organization" required>
       <fieldset class="deliv">
-        <legend>משלוח</legend>
-        <label><input type="radio" name="delivery" id="dOffice" value="למשרד" checked> משלוח למשרד</label>
-        <label><input type="radio" name="delivery" id="dHomes" value="לבית כל עובד"> משלוח לבית כל עובד</label>
+        <legend>משלוח <small>(אספקה תוך 5–8 ימי עסקים)</small></legend>
+        <label><input type="radio" name="delivery" id="dHome" value="משלוח לבית" checked> משלוח לבית: ₪35, חינם בהזמנה מעל ₪300</label>
+        <label><input type="radio" name="delivery" id="dOffice" value="משלוח למשרד בשליח פרטי"> משלוח למשרד בשליח פרטי: ₪200, חינם בהזמנה מעל ₪5,000</label>
+        <label><input type="radio" name="delivery" id="dPick" value="איסוף עצמי מהעסק"> איסוף עצמי מהעסק: חינם</label>
       </fieldset>
       <label for="fNotes">הערות נוספות <small>(לא חובה)</small></label>
       <textarea id="fNotes" name="notes" rows="3" placeholder="לדוגמה: תאריך משלוח מועדף, כתובת, בקשות מיוחדות"></textarea>
@@ -1898,10 +1900,10 @@ const DRAFT={
       base:{name:'צבעים ניטרליים',pts:0},
       upg:{title:'למי המתנה?',sub:'בוחרים אפשרות אחת, ונתאים את הצבעים.',noIncl:true,
         opts:[{id:'gBoy',name:'בן',price:0,pts:0},{id:'gGirl',name:'בת',price:0,pts:0}]},
-      choc:[{id:'bb1',name:'מארז מתוק',desc:'בייביגרו יוקרתי עם כובע, ומארז שוקולד קטן',img:'img/baby/bb1.webp',price:159,bag:0,pts:6},
-            {id:'bb2',name:'מארז מפנק',desc:'בייביגרו עם כובע, שמיכה תואמת ושוקולד',img:'img/baby/bb2.webp',price:234,bag:0,pts:10},
-            {id:'bb3',name:'מארז יוקרתי',desc:'חליפת סריג, שמיכת סריג ושוקולד',img:'img/baby/bb3.webp',price:334,bag:0,pts:14},
-            {id:'bb4',name:'מארז VIP',desc:'סט מצעים לעריסה, חליפת סריג, שמיכת סריג, מובייל ושוקולד',img:'img/baby/bb4.webp',price:534,from:true,bag:0,pts:20}]}
+      choc:[{id:'bb1',name:'מארז מתוק',desc:'בייביגרו יוקרתי עם כובע, ומארז שוקולד קטן',img:'img/baby/bb1.webp',price:129,bag:0,pts:6},
+            {id:'bb2',name:'מארז מפנק',desc:'בייביגרו עם כובע, שמיכה תואמת ושוקולד',img:'img/baby/bb2.webp',price:199,bag:0,pts:10},
+            {id:'bb3',name:'מארז יוקרתי',desc:'חליפת סריג, שמיכת סריג ושוקולד',img:'img/baby/bb3.webp',price:299,bag:0,pts:14},
+            {id:'bb4',name:'מארז VIP',desc:'סט מצעים לעריסה, חליפת סריג, שמיכת סריג, מובייל ושוקולד',img:'img/baby/bb4.webp',price:499,from:true,bag:0,pts:20}]}
   },
   cats:[
     {id:'pupg',h:['purim'],name:'שדרוגים למארז'},
@@ -2279,7 +2281,11 @@ function discPct(q){let p=0;VOLUME_DISCOUNTS.forEach(d=>{if(q>=d.min)p=d.pct});r
 function cartDiscount(){return Math.round(cartSubtotal()*discPct(cartCount())/100)}
 function cartTotal(){return cartSubtotal()-cartDiscount()}
 function cartVat(){return Math.round(cartTotal()*VAT_RATE)/100}
-function cartGrand(){return cartTotal()+cartVat()}
+function shipKind(){const r=document.querySelector('input[name="delivery"]:checked');return r?r.id:'dHome'}
+function shipCost(){const t=cartTotal()+cartVat(),k=shipKind();if(!CART.length||k==='dPick')return 0;
+  if(k==='dHome')return t>=300?0:35;if(k==='dOffice')return t>=5000?0:200;return 0}
+function shipText(){const c=shipCost(),k=shipKind(),n=(document.getElementById(k)||{}).value||'';return n+': '+(c?shek(c):'חינם')}
+function cartGrand(){return cartTotal()+cartVat()+shipCost()}
 function updateBadge(bump){$("#cartCount").textContent=cartCount();if(bump){const b=$("#cartBtn");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}}
 function track(n,p){try{if(typeof gtag==="function")gtag("event",n,p||{})}catch(e){}}
 document.addEventListener("click",e=>{const a=e.target.closest("a[href],[data-bcat],[data-custom],#bldAdd,#cartBtn,#submitBtn,[data-bchoc],[data-bczoom],[data-bzoom],[data-binc]");if(!a)return;const h=a.getAttribute("href")||"";
@@ -2306,7 +2312,7 @@ function renderCart(){
     <div><strong>${L.title}</strong><small>${L.pack} · ${shek(L.unit)} ליחידה</small>${L.det.map(x=>`<small class="sw">${x}</small>`).join("")}
       <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="הפחתה">−</button><input type="number" inputmode="numeric" min="1" value="${l.q}" data-k="${k}" aria-label="כמות"><button type="button" data-k="${k}" data-d="1" aria-label="הוספה">+</button></div></div>
     <div class="lt"><b>${shek(l.q*L.unit)}</b><button type="button" class="rm" data-rm="${k}">הסרה</button></div></div>`}).join("");
-  $("#cartNet").textContent=shek(cartTotal());$("#cartVat").textContent=shek(cartVat());$("#cartTotal").textContent=shek(cartGrand());
+  {const c=shipCost();$("#cartShip").textContent=CART.length?(c?shek(c):"חינם"):"—";}$("#cartNet").textContent=shek(cartTotal());$("#cartVat").textContent=shek(cartVat());$("#cartTotal").textContent=shek(cartGrand());
   const dp=discPct(cartCount());$("#cartDiscRow").hidden=!dp;if(dp){$("#cartDiscLbl").textContent=`הנחת כמות (${dp}%)`;$("#cartDisc").textContent="−"+shek(cartDiscount())}
   list.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const l=CART[+b.dataset.k];l.q=Math.max(1,l.q+ +b.dataset.d);saveCart();updateBadge();renderCart()});
   list.querySelectorAll("input[data-k]").forEach(inp=>inp.onchange=()=>{CART[+inp.dataset.k].q=clampQ(inp.value);saveCart();updateBadge();renderCart()});
@@ -2360,11 +2366,12 @@ function orderPageUrl(id,f){try{const D={i:id,dt:new Date().toLocaleString("he-I
   return "https://venia-gifts.netlify.app/order.html#"+b}catch(e){return ""}}
 function orderSummary(id,f){
   const lines=CART.map(l=>{const L=lineInfo(l);return `• ${L.title} | ${L.pack} | כמות: ${l.q} | ${shek(L.unit)} ליחידה | ${shek(l.q*L.unit)}\n   ${L.det.join("; ")}`});
-  const dp=discPct(cartCount());return `שלום, זה אישור ההזמנה שלי (מס׳ ${id}):\n${lines.join("\n")}\n`+(dp?`הנחת כמות ${dp}%: −${shek(cartDiscount())}\n`:"")+(VAT_RATE?`סה״כ לפני מע״מ: ${shek(cartTotal())}\nמע״מ ${VAT_RATE}%: ${shek(cartVat())}\n`:"")+`סה״כ לתשלום: ${shek(cartGrand())}`+(CART.some(l=>l.g&&(l.g.logo||l.g.card))?`\n(את קובצי הלוגו/הכרטיס אשלח כאן בהודעה הבאה)`:"")+`\n\nשם: ${f.full_name}\nטלפון: ${f.phone}\nמייל: ${f.email}\nשם העסק לחשבונית: ${f.business}\nמשלוח: ${f.delivery}`+(f.notes?`\nהערות: ${f.notes}`:"");
+  const dp=discPct(cartCount());return `שלום, זה אישור ההזמנה שלי (מס׳ ${id}):\n${lines.join("\n")}\n`+(dp?`הנחת כמות ${dp}%: −${shek(cartDiscount())}\n`:"")+(VAT_RATE?`סה״כ לפני מע״מ: ${shek(cartTotal())}\nמע״מ ${VAT_RATE}%: ${shek(cartVat())}\n`:"")+`משלוח: ${shipText()}\nסה״כ לתשלום: ${shek(cartGrand())}`+(CART.some(l=>l.g&&(l.g.logo||l.g.card))?`\n(את קובצי הלוגו/הכרטיס אשלח כאן בהודעה הבאה)`:"")+`\n\nשם: ${f.full_name}\nטלפון: ${f.phone}\nמייל: ${f.email}\nשם העסק לחשבונית: ${f.business}\nמשלוח: ${f.delivery}`+(f.notes?`\nהערות: ${f.notes}`:"");
 }
+document.addEventListener("change",e=>{if(e.target.name==="delivery")renderCart()});
 $("#checkout").addEventListener("submit",async e=>{
   e.preventDefault();
-  const f={full_name:$("#fName").value.trim(),phone:$("#fPhone").value.trim(),email:$("#fMail").value.trim(),business:$("#fBiz").value.trim(),delivery:$("#dHomes").checked?"לבית כל עובד":"למשרד",notes:$("#fNotes").value.trim()};
+  const f={full_name:$("#fName").value.trim(),phone:$("#fPhone").value.trim(),email:$("#fMail").value.trim(),business:$("#fBiz").value.trim(),delivery:shipText(),notes:$("#fNotes").value.trim()};
   const bad=[];
   [["fName",f.full_name.length>=2],["fPhone",/^[0-9+\-\s()]{9,}$/.test(f.phone)],["fMail",/^\S+@\S+\.\S+$/.test(f.email)],["fBiz",f.business.length>=2]].forEach(([id,ok])=>{$("#"+id).setAttribute("aria-invalid",!ok);if(!ok)bad.push(id)});
   const err=$("#formErr");
