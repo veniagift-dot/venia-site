@@ -384,6 +384,11 @@ html.anim .steps:not(.in) .steps-list::before{transform:scaleX(0)}
 .deliv legend{font-size:13px;color:var(--muted);margin-bottom:4px;padding:0}
 .deliv label{display:flex;align-items:center;gap:8px;font-size:15px;color:var(--ink);margin:0}
 .deliv input{accent-color:var(--brand);width:18px;height:18px}
+.freeship{margin:14px 0 0;padding:12px 14px;border-radius:14px;background:#141d33;color:#f6efe5;font-size:15px;line-height:1.45}
+.freeship b{color:#d9b56b;font-size:17px;font-weight:800;display:block}
+.freeship.done{background:#b08d4a;color:#fff}.freeship.done b{color:#fff}
+.freeship[hidden]{display:none}
+.deliv .express{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}.deliv .express b{color:var(--ink)}
 .cart-disc{display:flex;justify-content:space-between;padding-top:12px;color:var(--gold-soft);font-variant-numeric:tabular-nums}
 .hol-list button{align-items:flex-start;flex-direction:column;gap:2px}
 .hol-list button[aria-current="true"]::before{display:none}
@@ -1654,11 +1659,13 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
       <input id="fMail" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" required>
       <label for="fBiz">שם העסק לחשבונית</label>
       <input id="fBiz" name="business" autocomplete="organization" required>
+      <div class="freeship" id="freeShip"></div>
       <fieldset class="deliv">
         <legend>משלוח <small>(אספקה תוך 5–8 ימי עסקים)</small></legend>
         <label><input type="radio" name="delivery" id="dHome" value="משלוח לבית" checked> משלוח לבית: ₪35, חינם בהזמנה מעל ₪300</label>
         <label><input type="radio" name="delivery" id="dOffice" value="משלוח למשרד בשליח פרטי"> משלוח למשרד בשליח פרטי: ₪200, חינם בהזמנה מעל ₪5,000</label>
         <label><input type="radio" name="delivery" id="dPick" value="איסוף עצמי מהעסק"> איסוף עצמי מהעסק: חינם</label>
+        <p class="express"><b>צריכים את זה מהר?</b> אפשר לתאם משלוח אקספרס, בתוספת תשלום. כתבו לנו בהערות או <a href="https://wa.me/972535910605?text=%D7%A9%D7%9C%D7%95%D7%9D%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%AA%D7%90%D7%9D%20%D7%9E%D7%A9%D7%9C%D7%95%D7%97%20%D7%90%D7%A7%D7%A1%D7%A4%D7%A8%D7%A1" target="_blank" rel="noopener">בוואטסאפ</a>.</p>
       </fieldset>
       <label for="fNotes">הערות נוספות <small>(לא חובה)</small></label>
       <textarea id="fNotes" name="notes" rows="3" placeholder="לדוגמה: תאריך משלוח מועדף, כתובת, בקשות מיוחדות"></textarea>
@@ -2312,7 +2319,7 @@ function renderCart(){
     <div><strong>${L.title}</strong><small>${L.pack} · ${shek(L.unit)} ליחידה</small>${L.det.map(x=>`<small class="sw">${x}</small>`).join("")}
       <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="הפחתה">−</button><input type="number" inputmode="numeric" min="1" value="${l.q}" data-k="${k}" aria-label="כמות"><button type="button" data-k="${k}" data-d="1" aria-label="הוספה">+</button></div></div>
     <div class="lt"><b>${shek(l.q*L.unit)}</b><button type="button" class="rm" data-rm="${k}">הסרה</button></div></div>`}).join("");
-  {const c=shipCost();$("#cartShip").textContent=CART.length?(c?shek(c):"חינם"):"—";}$("#cartNet").textContent=shek(cartTotal());$("#cartVat").textContent=shek(cartVat());$("#cartTotal").textContent=shek(cartGrand());
+  {const c=shipCost();$("#cartShip").textContent=CART.length?(c?shek(c):"חינם"):"—";const fs=$("#freeShip");if(fs){const k=shipKind(),t=cartTotal()+cartVat(),lim=k==="dOffice"?5000:300;if(!CART.length||k==="dPick"){fs.hidden=true}else{fs.hidden=false;const left=lim-t;fs.className="freeship"+(left<=0?" done":"");fs.innerHTML=left<=0?`<b>משלוח חינם!</b>ההזמנה שלכם מעל ${shek(lim)}, המשלוח עלינו.`:`<b>משלוח חינם!</b>בהזמנה מעל ${shek(lim)}${k==="dOffice"?" למשרד":""}. חסרים לכם עוד ${shek(left)}.`}}}$("#cartNet").textContent=shek(cartTotal());$("#cartVat").textContent=shek(cartVat());$("#cartTotal").textContent=shek(cartGrand());
   const dp=discPct(cartCount());$("#cartDiscRow").hidden=!dp;if(dp){$("#cartDiscLbl").textContent=`הנחת כמות (${dp}%)`;$("#cartDisc").textContent="−"+shek(cartDiscount())}
   list.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const l=CART[+b.dataset.k];l.q=Math.max(1,l.q+ +b.dataset.d);saveCart();updateBadge();renderCart()});
   list.querySelectorAll("input[data-k]").forEach(inp=>inp.onchange=()=>{CART[+inp.dataset.k].q=clampQ(inp.value);saveCart();updateBadge();renderCart()});
