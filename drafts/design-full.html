@@ -403,6 +403,7 @@ html.anim .steps:not(.in) .steps-list::before{transform:scaleX(0)}
 .shipbox .sb-p{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#141d33;color:#f6efe5;font-size:20px;line-height:1;transition:transform .2s}
 .shipbox[open] .sb-p{transform:rotate(45deg)}
 .shipbox .deliv{padding:0 14px 14px;margin:0}
+.bs-ship{margin:12px 0}.bs-shl{margin:4px 0;font-size:14px;line-height:1.5;color:var(--ink)}.sb-free{color:#9a7531;font-weight:800}
 @media (prefers-reduced-motion:reduce){.shipbox .sb-p{transition:none}}
 .deliv .express{font-size:13.5px;color:var(--muted);margin:6px 0 0;line-height:1.5}.deliv .express b{color:var(--ink)}
 .cart-disc{display:flex;justify-content:space-between;padding-top:12px;color:var(--gold-soft);font-variant-numeric:tabular-nums}
@@ -2023,32 +2024,40 @@ const DRAFT={
       {id:'gl6',cat:'glass',name:'קנקן יין מזכוכית',img:'img/pu-decanter.webp',price:null,pts:8,todo:'ספק ומחיר'},
       {id:'fs1',cat:'fish',name:'מגש דגים מעוצב',price:0,ptxt:'לפי תקציב',budget:true,bmin:150,pts:1,todo:'ספק ותמונה'}],
     'birth':[
-      {id:'c1',cat:'bclo',name:'בייביגרו וכובע',img:'img/baby/c1.webp',price:84,pts:4},
-      {id:'c2',cat:'bcoat',name:'מעיל פרוותי',img:'img/baby/c2.webp',price:105,pts:4},
-      {id:'c3',cat:'bcoat',name:'כובע צמר',img:'img/baby/c3.webp',price:53,pts:4},
-      {id:'c4',cat:'bclo',name:'בגד גוף',img:'img/baby/c4.webp',price:46,pts:4},
-      {id:'k1',cat:'bknit',name:'חליפת ברית סריג',img:'img/baby/k1.webp',price:133,pts:4},
-      {id:'k2',cat:'bknit',name:'חליפת ברית סריג יוקרתית',img:'img/baby/k2.webp',price:175,pts:4},
-      {id:'k3',cat:'bknit',name:'חליפת סריג',img:'img/baby/k3.webp',price:154,pts:4},
-      {id:'k4',cat:'bwarm',name:'שמיכת סריג',img:'img/baby/k4.webp',price:112,pts:4},
-      {id:'w1',cat:'bwarm',name:'שמיכה פרוותית',img:'img/baby/w1.webp',price:98,pts:4},
-      {id:'w2',cat:'bwarm',name:'שמיכה דגם פפיון',img:'img/baby/w2.webp',price:84,pts:4},
-      {id:'w3',cat:'bwarm',name:'שמיכה דגם ציפור',img:'img/baby/w3.webp',price:84,pts:4},
-      {id:'w4',cat:'bacc',name:'שמיכי במבוק עם בובה',img:'img/baby/w4.webp',price:35,pts:4},
-      {id:'a1',cat:'bacc',name:'3 חיתולי טטרה במארז',img:'img/baby/a1.webp',price:46,pts:4},
-      {id:'a2',cat:'bacc',name:'מחזיק מוצץ',img:'img/baby/a2.webp',price:17,pts:4},
-      {id:'a3',cat:'bacc',name:'סרט לתינוקת',img:'img/baby/a3.webp',price:17,pts:4},
-      {id:'a4',cat:'bacc',name:'צמיד זהב לתינוקת',img:'img/baby/a4.webp',price:56,pts:4},
-      {id:'t1',cat:'btoy',name:'משחק סריג רך',img:'img/baby/t1.webp',price:35,pts:4},
-      {id:'t2',cat:'btoy',name:'ספרון בד',img:'img/baby/t2.webp',price:48,pts:4},
-      {id:'t3',cat:'btoy',name:'קשת פעילות',img:'img/baby/t3.webp',price:102,pts:4},
-      {id:'t4',cat:'btoy',name:'מובייל לעריסה',img:'img/baby/t4.webp',price:168,pts:4},
-      {id:'e1',cat:'bbed',name:'סט מצעים לעריסה',img:'img/baby/e1.webp',price:161,pts:4},
-      {id:'e2',cat:'bbed',name:'ארגונית לעריסה',img:'img/baby/e2.webp',price:53,pts:4},
-      {id:'e3',cat:'bbed',name:'מגבת קפוצ׳ון',img:'img/baby/e3.webp',price:70,pts:4},
-      {id:'s1',cat:'bstr',name:'תיק לעגלה',img:'img/baby/s1.webp',price:112,pts:4},
-      {id:'s2',cat:'bstr',name:'מזרן לעגלה',img:'img/baby/s2.webp',price:109,pts:4},
-      {id:'s3',cat:'bstr',name:'כיסוי לידית העגלה',img:'img/baby/s3.webp',price:42,pts:4},
+      {id:'c1',cat:'bclo',name:'בייביגרו וכובע, דגם פפיון',img:'img/baby/c1.webp',price:120,pts:4},
+      {id:'g1',cat:'bclo',name:'בייביגרו וכובע, דגם ציפור',img:'img/baby/g1.webp',price:120,pts:4},
+      {id:'g2',cat:'bclo',name:'בייביגרו וכובע, דגם פרפר',img:'img/baby/g2.webp',price:120,pts:4},
+      {id:'g3',cat:'bclo',name:'בייביגרו וכובע, דגם כוס',img:'img/baby/g3.webp',price:120,pts:4},
+      {id:'g4',cat:'bclo',name:'בייביגרו וכובע, דגם סנאו',img:'img/baby/g4.webp',price:120,pts:4},
+      {id:'g5',cat:'bclo',name:'בייביגרו וכובע, דגם מכונית',img:'img/baby/g5.webp',price:120,pts:4},
+      {id:'g6',cat:'bclo',name:'בייביגרו וכובע, דגם דקורטיב',img:'img/baby/g6.webp',price:120,pts:4},
+      {id:'g7',cat:'bclo',name:'בייביגרו וכובע, דגם אבנים',img:'img/baby/g7.webp',price:120,pts:4},
+      {id:'c2',cat:'bcoat',name:'מעיל פרוותי',img:'img/baby/c2.webp',price:150,pts:4},
+      {id:'c3',cat:'bcoat',name:'כובע צמר',img:'img/baby/c3.webp',price:75,pts:4},
+      {id:'c4',cat:'bclo',name:'בגד גוף',img:'img/baby/c4.webp',price:66,pts:4},
+      {id:'k1',cat:'bknit',name:'חליפת ברית סריג',img:'img/baby/k1.webp',price:190,pts:4},
+      {id:'k2',cat:'bknit',name:'חליפת ברית סריג יוקרתית',img:'img/baby/k2.webp',price:250,pts:4},
+      {id:'k3',cat:'bknit',name:'חליפת סריג',img:'img/baby/k3.webp',price:220,pts:4},
+      {id:'k4',cat:'bwarm',name:'שמיכת סריג',img:'img/baby/k4.webp',price:160,pts:4},
+      {id:'w1',cat:'bwarm',name:'שמיכה פרוותית',img:'img/baby/w1.webp',price:140,pts:4},
+      {id:'w2',cat:'bwarm',name:'שמיכה דגם פפיון',img:'img/baby/w2.webp',price:120,pts:4},
+      {id:'w3',cat:'bwarm',name:'שמיכה דגם ציפור',img:'img/baby/w3.webp',price:120,pts:4},
+      {id:'w4',cat:'bacc',name:'שמיכי במבוק עם בובה',img:'img/baby/w4.webp',price:50,pts:4},
+      {id:'a1',cat:'bacc',name:'3 חיתולי טטרה במארז',img:'img/baby/a1.webp',price:66,pts:4},
+      {id:'a2',cat:'bacc',name:'מחזיק מוצץ',img:'img/baby/a2.webp',price:32,pts:4},
+      {id:'p1',cat:'bacc',name:'סיכת ביטחון לשמירה',img:'img/baby/p1.webp',price:68,pts:2},
+      {id:'a3',cat:'bacc',name:'סרט לתינוקת',img:'img/baby/a3.webp',price:25,pts:4},
+      {id:'a4',cat:'bacc',name:'צמיד זהב לתינוקת',img:'img/baby/a4.webp',price:80,pts:4},
+      {id:'t1',cat:'btoy',name:'משחק סריג רך',img:'img/baby/t1.webp',price:50,pts:4},
+      {id:'t2',cat:'btoy',name:'ספרון בד',img:'img/baby/t2.webp',price:36,pts:4},
+      {id:'t3',cat:'btoy',name:'קשת פעילות',img:'img/baby/t3.webp',price:145,pts:4},
+      {id:'t4',cat:'btoy',name:'מובייל מנגן לעריסה',img:'img/baby/t4.webp',price:240,pts:4},
+      {id:'e1',cat:'bbed',name:'סט מצעים לעריסה',img:'img/baby/e1.webp',price:230,pts:4},
+      {id:'e2',cat:'bbed',name:'ארגונית לעריסה',img:'img/baby/e2.webp',price:76,pts:4},
+      {id:'e3',cat:'bbed',name:'מגבת קפוצ׳ון',img:'img/baby/e3.webp',price:100,pts:4},
+      {id:'s1',cat:'bstr',name:'תיק לעגלה',img:'img/baby/s1.webp',price:160,pts:4},
+      {id:'s2',cat:'bstr',name:'מזרן לעגלה',img:'img/baby/s2.webp',price:155,pts:4},
+      {id:'s3',cat:'bstr',name:'כיסוי לידית העגלה',img:'img/baby/s3.webp',price:60,pts:4},
       ...BCAT.choc.map(c=>({...c,id:'bp-'+c.id,cat:'bpar'}))],
     'pesach':[
       {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
@@ -2320,7 +2329,9 @@ function cartSubtotal(){return CART.reduce((a,l)=>a+l.q*lineInfo(l).unit,0)}
 // volume discount by total number of gifts — EXAMPLE values, update to the real ones
 const VOLUME_DISCOUNTS=[{min:50,pct:5},{min:100,pct:10}];
 function discPct(q){let p=0;VOLUME_DISCOUNTS.forEach(d=>{if(q>=d.min)p=d.pct});return p}
-function cartDiscount(){return Math.round(cartSubtotal()*discPct(cartCount())/100)}
+const noDiscL=l=>l.b&&l.h==='birth';
+function discCount(){return CART.filter(l=>!noDiscL(l)).reduce((a,l)=>a+l.q,0)}
+function cartDiscount(){return Math.round(CART.filter(l=>!noDiscL(l)).reduce((a,l)=>a+l.q*lineInfo(l).unit,0)*discPct(discCount())/100)}
 function cartTotal(){return cartSubtotal()-cartDiscount()}
 function cartVat(){return Math.round(cartTotal()*VAT_RATE)/100}
 function shipKind(){const r=document.querySelector('input[name="delivery"]:checked');return r?r.id:'dHome'}
@@ -2355,7 +2366,7 @@ function renderCart(){
       <div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="הפחתה">−</button><input type="number" inputmode="numeric" min="1" value="${l.q}" data-k="${k}" aria-label="כמות"><button type="button" data-k="${k}" data-d="1" aria-label="הוספה">+</button></div></div>
     <div class="lt"><b>${shek(l.q*L.unit)}</b><button type="button" class="rm" data-rm="${k}">הסרה</button></div></div>`}).join("");
   {const c=shipCost();$("#cartShip").textContent=CART.length?(c?shek(c):"חינם"):"—";const ss=$("#shipSel");if(ss)ss.textContent=CART.length?shipText():"";const fs=$("#freeShip");if(fs){const k=shipKind(),t=cartTotal()+cartVat(),lim=k==="dOffice"?5000:300;if(!CART.length||k==="dPick"){fs.hidden=true}else{fs.hidden=false;const left=lim-t;fs.className="freeship"+(left<=0?" done":"");fs.innerHTML=left<=0?`<b>משלוח חינם!</b>ההזמנה שלכם מעל ${shek(lim)}, המשלוח עלינו.`:`<b>משלוח חינם!</b>בהזמנה מעל ${shek(lim)}${k==="dOffice"?" למשרד":""}. חסרים לכם עוד ${shek(left)}.`}}}$("#cartNet").textContent=shek(cartTotal());$("#cartVat").textContent=shek(cartVat());$("#cartTotal").textContent=shek(cartGrand());
-  const dp=discPct(cartCount());$("#cartDiscRow").hidden=!dp;if(dp){$("#cartDiscLbl").textContent=`הנחת כמות (${dp}%)`;$("#cartDisc").textContent="−"+shek(cartDiscount())}
+  const dp=discPct(discCount());$("#cartDiscRow").hidden=!dp;if(dp){$("#cartDiscLbl").textContent=`הנחת כמות (${dp}%)`;$("#cartDisc").textContent="−"+shek(cartDiscount())}
   list.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{const l=CART[+b.dataset.k];l.q=Math.max(1,l.q+ +b.dataset.d);saveCart();updateBadge();renderCart()});
   list.querySelectorAll("input[data-k]").forEach(inp=>inp.onchange=()=>{CART[+inp.dataset.k].q=clampQ(inp.value);saveCart();updateBadge();renderCart()});
   list.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{CART.splice(+b.dataset.rm,1);saveCart();updateBadge();renderCart()});
@@ -2403,12 +2414,12 @@ $("#swapToggle").onclick=()=>{const o=$("#swapPanel").hidden;$("#swapPanel").hid
 
 // checkout
 function orderPageUrl(id,f){try{const D={i:id,dt:new Date().toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}),n:f.full_name,b:f.business,p:f.phone,e:f.email,dl:f.delivery,nt:f.notes,
-    l:CART.map(l=>{const L=lineInfo(l);return [L.title,l.q,L.unit,L.det,L.pack]}),s:cartSubtotal(),d:cartDiscount(),dp:discPct(cartCount()),t:cartGrand()};
+    l:CART.map(l=>{const L=lineInfo(l);return [L.title,l.q,L.unit,L.det,L.pack]}),s:cartSubtotal(),d:cartDiscount(),dp:discPct(discCount()),t:cartGrand()};
   const b=btoa(unescape(encodeURIComponent(JSON.stringify(D)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
   return "https://venia-gifts.netlify.app/order.html#"+b}catch(e){return ""}}
 function orderSummary(id,f){
   const lines=CART.map(l=>{const L=lineInfo(l);return `• ${L.title} | ${L.pack} | כמות: ${l.q} | ${shek(L.unit)} ליחידה | ${shek(l.q*L.unit)}\n   ${L.det.join("; ")}`});
-  const dp=discPct(cartCount());return `שלום, זה אישור ההזמנה שלי (מס׳ ${id}):\n${lines.join("\n")}\n`+(dp?`הנחת כמות ${dp}%: −${shek(cartDiscount())}\n`:"")+(VAT_RATE?`סה״כ לפני מע״מ: ${shek(cartTotal())}\nמע״מ ${VAT_RATE}%: ${shek(cartVat())}\n`:"")+`משלוח: ${shipText()}\nסה״כ לתשלום: ${shek(cartGrand())}`+(CART.some(l=>l.g&&(l.g.logo||l.g.card))?`\n(את קובצי הלוגו/הכרטיס אשלח כאן בהודעה הבאה)`:"")+`\n\nשם: ${f.full_name}\nטלפון: ${f.phone}\nמייל: ${f.email}\nשם העסק לחשבונית: ${f.business}\nמשלוח: ${f.delivery}`+(f.notes?`\nהערות: ${f.notes}`:"");
+  const dp=discPct(discCount());return `שלום, זה אישור ההזמנה שלי (מס׳ ${id}):\n${lines.join("\n")}\n`+(dp?`הנחת כמות ${dp}%: −${shek(cartDiscount())}\n`:"")+(VAT_RATE?`סה״כ לפני מע״מ: ${shek(cartTotal())}\nמע״מ ${VAT_RATE}%: ${shek(cartVat())}\n`:"")+`משלוח: ${shipText()}\nסה״כ לתשלום: ${shek(cartGrand())}`+(CART.some(l=>l.g&&(l.g.logo||l.g.card))?`\n(את קובצי הלוגו/הכרטיס אשלח כאן בהודעה הבאה)`:"")+`\n\nשם: ${f.full_name}\nטלפון: ${f.phone}\nמייל: ${f.email}\nשם העסק לחשבונית: ${f.business}\nמשלוח: ${f.delivery}`+(f.notes?`\nהערות: ${f.notes}`:"");
 }
 document.addEventListener("change",e=>{if(e.target.name==="delivery")renderCart()});
 $("#checkout").addEventListener("submit",async e=>{
@@ -2699,7 +2710,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     q('#bldPack').textContent=P.pack==='bag'?'':BCAT.packs[P.pack].name+(P.separate.length?' + עטיפה נפרדת':'');
     q('#bldWhy').textContent=why(P);
     const n=Math.max(1,parseInt(B.n)||1),sub=P.unit*n,vat=sub*VAT_RATE/100;
-    const dp=discPct(n),dAmt=Math.round(sub*dp/100),nextD=VOLUME_DISCOUNTS.find(d=>d.min>n);
+    const noD=h.id==='birth',dp=noD?0:discPct(n),dAmt=Math.round(sub*dp/100),nextD=noD?null:VOLUME_DISCOUNTS.find(d=>d.min>n);
     const dTiers=`<span class="dt-h">הנחות כמות:</span>`+VOLUME_DISCOUNTS.map(d=>`<span class="dt${dp===d.pct?' on':''}"><span>מ־${d.min} מארזים</span><b>${d.pct}% הנחה</b></span>`).join('');
     const pk=BCAT.packs[P.pack];
     const lines=[[`בסיס: ${bHol(h.id).baseLbl}, ${P.choc.name}${bHol(h.id).upg&&bHol(h.id).upg.multi&&P.baseItem?', מילוי: '+P.baseItem.name:''}`,bBase(P.choc)],...(P.boxAdd?[[`מעבר ל${pk.name}`,P.boxAdd]]:[]),
@@ -2708,11 +2719,12 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       <div class="bs-lines">${lines.map(([t,v])=>`<div class="bs-line"><span>${esc(t)}</span><span>${typeof v==='string'?esc(v):nis(v)}</span></div>`).join('')}</div>
       <div class="bs-total"><span>מחיר למארז</span><b>${nis(P.unit)}</b></div>
       <div class="bs-qty"><span>כמה מארזים?</span><span class="bld-qty"><button type="button" id="bldMinus" aria-label="פחות">−</button><input id="bldQ" type="number" inputmode="numeric" min="1" value="${n}" aria-label="כמות מארזים"><button type="button" id="bldPlus" aria-label="עוד">+</button></span></div>
-      <div class="bs-disc">${dTiers}</div>
+      ${noD?'':`<div class="bs-disc">${dTiers}</div>`}
       <div class="bs-calc"><div><span>${n} מארזים × ${nis(P.unit)}</span><span>${nis(sub)}</span></div>${dp?`<div class="dsc"><span>הנחת כמות ${dp}%</span><span>−${nis(dAmt)}</span></div>`:''}<div class="tot"><span>סה״כ</span><b>${nis(sub-dAmt)}</b></div>${nextD?`<p>עוד ${nextD.min-n===1?"מארז אחד":(nextD.min-n)+" מארזים"} ותקבלו הנחה של ${nextD.pct}%</p>`:''}</div>
+      ${(()=>{const t=sub-dAmt,free=t>=300;return `<details class="shipbox bs-ship"><summary><span class="sb-t">משלוחים</span><span class="sb-v">${free?'<b class="sb-free">משלוח חינם לבית!</b>':'לבית ₪35 · חינם מעל ₪300'}</span><span class="sb-p" aria-hidden="true">+</span></summary><div class="deliv"><p class="bs-shl"><b>משלוח לבית:</b> ₪35, <b class="sb-free">חינם בהזמנה מעל ₪300!</b></p><p class="bs-shl"><b>משלוח למשרד בשליח פרטי:</b> ₪200, <b class="sb-free">חינם בהזמנה מעל ₪5,000!</b></p><p class="bs-shl"><b>איסוף עצמי מהעסק:</b> חינם</p><p class="bs-shl">אספקה תוך 5–8 ימי עסקים. צריכים מהר? אפשר לתאם משלוח אקספרס בתוספת תשלום.</p><p class="bs-shl">בוחרים את המשלוח בסל, בסיום ההזמנה.</p></div></details>`})()}
       <button type="button" class="add bs-add" id="bldAdd">הוספה לסל</button>
       <p class="bs-ok" id="bldAdded" hidden>נוסף לסל. <button type="button" class="linkish" id="bldGoCart">מעבר לסל ולהזמנה</button></p>
-      <p class="bs-note">אחרי ההזמנה נבדוק מלאי ונשלח לכם הדמיה עם הלוגו לאישור. הנחות כמות מחושבות בסל.</p>
+      <p class="bs-note">אחרי ההזמנה נבדוק מלאי ונשלח לכם הדמיה עם הלוגו לאישור.${noD?'':' הנחות כמות מחושבות בסל.'}</p>
       <p class="bs-note">התמונות להמחשה בלבד. ט.ל.ח.</p>`;
     q('#bldBarP').textContent=nis(P.unit);
     gcPrev();
