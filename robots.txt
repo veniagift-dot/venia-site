@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://venia-gifts.netlify.app/sitemap.xml
+Sitemap: https://veniagift.co.il/sitemap.xml
