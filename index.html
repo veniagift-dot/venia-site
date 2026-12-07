@@ -10,12 +10,12 @@
 window.VENIA_NOTIFY={phone:"+972535910605",apikey:""};</script>
 <title>וניה VENIA | מתנות הוקרה ומארזי שי לעובדים בכשרות מהודרת</title>
 <script async src="https://www.googletagmanager.com/gtag/js?id=GTM-5GRMLW7D"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta name="theme-color" content="#141d33">
-<link rel="canonical" href="https://venia-gifts.netlify.app/">
+<link rel="canonical" href="https://veniagift.co.il/">
 <meta property="og:type" content="website"><meta property="og:locale" content="he_IL">
 <meta property="og:title" content="וניה VENIA | מתנות הוקרה ומארזי שי לעובדים בכשרות מהודרת">
 <meta property="og:description" content="מארזי מתנה לעובדים לחגים ולאירועים, בכשרות מהודרת ובאריזה מכובדת. בונים מארז ורואים מחיר מיד.">
-<meta property="og:url" content="https://venia-gifts.netlify.app/"><meta property="og:image" content="https://venia-gifts.netlify.app/img/pralines-12.jpg">
-<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Store","name":"VENIA","alternateName":["וניה","וניה מארזי הוקרה","VENIA מתנות הוקרה"],"description":"מתנות הוקרה ומארזי שי לעובדים, לתורמים וללקוחות, בכשרות מהודרת ובבד״ץ העדה החרדית","url":"https://venia-gifts.netlify.app/","logo":"https://venia-gifts.netlify.app/icon-512.png","image":"https://venia-gifts.netlify.app/img/pralines-12.jpg","telephone":"+972-54-853-5975","email":"Veniagift@gmail.com","areaServed":"IL","priceRange":"₪₪","openingHours":"Su-Th 09:30-15:30","keywords":"מתנות הוקרה, מארזי הוקרה, מתנות לחרדים, מתנות לעובדים, מארזי שי, כשרות מהודרת"},{"@context":"https://schema.org","@type":"WebSite","name":"וניה VENIA","alternateName":["וניה","VENIA"],"url":"https://venia-gifts.netlify.app/"}]</script>
+<meta property="og:url" content="https://veniagift.co.il/"><meta property="og:image" content="https://veniagift.co.il/img/pralines-12.jpg">
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Store","name":"VENIA","alternateName":["וניה","וניה מארזי הוקרה","VENIA מתנות הוקרה"],"description":"מתנות הוקרה ומארזי שי לעובדים, לתורמים וללקוחות, בכשרות מהודרת ובבד״ץ העדה החרדית","url":"https://veniagift.co.il/","logo":"https://veniagift.co.il/icon-512.png","image":"https://veniagift.co.il/img/pralines-12.jpg","telephone":"+972-54-853-5975","email":"Veniagift@gmail.com","areaServed":"IL","priceRange":"₪₪","openingHours":"Su-Th 09:30-15:30","keywords":"מתנות הוקרה, מארזי הוקרה, מתנות לחרדים, מתנות לעובדים, מארזי שי, כשרות מהודרת"},{"@context":"https://schema.org","@type":"WebSite","name":"וניה VENIA","alternateName":["וניה","VENIA"],"url":"https://veniagift.co.il/"}]</script>
 
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2465,7 +2465,7 @@ $("#swapToggle").onclick=()=>{const o=$("#swapPanel").hidden;$("#swapPanel").hid
 function orderPageUrl(id,f){try{const D={i:id,dt:new Date().toLocaleString("he-IL",{dateStyle:"short",timeStyle:"short"}),n:f.full_name,b:f.business,p:f.phone,e:f.email,dl:f.delivery,nt:f.notes,
     l:CART.map(l=>{const L=lineInfo(l);return [L.title,l.q,L.unit,L.det,L.pack]}),s:cartSubtotal(),d:cartDiscount(),dp:discPct(discCount()),t:cartGrand()};
   const b=btoa(unescape(encodeURIComponent(JSON.stringify(D)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
-  return "https://venia-gifts.netlify.app/order.html#"+b}catch(e){return ""}}
+  return "https://veniagift.co.il/order.html#"+b}catch(e){return ""}}
 function orderSummary(id,f){
   const lines=CART.map(l=>{const L=lineInfo(l);return `• ${L.title} | ${L.pack} | כמות: ${l.q} | ${shek(L.unit)} ליחידה | ${shek(l.q*L.unit)}\n   ${L.det.join("; ")}`});
   const dp=discPct(discCount());return `שלום, זה אישור ההזמנה שלי (מס׳ ${id}):\n${lines.join("\n")}\n`+(dp?`הנחת כמות ${dp}%: −${shek(cartDiscount())}\n`:"")+(VAT_RATE?`סה״כ לפני מע״מ: ${shek(cartTotal())}\nמע״מ ${VAT_RATE}%: ${shek(cartVat())}\n`:"")+`משלוח: ${shipText()}\nסה״כ לתשלום: ${shek(cartGrand())}`+(CART.some(l=>l.g&&(l.g.logo||l.g.card))?`\n(את קובצי הלוגו/הכרטיס אשלח כאן בהודעה הבאה)`:"")+`\n\nשם: ${f.full_name}\nטלפון: ${f.phone}\nמייל: ${f.email}\nשם העסק לחשבונית: ${f.business}\nמשלוח: ${f.delivery}`+(f.notes?`\nהערות: ${f.notes}`:"");
