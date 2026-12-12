@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="וניה VENIA – מתנות הוקרה ומארזי שי לעובדים, לתורמים וללקוחות, בכשרות מהודרת ובבד״ץ העדה החרדית. מתנות לציבור החרדי לחגים ולשמחות, ממותגות עם הלוגו שלכם. משלוח לכל הארץ.">
 <style>img{max-width:100%}body{margin:0}.consent{font-size:13px;color:var(--muted);margin:10px 0 8px;text-align:center}.consent a{color:inherit;text-decoration:underline}.foot-bottom a{color:inherit;text-decoration:underline}
+#buildPage.catview .stp{display:none}#buildPage.catview .bld-item.on{outline:none}.bld-gocust{margin-top:8px;border:0;border-radius:999px;background:#141d33;color:#f8f4ee;font:700 14px Heebo,Arial;padding:9px 18px;cursor:pointer}
 </style>
 <script>window.VENIA_ORDERS="netlify";
 // התראות וואטסאפ: אחרי ההפעלה ב-CallMeBot מדביקים כאן את המפתח (apikey)
@@ -1451,7 +1452,7 @@ svg,svg *{font-family:"Cormorant Garamond","Didot",Georgia,serif!important}
         </section>
 
         <section class="bld-step" aria-labelledby="bs3">
-          <div class="st-hd"><span class="bld-n">2</span><div><h2 id="bs3">מוסיפים מתנות</h2><p id="bs3sub">פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.</p></div></div>
+          <div class="st-hd"><span class="bld-n">2</span><div><h2 id="bs3">מוסיפים מתנות</h2><p id="bs3sub">פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.</p><button type="button" class="bld-gocust" id="bldGoCust" hidden>להתאמה אישית ›</button></div></div>
           <div class="bld-cats" id="bldCats" role="tablist" aria-label="קטגוריות מתנות"></div>
           <div class="bld-tools" id="bldTools">
             <label class="tool-ic" title="מיון"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/></svg><select id="bldSort" aria-label="מיון"><option value="pa">מחיר: מהנמוך לגבוה</option><option value="pd">מחיר: מהגבוה לנמוך</option><option value="nm">לפי שם</option></select></label>
@@ -1943,8 +1944,8 @@ const DRAFT={
       choc:[{id:'b4',name:'קופסה שקופה מחולקת ל־4 תאים',img:'img/tu-box4.webp',price:79,bag:0,pts:3},
             {id:'b7',name:'קופסה שקופה מחולקת ל־7 תאים',img:'img/tu-box7.webp',price:139,bag:0,pts:4}]},
 
-    'purim':{t1:'בוחרים מארז פורים',incl:[['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה'],['כשרות בד״ץ העדה החרדית']],sub1:'בכל מארז: שוקולד של אלקריף, שקית אורגנזה עם חטיפים וממתקים או עם עוגיות, תה וטופי, וכרטיס ברכה עם הלוגו שלכם. במארזים הגדולים גם יין, ליקר או ויסקי, כוסות ופותחן. רוצים משהו אחר? בחרו "התאמה אישית".',
-      t3:'מוסיפים ומשדרגים',sub3:'יינות לפי תקציב, ליקרים, כוסות, שוקולדים ועוד. לא מצאתם? ספרו לנו מה תרצו, גם אם זה לא באתר, ואנחנו נחשוב, נעצב וניצור בשבילכם.',
+    'purim':{catView:1,t3:'הקטלוג שלנו',sub3:'כל המוצרים והמחירים. מצאתם מה שאהבתם? בחרו "התאמה אישית" וספרו לנו מה מצא חן בעיניכם, ואנחנו נרכיב בשבילכם מארז.',t1:'בוחרים מארז פורים',incl:[['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה'],['כשרות בד״ץ העדה החרדית']],sub1:'בכל מארז: שוקולד של אלקריף, שקית אורגנזה עם חטיפים וממתקים או עם עוגיות, תה וטופי, וכרטיס ברכה עם הלוגו שלכם. במארזים הגדולים גם יין, ליקר או ויסקי, כוסות ופותחן. רוצים משהו אחר? בחרו "התאמה אישית".',
+      
       lead:'מארזי יוקרה: שוקולד משובח, זוג כוסות יין, ויין או ליקר',baseLbl:'זוג כוסות יין, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',base:null,card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
       pkf:{types:[['nb','בלי בקבוק'],['wn','יין'],['lq','ליקר'],['wk','ויסקי']],prices:{a:[0,200,'עד ₪200'],b:[200,350,'₪200–₪350'],c:[350,1e9,'מעל ₪350']}},
       pkmNote:'כולל כרטיס ברכה עם הלוגו שלכם. מארזים בלי בקבוק נארזים בתיקייה ממותגת קטנה, ומארזים עם בקבוק בשקית ממותגת גדולה.',
@@ -2739,7 +2740,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     q('#bldCrumb').textContent=`מארזי ${h.name}`;{const cc=({birth:['שמחות','#cat-joy']})[h.id]||['חגים','#cat-hol'];const ca=q('#bldCrumbCat');ca.textContent=cc[0];ca.setAttribute('href',cc[1])}
     q('#bldEyebrow').textContent=h.when;
     q('#bldH').textContent=`מארזי ${h.name}`;
-    const HP=bHol(h.id);q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bs3').textContent=HP.t3||'מוסיפים מתנות';q('#bs3sub').textContent=HP.sub3||'פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.';q('#bldLeadMid').textContent=HP.lead;q('#bldLeadCard').textContent=HP.leadCard||'דף ברכה אישי';
+    const HP=bHol(h.id);q('#buildPage').classList.toggle('catview',!!HP.catView);{const gb=q('#bldGoCust');if(gb)gb.hidden=!HP.catView}q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bs3').textContent=HP.t3||'מוסיפים מתנות';q('#bs3sub').textContent=HP.sub3||'פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.';q('#bldLeadMid').textContent=HP.lead;q('#bldLeadCard').textContent=HP.leadCard||'דף ברכה אישי';
     if(!HP.choc.some(c=>c.id===B.choc))B.choc=HP.choc[0].id;
     const UP=HP.upg;q('#bldUpgStep').hidden=!UP;
     if(UP){q('#bsU').textContent=UP.title;q('#bsUsub').textContent=UP.sub;const curU=UP.opts.find(o=>B.q[o.id]>0);
@@ -2832,7 +2833,8 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
   document.addEventListener('change',e=>{if(e.target.closest('#buildPage')&&e.target.type!=='text'&&e.target.tagName!=='TEXTAREA')gcRead(e)});
   
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){const m=document.getElementById('pkModal');if(m)m.remove()}});
-  document.addEventListener('click',e=>{const m=document.getElementById('pkModal');if(!m||!m.contains(e.target))return;if(e.target.closest('.pkm-x,.pkm-bg')){m.remove();return}const ok=e.target.closest('.pkm-ok');if(ok){B.choc=ok.dataset.id;m.remove();render();const n=document.getElementById('bldUpgStep');if(n&&!n.hidden)n.scrollIntoView({behavior:'smooth',block:'start'})}});
+  document.addEventListener('click',e=>{if(e.target.closest('#bldGoCust')){const c=document.querySelector('[data-custom]');if(c){c.scrollIntoView({behavior:'smooth',block:'center'});if(!document.getElementById('bCust'))c.click()}}});
+document.addEventListener('click',e=>{const m=document.getElementById('pkModal');if(!m||!m.contains(e.target))return;if(e.target.closest('.pkm-x,.pkm-bg')){m.remove();return}const ok=e.target.closest('.pkm-ok');if(ok){B.choc=ok.dataset.id;m.remove();render();const n=document.getElementById('bldUpgStep');if(n&&!n.hidden)n.scrollIntoView({behavior:'smooth',block:'start'})}});
 window.openPkm=function(ch,HP){const inc=(HP.incl||[]).map(([n,img])=>`<li>${img?`<img src="${img}" alt="">`:'<i class="dot"></i>'}<div><b>${esc(n)}</b></div></li>`).join('');
     const m=document.createElement('div');m.id='pkModal';m.innerHTML=`<div class="pkm-bg"></div><div class="pkm" role="dialog" aria-modal="true" aria-label="${esc(ch.name)}"><button type="button" class="pkm-x" aria-label="סגירה">×</button><h3>${esc(ch.name)}</h3><p class="pkm-pr">${nis(bBase(ch))}</p>${ch.img?`<div class="pkm-main"><img src="${ch.img}" alt=""></div>`:''}<h4>המארז כולל</h4><ul class="pkm-inc"><li>${ch.img?`<img src="${ch.img}" alt="">`:'<i class="dot"></i>'}<div><b>${esc(ch.name)}</b><span>${esc(ch.desc||HP.inclMain||'')}</span></div></li>${inc}</ul><button type="button" class="add pkm-ok" data-id="${ch.id}" style="margin-top:16px">בחירת המארז</button></div>`;
     document.body.appendChild(m);m.querySelector('.pkm-x').focus({preventScroll:true})};
