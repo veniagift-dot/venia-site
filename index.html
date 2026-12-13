@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="וניה VENIA – מתנות הוקרה ומארזי שי לעובדים, לתורמים וללקוחות, בכשרות מהודרת ובבד״ץ העדה החרדית. מתנות לציבור החרדי לחגים ולשמחות, ממותגות עם הלוגו שלכם. משלוח לכל הארץ.">
 <style>img{max-width:100%}body{margin:0}.consent{font-size:13px;color:var(--muted);margin:10px 0 8px;text-align:center}.consent a{color:inherit;text-decoration:underline}.foot-bottom a{color:inherit;text-decoration:underline}
-#buildPage.catview .stp{display:none}#buildPage.catview #bldChocs{grid-template-columns:1fr 1fr;gap:12px}#buildPage.catview #bldChocs .bld-choc{display:grid;grid-template-columns:118px 1fr;column-gap:14px;align-content:center;text-align:right;padding:12px 14px;border-radius:22px}#buildPage.catview #bldChocs .bld-choc img{grid-row:1/span 6;align-self:center;width:118px;height:118px}#buildPage.catview #bldChocs .bld-choc b{font-size:17px;font-weight:700}#buildPage.catview #bldChocs .bc-desc{font-size:13.5px}#buildPage.catview #bldChocs .bc-pr{margin-top:6px}.pk-more{grid-column:1/-1;justify-self:center;margin-top:4px;border:1.5px solid #b08d4a;background:transparent;color:#141d33;border-radius:999px;padding:9px 22px;font:600 14px Heebo,Arial;cursor:pointer}@media(max-width:600px){#buildPage.catview #bldChocs{gap:8px}#buildPage.catview #bldChocs .bld-choc{grid-template-columns:1fr;text-align:center;padding:10px 8px}#buildPage.catview #bldChocs .bld-choc img{grid-row:auto;width:100%;height:auto;justify-self:center;max-width:130px}#buildPage.catview #bldChocs .bld-choc b{font-size:15px}#buildPage.catview #bldChocs .bc-desc{font-size:12.5px}}#buildPage.catview .bld-item.on{outline:none}.bld-gocust{margin-top:8px;border:0;border-radius:999px;background:#141d33;color:#f8f4ee;font:700 14px Heebo,Arial;padding:9px 18px;cursor:pointer}
+#buildPage.catview .stp{display:none}#buildPage.pk2 #bldChocs{grid-template-columns:1fr 1fr;gap:12px}#buildPage.pk2 #bldChocs .bld-choc{display:grid;grid-template-columns:118px 1fr;column-gap:14px;align-content:center;text-align:right;padding:12px 14px;border-radius:22px}#buildPage.pk2 #bldChocs .bld-choc img{grid-row:1/span 6;align-self:center;width:118px;height:118px}#buildPage.pk2 #bldChocs .bld-choc b{font-size:17px;font-weight:700}#buildPage.pk2 #bldChocs .bc-desc{font-size:13.5px}#buildPage.pk2 #bldChocs .bc-pr{margin-top:6px}.pk-more{grid-column:1/-1;justify-self:center;margin-top:4px;border:1.5px solid #b08d4a;background:transparent;color:#141d33;border-radius:999px;padding:9px 22px;font:600 14px Heebo,Arial;cursor:pointer}@media(max-width:600px){#buildPage.pk2 #bldChocs{gap:8px}#buildPage.pk2 #bldChocs .bld-choc{grid-template-columns:1fr;text-align:center;padding:10px 8px}#buildPage.pk2 #bldChocs .bld-choc img{grid-row:auto;width:100%;height:auto;justify-self:center;max-width:130px}#buildPage.pk2 #bldChocs .bld-choc b{font-size:15px}#buildPage.pk2 #bldChocs .bc-desc{font-size:12.5px}}#buildPage.catview .bld-item.on{outline:none}.bld-gocust{margin-top:8px;border:0;border-radius:999px;background:#141d33;color:#f8f4ee;font:700 14px Heebo,Arial;padding:9px 18px;cursor:pointer}
 </style>
 <script>window.VENIA_ORDERS="netlify";
 // התראות וואטסאפ: אחרי ההפעלה ב-CallMeBot מדביקים כאן את המפתח (apikey)
@@ -1960,12 +1960,22 @@ const DRAFT={
             {id:'pp4',name:'מארז שוקולד וחטיפים',desc:'חטיפים וממתקים, 9 פרלינים ופותחן ואקום',img:'img/pu/pkr-pp4.webp',price:294,items:['ob', 'c9', 'opv'],t:'nb',bag:0,pts:6},
             {id:'pp9',name:'מארז ויסקי',desc:'בלאק לייבל, 6 כוסות ויסקי, חטיפים וממתקים ופררו רושה',img:'img/pu/pkr-pp9.webp',price:459,items:['wkp', 'gk', 'ob', 'fr'],t:'wk',bag:0,pts:6},
             {id:'pp10',name:'מארז רזרב',desc:'יין רזרב קברנה, זוג כוסות יין, פותחן חשמלי, עוגיות, תה וטופי ו־12 פרלינים',img:'img/pu/pkr-pp10.webp',price:484,items:['wnp', 'gw', 'ope', 'op', 'c12'],t:'wn',bag:0,pts:6}]},
-    'pesach':{t1:'בוחרים מפיץ ריח',incl:[['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה']],sub1:'מפיץ ריח איכותי של דבוס בשלוש רמות, עם שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. רוצים משהו אחר? אצלנו כל דבר אפשרי: בחרו "התאמה אישית".',
-      t3:'מוסיפים מתנות',sub3:'גיפט קארד לרשתות, כלים לשולחן החג, מכשירי חשמל ושוקולדים כשרים לפסח. לא מצאתם? ספרו לנו מה תרצו, ונרכיב בשבילכם.',
-      lead:'מפיץ ריח איכותי של דבוס',baseLbl:'מפיץ ריח, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',base:null,card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
-      choc:[{id:'d1',name:'מפיץ ריח קטן',desc:'מפיץ ריח של דבוס, שקית וכרטיס ברכה',price:60,bag:0,pts:3,todo:'מחיר ותמונה מדבוס'},
-            {id:'d2',name:'מפיץ ריח בינוני',desc:'מפיץ ריח גדול יותר, שקית וכרטיס ברכה',price:90,bag:0,pts:4,todo:'מחיר ותמונה מדבוס'},
-            {id:'d3',name:'מפיץ ריח גדול',desc:'מפיץ ריח יוקרתי, שקית וכרטיס ברכה',price:130,bag:0,pts:5,todo:'מחיר ותמונה מדבוס'}]},
+    'pesach':{pk2:1,t1:'בוחרים מארז פסח',sub1:'בכל מארז: מפיץ ריח של דבוס, גיפט קארד לרשתות, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם. רוצים משהו אחר? בחרו "התאמה אישית".',
+      incl:[['שקית ממותגת'],['כרטיס ברכה עם הלוגו שלכם, בתיקייה']],
+      t3:'מוסיפים ומשדרגים',sub3:'מבשמים של דבוס לשדרוג, מכשירי חשמל, כלים לשולחן החג ומשחקי אפיקומן לילדים. לא מצאתם? בחרו "התאמה אישית".',
+      lead:'מפיץ ריח של דבוס וגיפט קארד לרשתות',baseLbl:'מפיץ ריח, גיפט קארד ₪100, שקית ממותגת וכרטיס ברכה עם הלוגו שלכם',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
+      base:{name:'גיפט קארד ₪100',img:'img/pe/gc.svg',pts:0},
+      upg:{title:'בוחרים סכום לגיפט קארד',sub:'גיפט קארד לרשתות השיווק. ₪100 כבר כלולים במחיר המארז, ואפשר להגדיל.',
+        opts:[{id:'gc150',name:'גיפט קארד ₪150',img:'img/pe/gc.svg',price:50,pts:0},{id:'gc200',name:'גיפט קארד ₪200',img:'img/pe/gc.svg',price:100,pts:0},{id:'gc300',name:'גיפט קארד ₪300',img:'img/pe/gc.svg',price:200,pts:0},{id:'gc500',name:'גיפט קארד ₪500',img:'img/pe/gc.svg',price:400,pts:0,todo:'לאיזו רשת, ודמי טיפול'}]},
+      pkf:{types:[['bs','מפיץ ריח קלאסי'],['pr','מפיץ ריח פרימיום']],prices:{a:[0,250,'עד ₪250'],b:[250,350,'₪250–₪350'],c:[350,1e9,'מעל ₪350']}},
+      choc:[{id:'pd1',name:'מפיץ ריח 140 מ״ל',desc:'4 ריחות לבחירה · גיפט קארד ₪100',img:'img/pe/d100.webp',price:194,t:'bs',bag:0,pts:4},
+            {id:'pd2',name:'מפיץ ריח פרימיום 140 מ״ל',desc:'בקבוק עם סרט ותליון, 5 ריחות לבחירה · גיפט קארד ₪100',img:'img/pe/d500.webp',price:209,t:'pr',bag:0,pts:4},
+            {id:'pd3',name:'מפיץ ריח זהב 180 מ״ל',desc:'בקבוק זהב או כסף · גיפט קארד ₪100',img:'img/pe/d800.webp',price:219,t:'pr',bag:0,pts:4},
+            {id:'pd4',name:'מפיץ ריח 250 מ״ל, באריזת גליל',desc:'4 ריחות לבחירה · גיפט קארד ₪100',img:'img/pe/d300.webp',price:244,t:'bs',bag:0,pts:5},
+            {id:'pd5',name:'מפיץ ריח פרימיום 300 מ״ל',desc:'בקבוק עם סרט ותליון, 5 ריחות לבחירה · גיפט קארד ₪100',img:'img/pe/d410.webp',price:294,t:'pr',bag:0,pts:6},
+            {id:'pd6',name:'מפיץ ריח 500 מ״ל',desc:'בקבוק לבן או שחור · גיפט קארד ₪100',img:'img/pe/d400.webp',price:349,t:'bs',bag:0,pts:6},
+            {id:'pd7',name:'מפיץ ריח פרימיום 700 מ״ל',desc:'בקבוק גדול עם סרט ותליון · גיפט קארד ₪100',img:'img/pe/d700.webp',price:399,t:'pr',bag:0,pts:8},
+            {id:'pd8',name:'מפיץ ריח 750 מ״ל, עם ציצית זהב',desc:'4 ריחות לבחירה · גיפט קארד ₪100',img:'img/pe/d900.webp',price:409,t:'bs',bag:0,pts:8}]},
     'birth':{t1:'בוחרים מארז לידה',sub1:'כל מארז כולל שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה. רוצים משהו אחר? בחרו "התאמה אישית".',
       t3:'מוסיפים למארז',sub3:'אפשר להוסיף פריטים לכל מארז. רוצים להרכיב משהו משלכם? הציצו בקטגוריות ובמחירים, ובחרו "התאמה אישית".',
       lead:'מתנה מהודרת לתינוק ולהורים',baseLbl:'שקית ממותגת וכרטיס ברכה עם הלוגו שלכם, בתיקייה',card:'כרטיס ברכה עם הלוגו שלכם, בתיקייה',leadCard:'כרטיס ברכה ממותג בתיקייה',
@@ -2010,14 +2020,13 @@ const DRAFT={
     {id:'bbed',h:['birth'],img:'img/baby/e1.webp',name:'מצעים ורחצה'},
     {id:'bstr',h:['birth'],img:'img/baby/s1.webp',name:'לעגלה'},
     {id:'bpar',h:['birth'],name:'שוקולד להורים',img:'img/pralines-6.jpg'},
-    {id:'gc',h:['pesach'],name:'גיפט קארד לרשתות החרדיות'},
-    {id:'pkit',h:['pesach'],name:'לשולחן החג ולמטבח'},
-    {id:'pel',h:['pesach'],name:'מכשירי חשמל לפסח'},
-    {id:'serve',h:['pesach'],name:'כלי הגשה'},
     {id:'tbtray',h:['tu-bishvat'],name:'כלי הגשה לשדרוג המארז',img:'img/tu-mel-black.webp'},
     {id:'fruit',h:['tu-bishvat'],name:'פירות טריים חתוכים ומעוצבים'},
     {id:'tbchoc',h:['tu-bishvat'],name:'שוקולדים',img:'img/pralines-6.jpg'},
-    {id:'xchoc',h:['pesach'],name:'שוקולדים',img:'img/pralines-4.jpg'}],
+    {id:'pdav',h:['pesach'],name:'מבשמים של דבוס לשדרוג',img:'img/pe/s600.webp'},
+    {id:'pel',h:['pesach'],name:'מכשירי חשמל'},
+    {id:'ptab',h:['pesach'],name:'לשולחן החג: כוסות, צלחות, סכו״ם ומפות'},
+    {id:'pkid',h:['pesach'],name:'משחקים לילדים ואפיקומן'}],
   items:{
     'tu-bishvat':[
       {id:'tt1',cat:'tbtray',name:'מגש מלמין מחולק ל־3, לבן',img:'img/tu-mel-white.webp',price:15,pts:3},
@@ -2143,20 +2152,28 @@ const DRAFT={
       {id:'bpc18',cat:'bpar',name:'מארז 18 פרלינים',img:'img/pralines-12.jpg',price:164,pts:2},
       {id:'bpc24',cat:'bpar',name:'מארז 24 פרלינים',img:'img/pralines-12.jpg',price:214,pts:2}],
     'pesach':[
-      {id:'gc1',cat:'gc',name:'גיפט קארד ₪100',price:100,pts:1,todo:'תמחור (6% הנחה + דמי טיפול) ותמונת כרטיס'},
-      {id:'gc2',cat:'gc',name:'גיפט קארד ₪200',price:200,pts:1,todo:'תמחור ותמונת כרטיס'},
-      {id:'gc3',cat:'gc',name:'גיפט קארד ₪500',price:500,pts:1,todo:'תמחור ותמונת כרטיס'},
-      {id:'gc4',cat:'gc',name:'גיפט קארד ₪1,000',price:1000,pts:1,todo:'תמחור ותמונת כרטיס'},
-      {id:'gc5',cat:'gc',name:'גיפט קארד בסכום אחר',price:null,pts:1,todo:'איך מזמינים סכום חופשי'},
-      {id:'pk1',cat:'pkit',name:'קערת ליל הסדר',price:80,from:true,pts:12,todo:'ספק, מחיר ותמונה'},
-      {id:'pk2',cat:'pkit',name:'סט כלי הגשה לחג',price:90,pts:15,todo:'ספק, מחיר ותמונה'},
-      {id:'pk3',cat:'pkit',name:'מפת שולחן לחג',price:60,pts:8,todo:'ספק, מחיר ותמונה'},
-      {id:'pe1',cat:'pel',name:'מעבד מזון',price:250,from:true,pts:40,big:true,todo:'ספק (מחסני חשמל / באג), מחיר ותמונה'},
-      {id:'pe2',cat:'pel',name:'בלנדר מוט',price:150,from:true,pts:25,big:true,todo:'ספק, מחיר ותמונה'},
-      {id:'pe3',cat:'pel',name:'מיחם חשמלי לשבת',price:200,from:true,pts:30,big:true,todo:'ספק, מחיר ותמונה'},
-      {id:'sv5',cat:'serve',name:'מגש הגשה מעוצב',price:50,pts:10,todo:'ספק, מחיר ותמונה'},
-      {id:'xp6',cat:'xchoc',name:'6 פרלינים כשרים לפסח',img:'img/pralines-6.jpg',price:45,pts:2,todo:'ספק כשר לפסח'},
-      {id:'xp12',cat:'xchoc',name:'12 פרלינים כשרים לפסח',img:'img/pralines-12.jpg',price:80,pts:4,todo:'ספק כשר לפסח'}]}
+      {id:'dv-s200',cat:'pdav',name:'ספריי בושם לבית 150 מ״ל',img:'img/pe/s200.webp',price:59,pts:2},
+      {id:'dv-s600',cat:'pdav',name:'בושם לבית פרימיום 120 מ״ל, עם סרט ותליון',img:'img/pe/s600.webp',price:74,pts:2},
+      {id:'dv-s800',cat:'pdav',name:'ספריי בושם לבית זהב 150 מ״ל',img:'img/pe/s800.webp',price:84,pts:2},
+      {id:'dv-env',cat:'pdav',name:'מעטפת ריח לארון',img:'img/pe/env.webp',price:24,pts:1},
+      {id:'dv-envs',cat:'pdav',name:'מעטפת ריח פרימיום, קטנה',img:'img/pe/envp.webp',price:24,pts:1},
+      {id:'dv-envl',cat:'pdav',name:'מעטפת ריח פרימיום, גדולה',img:'img/pe/envp.webp',price:34,pts:1},
+      {id:'dv-oil',cat:'pdav',name:'תמצית שמן לדיפיוזר',img:'img/pe/oil.webp',price:29,pts:1},
+      {id:'dv-eld',cat:'pdav',name:'דיפיוזר חשמלי, שחור או ירוק',img:'img/pe/eld.webp',price:214,pts:6},
+      {id:'el1',cat:'pel',name:'מעבד מזון',price:null,pts:40,big:true,todo:'ספק, מחיר ותמונה'},
+      {id:'el2',cat:'pel',name:'בלנדר מוט',price:null,pts:25,big:true,todo:'ספק, מחיר ותמונה'},
+      {id:'el3',cat:'pel',name:'מיחם חשמלי לשבת',price:null,pts:30,big:true,todo:'ספק, מחיר ותמונה'},
+      {id:'el4',cat:'pel',name:'פלטה לשבת',price:null,pts:30,big:true,todo:'ספק, מחיר ותמונה'},
+      {id:'tb1',cat:'ptab',name:'סט כוסות לשולחן החג',price:null,pts:10,todo:'ספק, מחיר ותמונה'},
+      {id:'tb2',cat:'ptab',name:'סט צלחות',price:null,pts:12,todo:'ספק, מחיר ותמונה'},
+      {id:'tb3',cat:'ptab',name:'סט סכו״ם',price:null,pts:10,todo:'ספק, מחיר ותמונה'},
+      {id:'tb4',cat:'ptab',name:'מפת שולחן לחג',price:null,pts:8,todo:'ספק, מחיר ותמונה'},
+      {id:'tb5',cat:'ptab',name:'מפיות ומפיונים',price:null,pts:4,todo:'ספק, מחיר ותמונה'},
+      {id:'tb6',cat:'ptab',name:'קערת ליל הסדר',price:null,pts:12,todo:'ספק, מחיר ותמונה'},
+      {id:'tb7',cat:'ptab',name:'כלי הגשה ועיצוב לשולחן',price:null,pts:10,todo:'ספק, מחיר ותמונה'},
+      {id:'kd1',cat:'pkid',name:'משחק אפיקומן',price:null,pts:4,todo:'ספק, מחיר ותמונה'},
+      {id:'kd2',cat:'pkid',name:'ערכת ליל הסדר לילדים',price:null,pts:4,todo:'ספק, מחיר ותמונה'},
+      {id:'kd3',cat:'pkid',name:'משחק קופסה לחג',price:null,pts:6,todo:'ספק, מחיר ותמונה'}]}
 };
 if(DRAFT_ON){if(window.DRAFT_ONLY){const K=DRAFT_ONLY;Object.keys(DRAFT.hol).forEach(k=>{if(!K.includes(k))delete DRAFT.hol[k]});Object.keys(DRAFT.items).forEach(k=>{if(!K.includes(k))delete DRAFT.items[k]});DRAFT.cats=DRAFT.cats.filter(c=>c.h.some(h=>K.includes(h))).map(c=>({...c,h:c.h.filter(h=>K.includes(h))}))}BCAT.hol=DRAFT.hol;Object.entries(DRAFT.hol).forEach(([hid,P])=>{if(P.upg)DRAFT.items[hid]=[...P.upg.opts.map(o=>({...o,cat:'_upg',upg:true})),...(DRAFT.items[hid]||[])]});BCAT.cats=[...BCAT.cats.filter(c=>c.id!=='elec'),...DRAFT.cats,...BCAT.cats.filter(c=>c.id==='elec')];Object.assign(BCAT.items,DRAFT.items);
   BCAT.cats.forEach(c=>{if(c.id==='elec')c.h=['hanukkah']});
@@ -2762,7 +2779,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
     q('#bldCrumb').textContent=`מארזי ${h.name}`;{const cc=({birth:['שמחות','#cat-joy']})[h.id]||['חגים','#cat-hol'];const ca=q('#bldCrumbCat');ca.textContent=cc[0];ca.setAttribute('href',cc[1])}
     q('#bldEyebrow').textContent=h.when;
     q('#bldH').textContent=`מארזי ${h.name}`;
-    const HP=bHol(h.id);q('#buildPage').classList.toggle('catview',!!HP.catView);{const gb=q('#bldGoCust');if(gb)gb.hidden=!HP.catView}q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bs3').textContent=HP.t3||'מוסיפים מתנות';q('#bs3sub').textContent=HP.sub3||'פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.';q('#bldLeadMid').textContent=HP.lead;q('#bldLeadCard').textContent=HP.leadCard||'דף ברכה אישי';
+    const HP=bHol(h.id);q('#buildPage').classList.toggle('catview',!!HP.catView);q('#buildPage').classList.toggle('pk2',!!(HP.catView||HP.pk2));{const gb=q('#bldGoCust');if(gb)gb.hidden=!HP.catView}q('#bs2').textContent=HP.t1;q('#bs2sub').textContent=HP.sub1;q('#bs3').textContent=HP.t3||'מוסיפים מתנות';q('#bs3sub').textContent=HP.sub3||'פותחים קטגוריה ומוסיפים מתנות. כל מתנה בתוספת תשלום. המתנות שבחרתם מופיעות ליד השקית.';q('#bldLeadMid').textContent=HP.lead;q('#bldLeadCard').textContent=HP.leadCard||'דף ברכה אישי';
     if(!HP.choc.some(c=>c.id===B.choc))B.choc=HP.choc[0].id;
     const UP=HP.upg;q('#bldUpgStep').hidden=!UP;
     if(UP){q('#bsU').textContent=UP.title;q('#bsUsub').textContent=UP.sub;const curU=UP.opts.find(o=>B.q[o.id]>0);
@@ -2774,7 +2791,7 @@ setInterval(()=>{if(document.documentElement.classList.contains("a11y-still")||m
       q('#pkFilter').innerHTML=`<div class="pkx"><span class="pkf-n">${CL.length} מארזים</span><button type="button" class="pkx-b" data-pkopen="s" aria-label="מיון" aria-expanded="${B.pkOpen==='s'}">${ic('<path d="M7 4v16M7 20l-3-3M7 20l3-3"/><path d="M17 20V4M17 4l-3 3M17 4l3 3"/>')}</button><button type="button" class="pkx-b" data-pkopen="f" aria-label="סינון" aria-expanded="${B.pkOpen==='f'}">${ic('<path d="M3 5h18l-7 8v5l-4 2v-7z"/>')}${act?'<span class="tool-dot"></span>':''}</button></div>`+
       (B.pkOpen==='s'?`<div class="pkx-p">${[['rel','רלוונטי'],['asc','מהזול ליקר'],['desc','מהיקר לזול']].map(([k,n])=>`<button type="button" class="pkx-c" data-pks="${k}" aria-pressed="${(pf.s||'rel')===k}">${n}</button>`).join('')}</div>`:'')+
       (B.pkOpen==='f'?`<div class="pkx-p col">${grp('t','לפי סוג',PF.types,pf.t)}${grp('p','לפי מחיר',Object.entries(PF.prices).map(([k,v])=>[k,v[2]]),pf.p)}${act?'<button type="button" class="pkx-clr" data-pkall="1">ניקוי הסינון</button>':''}</div>`:'')}
-    const pkLim=HP.catView&&!B.pkAll&&CL.length>4,CLall=CL.length;if(pkLim)CL=CL.slice(0,4);q('#bldChocs').innerHTML=(CL.length?'':'<p class="pkf-none">אין מארזים בסינון הזה. <button type="button" class="linkish" data-pkall="1">הצגת כל המארזים</button></p>')+CL.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b${c.items&&!c.desc?' class="bc-lt"':''}>${c.name}</b>${c.desc?`<small class="bc-desc">${c.desc}</small>`:''}${/img\/pu\//.test(c.img||'')?'<small class="bc-il">התמונה להמחשה</small>':''}<span class="bc-pr">${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('')+(HP.catView&&CLall>4?`<button type="button" class="pk-more" data-pkmore="1" aria-expanded="${!pkLim}">${pkLim?`הצגת כל המארזים (${CLall})`:'הסתרת המארזים'}</button>`:'');
+    const pkLim=(HP.catView||HP.pk2)&&!B.pkAll&&CL.length>4,CLall=CL.length;if(pkLim)CL=CL.slice(0,4);q('#bldChocs').innerHTML=(CL.length?'':'<p class="pkf-none">אין מארזים בסינון הזה. <button type="button" class="linkish" data-pkall="1">הצגת כל המארזים</button></p>')+CL.map(c=>`<button type="button" class="bld-choc" data-bchoc="${c.id}" aria-pressed="${B.choc===c.id}">${c.img?`<img src="${c.img}" alt="" data-bczoom="${c.id}">`:'<span class="bc-ph" aria-hidden="true">✦</span>'}<b${c.items&&!c.desc?' class="bc-lt"':''}>${c.name}</b>${c.desc?`<small class="bc-desc">${c.desc}</small>`:''}${/img\/pu\//.test(c.img||'')?'<small class="bc-il">התמונה להמחשה</small>':''}<span class="bc-pr">${c.from?'החל מ־':''}${nis(bBase(c))}</span>${c.todo?`<em class="todo">חסר: ${esc(c.todo)}</em>`:''}</button>`).join('')+((HP.catView||HP.pk2)&&CLall>4?`<button type="button" class="pk-more" data-pkmore="1" aria-expanded="${!pkLim}">${pkLim?`הצגת כל המארזים (${CLall})`:'הסתרת המארזים'}</button>`:'');
     const catsWith=BCAT.cats.filter(c=>!c.h||c.h.includes(h.id)).map(c=>{const its=items.filter(i=>i.cat===c.id);const sel=its.reduce((a,i)=>a+(B.q[i.id]||0),0);return {...c,n:its.length,sel,img:c.img||(its.find(i=>i.img)||{}).img||''}});
     if(!B.cat)B.cat='all';
     // קטגוריות נפתחות במקום (אקורדיון): הקטגוריה הפתוחה מציגה את המוצרים מתחתיה, והשאר נשארות גלויות
